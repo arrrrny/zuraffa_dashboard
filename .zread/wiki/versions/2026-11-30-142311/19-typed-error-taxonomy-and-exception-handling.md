@@ -21,7 +21,7 @@ classDiagram
     }
 ```
 
-Sources: [failure_handler.dart](/Users/arrrrny/.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/failure_handler.dart#L339-L351)
+Sources: `package:zuraffa` `ZuraffaPlatformException` (`failure_handler.dart`, lines 339–351)
 
 ## The Four Typed Domain Errors
 The dashboard-specific taxonomy is intentionally minimal — four classes, each modeling one distinct failure mode of the domain. `DashboardNotFoundException` and `TileNotFoundException` cover the two "absent entity" cases; `DuplicateDashboardException` and `DuplicateTileException` cover the two "already present" cases. Every constructor takes the offending identifier(s) and interpolates them into both the code's contextual message and the human text, so an error is always traceable back to the exact id that triggered it.
@@ -95,7 +95,7 @@ Every use case accepts an optional `CancelToken` and calls `cancelToken?.throwIf
 
 The `DashboardService` facade always passes `null` for the token, so cancellation is opt-in for callers who invoke the use cases directly with a token. This keeps the facade simple while preserving the full cancellation surface for advanced hosts.
 
-Sources: [cancel_token.dart](/Users/arrrrny/.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/cancel_token.dart#L77-L81), [reset_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/reset_dashboard_usecase.dart#L28-L31), [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L48)
+Sources: `package:zuraffa` `CancelToken` (`cancel_token.dart`, lines 77–81), [reset_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/reset_dashboard_usecase.dart#L28-L31), [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L48)
 
 ## The Translation Layer: FailureHandler
 The datasources mix in Zuraffa's `FailureHandler`, which provides a `handleError` switch that classifies any raw error into a structured `AppFailure`. This is the bridge between the "throw typed errors" world of the domain and the "consume structured failures" world of application reporting. The mapping is exhaustive and type-driven: `ArgumentError` becomes a `validationFailure`, `CancelledException` becomes a `cancellationFailure`, and — most importantly for this taxonomy — any `ZuraffaPlatformException` becomes a `platformFailure` that **preserves the `code` and `details`** fields.
@@ -112,7 +112,7 @@ flowchart LR
     Plat --> Code["Wire code preserved"]
 ```
 
-Sources: [failure_handler.dart](/Users/arrrrny/.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/failure_handler.dart#L23-L104), [dashboard_datasource.dart](packages/zuraffa_dashboard/lib/src/data/datasources/dashboard/dashboard_datasource.dart#L7-L13)
+Sources: `package:zuraffa` `FailureHandler` (`failure_handler.dart`, lines 23–104), [dashboard_datasource.dart](packages/zuraffa_dashboard/lib/src/data/datasources/dashboard/dashboard_datasource.dart#L7-L13)
 
 ## Handling Patterns for Hosts
 The dual nature of the base type — a concrete class *and* a stable `code` — gives hosts two equally valid handling strategies. The class-based approach is compile-time safe and refactor-friendly; the code-based approach is resilient to the concrete type being wrapped or transported across a boundary (for example, after a `FailureHandler` round-trip). The table below contrasts them and shows the canonical catch shape for each.
@@ -141,7 +141,7 @@ try {
 }
 ```
 
-Sources: [dashboard_errors.dart](packages/zuraffa_dashboard/lib/src/domain/errors/dashboard_errors.dart#L3-L14), [failure_handler.dart](/Users/arrrrny/.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/failure_handler.dart#L339-L351)
+Sources: [dashboard_errors.dart](packages/zuraffa_dashboard/lib/src/domain/errors/dashboard_errors.dart#L3-L14), `package:zuraffa` `ZuraffaPlatformException` (`failure_handler.dart`, lines 339–351)
 
 ## Locking the Contract with Tests
 The taxonomy is verified by asserting on the **concrete typed class**, not on message text, which keeps the tests robust against copy changes while still guaranteeing the right error surfaces. The use-case suite uses `throwsA(isA<...>())` for domain errors and `throwsArgumentError` for guard-clause violations, and it explicitly documents each expectation with a `reason` string. This mirrors the taxonomy's own separation: typed platform exceptions are asserted by class, input errors by the standard `ArgumentError` matcher.
@@ -161,7 +161,7 @@ Sources: [usecases_test.dart](packages/zuraffa_dashboard/test/usecases_test.dart
 ## Taxonomy at a Glance
 Pulling the threads together, the error-handling model has a clean layered shape: a shared platform-exception base, four thin typed subclasses with immutable wire codes, two orthogonal non-platform channels (`ArgumentError` guards and `CancelledException`), and a `FailureHandler` translation layer that preserves codes across the boundary into `AppFailure`. The design goal throughout is **stable, machine-readable failure signalling** that never depends on human-readable message text.
 
-Sources: [dashboard_errors.dart](packages/zuraffa_dashboard/lib/src/domain/errors/dashboard_errors.dart#L1-L42), [failure_handler.dart](/Users/arrrrny/.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/failure_handler.dart#L63-L70)
+Sources: [dashboard_errors.dart](packages/zuraffa_dashboard/lib/src/domain/errors/dashboard_errors.dart#L1-L42), `package:zuraffa` `ZuraffaPlatformException` (`failure_handler.dart`, lines 63–70)
 
 ## Where to Go Next
 To see the taxonomy in action from a consumer's perspective — including cancellation tokens end to end — continue to [Handling Typed Errors and Cancellation Tokens](8-handling-typed-errors-and-cancellation-tokens). For the use cases that raise these errors, read [Dashboard Lifecycle Use Cases](16-dashboard-lifecycle-use-cases) and [Grid Tile Mutation Use Cases: Add, Remove, Move, and Resize](17-grid-tile-mutation-use-cases-add-remove-move-and-resize). To understand how the stable wire codes travel to native platforms, see [MethodChannel Protocol and Wire Format Specification](20-methodchannel-protocol-and-wire-format-specification). Finally, for the conventions that keep these contracts asserted, visit [Test Strategy, In-Memory Fakes, and Mutation Testing](23-test-strategy-in-memory-fakes-and-mutation-testing).

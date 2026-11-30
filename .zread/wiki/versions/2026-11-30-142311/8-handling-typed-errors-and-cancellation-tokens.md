@@ -18,7 +18,7 @@ flowchart TD
 ```
 
 The critical takeaway is that the four typed errors are **not** `AppFailure` subclasses. They extend `ZuraffaPlatformException`, which itself only `implements Exception`, so they sit on the exception path — not the `Result.failure` path — whenever you call `execute` directly.
-Sources: [usecase.dart](../../.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/domain/usecase.dart#L57-L200), [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L99), [failure_handler.dart](../../.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/failure_handler.dart#L339-L352)
+Sources: `package:zuraffa` `UseCase<T, Params>` (`usecase.dart`, lines 57–200), [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L99), `package:zuraffa` `ZuraffaPlatformException` (`failure_handler.dart`, lines 339–352)
 
 ## The Four Typed Errors and Their Wire Codes
 The entire dashboard error taxonomy lives in one file: four thin subclasses of `ZuraffaPlatformException`, each carrying a **stable wire `code`** and a human-readable `message`. Because they subclass a common platform exception, you can catch either the concrete type (for exhaustive, refactor-safe handling) or match on `error.code` (for a stable, string-keyed contract that survives across the wire). The constructor of each takes the offending identifiers and interpolates them into the message, so logs are self-describing without extra context.
@@ -111,7 +111,7 @@ sequenceDiagram
 ```
 
 The `CancelToken` API is intentionally minimal. You call `cancel([reason])` to trip it (which also cancels any linked children and closes the notification stream), you read `isCancelled` or `cancelReason` to inspect state, and you call `throwIfCancelled()` at each cooperative checkpoint. Two factory helpers cover common cases: `CancelToken.timeout(Duration)` self-cancels after a deadline, and `CancelToken.fromFuture(future)` cancels when a future completes. Hierarchical cancellation is available through `createChild()` / `linkTo(parent)`, so a screen-scoped parent token can cancel a whole fan-out of child operations at once.
-Sources: [cancel_token.dart](../../.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/cancel_token.dart#L34-L141), [get_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/get_dashboard_usecase.dart#L21-L30), [create_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/create_dashboard_usecase.dart#L28-L33)
+Sources: `package:zuraffa` `CancelToken` (`cancel_token.dart`, lines 34–141), [get_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/get_dashboard_usecase.dart#L21-L30), [create_dashboard_usecase.dart](packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/create_dashboard_usecase.dart#L28-L33)
 
 | `CancelToken` member | Purpose |
 |---|---|
@@ -146,7 +146,7 @@ try {
 ```
 
 If you cannot switch off the facade, you can still bound a call in time by wrapping the future with the framework's `withCancellation(token)` extension, which completes the returned future early with a `CancelledException` when the token trips. Note the documented caveat: this does not stop the underlying operation, it only makes the awaited future complete with an error — the cooperative `throwIfCancelled()` checkpoints inside `execute` remain the mechanism that actually prevents further work.
-Sources: [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L59), [dashboard_di.dart](packages/zuraffa_dashboard/lib/src/di/dashboard_di.dart#L56-L98), [cancel_token.dart](../../.pub-cache/hosted/pub.dev/zuraffa-7.6.1/lib/src/core/cancel_token.dart#L157-L204)
+Sources: [dashboard_service.dart](packages/zuraffa_dashboard/lib/src/dashboard_service.dart#L42-L59), [dashboard_di.dart](packages/zuraffa_dashboard/lib/src/di/dashboard_di.dart#L56-L98), `package:zuraffa` `CancelToken.withCancellation` extension (`cancel_token.dart`, lines 157–204)
 
 | Invocation | Cancellation available? | Error surface |
 |---|---|---|
