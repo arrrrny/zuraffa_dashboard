@@ -1,0 +1,212 @@
+{
+  "id": "2026-11-30-142311",
+  "generated_at": "2026-11-30T11:23:11.14122Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview",
+      "title": "Overview",
+      "file": "1-overview.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start",
+      "title": "Quick Start",
+      "file": "2-quick-start.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-monorepo-structure-and-federated-package-overview",
+      "title": "Monorepo Structure and Federated Package Overview",
+      "file": "3-monorepo-structure-and-federated-package-overview.md",
+      "section": "Get Started",
+      "group": "Installation and Integration",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-setting-up-the-core-package-and-running-the-example-app",
+      "title": "Setting Up the Core Package and Running the Example App",
+      "file": "4-setting-up-the-core-package-and-running-the-example-app.md",
+      "section": "Get Started",
+      "group": "Installation and Integration",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-enabling-native-persistence-across-android-ios-and-macos",
+      "title": "Enabling Native Persistence Across Android, iOS, and macOS",
+      "file": "5-enabling-native-persistence-across-android-ios-and-macos.md",
+      "section": "Get Started",
+      "group": "Installation and Integration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "6-creating-dashboards-and-managing-tiles-via-dashboardservice",
+      "title": "Creating Dashboards and Managing Tiles via DashboardService",
+      "file": "6-creating-dashboards-and-managing-tiles-via-dashboardservice.md",
+      "section": "Get Started",
+      "group": "Core Usage Tutorials",
+      "level": "Beginner"
+    },
+    {
+      "slug": "7-building-interactive-dashboard-grids-in-flutter",
+      "title": "Building Interactive Dashboard Grids in Flutter",
+      "file": "7-building-interactive-dashboard-grids-in-flutter.md",
+      "section": "Get Started",
+      "group": "Core Usage Tutorials",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-handling-typed-errors-and-cancellation-tokens",
+      "title": "Handling Typed Errors and Cancellation Tokens",
+      "file": "8-handling-typed-errors-and-cancellation-tokens.md",
+      "section": "Get Started",
+      "group": "Core Usage Tutorials",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-architectural-overview-and-zuraffa-v6-ecosystem-integration",
+      "title": "Architectural Overview and Zuraffa v6 Ecosystem Integration",
+      "file": "9-architectural-overview-and-zuraffa-v6-ecosystem-integration.md",
+      "section": "Deep Dive",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-zorphy-entities-dashboard-dashboardtile-and-tileplacement",
+      "title": "Zorphy Entities: Dashboard, DashboardTile, and TilePlacement",
+      "file": "10-zorphy-entities-dashboard-dashboardtile-and-tileplacement.md",
+      "section": "Deep Dive",
+      "group": "Domain Modeling and Code Generation",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "11-immutable-state-management-copywith-patch-and-json-serialization",
+      "title": "Immutable State Management: copyWith, Patch, and JSON Serialization",
+      "file": "11-immutable-state-management-copywith-patch-and-json-serialization.md",
+      "section": "Deep Dive",
+      "group": "Domain Modeling and Code Generation",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "12-configuring-build-yaml-and-generated-companions",
+      "title": "Configuring build.yaml and Generated Companions",
+      "file": "12-configuring-build-yaml-and-generated-companions.md",
+      "section": "Deep Dive",
+      "group": "Domain Modeling and Code Generation",
+      "level": "Beginner"
+    },
+    {
+      "slug": "13-dual-persistence-model-dashboardrepository-and-dashboardport",
+      "title": "Dual Persistence Model: DashboardRepository and DashboardPort",
+      "file": "13-dual-persistence-model-dashboardrepository-and-dashboardport.md",
+      "section": "Deep Dive",
+      "group": "Data Layer and Persistence Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-in-memory-datasources-stores-and-adapters",
+      "title": "In-Memory Datasources, Stores, and Adapters",
+      "file": "14-in-memory-datasources-stores-and-adapters.md",
+      "section": "Deep Dive",
+      "group": "Data Layer and Persistence Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-dependency-injection-and-platform-factory-registration",
+      "title": "Dependency Injection and Platform Factory Registration",
+      "file": "15-dependency-injection-and-platform-factory-registration.md",
+      "section": "Deep Dive",
+      "group": "Data Layer and Persistence Architecture",
+      "level": "Advanced"
+    },
+    {
+      "slug": "16-dashboard-lifecycle-use-cases",
+      "title": "Dashboard Lifecycle Use Cases",
+      "file": "16-dashboard-lifecycle-use-cases.md",
+      "section": "Deep Dive",
+      "group": "Business Logic and Use Cases",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "17-grid-tile-mutation-use-cases-add-remove-move-and-resize",
+      "title": "Grid Tile Mutation Use Cases: Add, Remove, Move, and Resize",
+      "file": "17-grid-tile-mutation-use-cases-add-remove-move-and-resize.md",
+      "section": "Deep Dive",
+      "group": "Business Logic and Use Cases",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "18-default-template-restoration-and-reset-logic",
+      "title": "Default Template Restoration and Reset Logic",
+      "file": "18-default-template-restoration-and-reset-logic.md",
+      "section": "Deep Dive",
+      "group": "Business Logic and Use Cases",
+      "level": "Advanced"
+    },
+    {
+      "slug": "19-typed-error-taxonomy-and-exception-handling",
+      "title": "Typed Error Taxonomy and Exception Handling",
+      "file": "19-typed-error-taxonomy-and-exception-handling.md",
+      "section": "Deep Dive",
+      "group": "Business Logic and Use Cases",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-methodchannel-protocol-and-wire-format-specification",
+      "title": "MethodChannel Protocol and Wire Format Specification",
+      "file": "20-methodchannel-protocol-and-wire-format-specification.md",
+      "section": "Deep Dive",
+      "group": "Federated Platform Interface and Native Channels",
+      "level": "Advanced"
+    },
+    {
+      "slug": "21-platform-interface-contract-and-forward-compatible-decoding",
+      "title": "Platform Interface Contract and Forward-Compatible Decoding",
+      "file": "21-platform-interface-contract-and-forward-compatible-decoding.md",
+      "section": "Deep Dive",
+      "group": "Federated Platform Interface and Native Channels",
+      "level": "Advanced"
+    },
+    {
+      "slug": "22-native-plugin-implementations-android-sharedpreferences-and-apple-nsuserdefaults",
+      "title": "Native Plugin Implementations: Android SharedPreferences and Apple NSUserDefaults",
+      "file": "22-native-plugin-implementations-android-sharedpreferences-and-apple-nsuserdefaults.md",
+      "section": "Deep Dive",
+      "group": "Federated Platform Interface and Native Channels",
+      "level": "Advanced"
+    },
+    {
+      "slug": "23-test-strategy-in-memory-fakes-and-mutation-testing",
+      "title": "Test Strategy, In-Memory Fakes, and Mutation Testing",
+      "file": "23-test-strategy-in-memory-fakes-and-mutation-testing.md",
+      "section": "Deep Dive",
+      "group": "Testing, Spec-Driven Development, and Release Engineering",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "24-spec-kit-tdd-workflow-and-feature-specifications",
+      "title": "Spec-Kit TDD Workflow and Feature Specifications",
+      "file": "24-spec-kit-tdd-workflow-and-feature-specifications.md",
+      "section": "Deep Dive",
+      "group": "Testing, Spec-Driven Development, and Release Engineering",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "25-automated-multi-package-publishing-pipeline",
+      "title": "Automated Multi-Package Publishing Pipeline",
+      "file": "25-automated-multi-package-publishing-pipeline.md",
+      "section": "Deep Dive",
+      "group": "Testing, Spec-Driven Development, and Release Engineering",
+      "level": "Advanced"
+    },
+    {
+      "slug": "26-fleet-governance-contribution-rules-and-agents-md-guidelines",
+      "title": "Fleet Governance, Contribution Rules, and AGENTS.md Guidelines",
+      "file": "26-fleet-governance-contribution-rules-and-agents-md-guidelines.md",
+      "section": "Deep Dive",
+      "group": "Testing, Spec-Driven Development, and Release Engineering",
+      "level": "Beginner"
+    }
+  ]
+}
