@@ -348,9 +348,9 @@ class GetDashboardIntent implements ZorphyIntentBase {
 }
 
 class SaveDashboardIntent implements ZorphyIntentBase {
-  SaveDashboardIntent({required this.dashboardId});
+  SaveDashboardIntent({required this.dashboard});
 
-  final String dashboardId;
+  final Map<String, Object?> dashboard;
 
   static const ZorphyIntentDescriptor<SaveDashboardIntent> descriptor =
       _SaveDashboardIntentDescriptor._();
@@ -401,7 +401,7 @@ class SaveDashboardIntent implements ZorphyIntentBase {
     }
     if (mode == ZorphyWireMode.strict) {
       for (final key in rawMap.keys) {
-        if (!<String>{'dashboardId', 'kind'}.contains(key)) {
+        if (!<String>{'dashboard', 'kind'}.contains(key)) {
           violations.add(
             FieldViolation(
               path: '/${ZorphyPatchWire.pointerToken(key)}',
@@ -413,12 +413,33 @@ class SaveDashboardIntent implements ZorphyIntentBase {
         }
       }
     }
-    final Object? raw_dashboardId = rawMap['dashboardId'];
-    final String? _dashboardId = _boundaryAs<String>(
-      raw_dashboardId,
-      '/dashboardId',
+    final Object? raw_dashboard = rawMap['dashboard'];
+    Map<String, Object?>? _dashboard;
+    final map_dashboard = _boundaryObject(
+      raw_dashboard,
+      '/dashboard',
       violations,
     );
+    if (map_dashboard != null) {
+      final decoded_dashboard = <String, Object?>{};
+      for (final entry in map_dashboard.entries) {
+        final path_dashboard =
+            '/dashboard' + '/' + ZorphyPatchWire.pointerToken(entry.key);
+        if (map_dashboard[entry.key] == null) {
+          decoded_dashboard[entry.key] = null;
+        } else {
+          final element_dashboard = _boundaryAs<Object?>(
+            map_dashboard[entry.key],
+            path_dashboard,
+            violations,
+          );
+          if (element_dashboard != null) {
+            decoded_dashboard[entry.key] = element_dashboard;
+          }
+        }
+      }
+      _dashboard = decoded_dashboard;
+    }
     if (violations.isNotEmpty) {
       return BoundaryErr<SaveDashboardIntent>(
         targetType: 'SaveDashboardIntent',
@@ -426,7 +447,7 @@ class SaveDashboardIntent implements ZorphyIntentBase {
       );
     }
     return BoundaryOk<SaveDashboardIntent>(
-      SaveDashboardIntent(dashboardId: _dashboardId!),
+      SaveDashboardIntent(dashboard: _dashboard!),
     );
   }
 
@@ -442,12 +463,12 @@ class SaveDashboardIntent implements ZorphyIntentBase {
     }
     return <String, Object?>{
       'kind': 'save_dashboard_intent',
-      'dashboardId': this.dashboardId,
+      'dashboard': this.dashboard,
     };
   }
 
   String intentDigest() =>
-      ZorphyIntentDigest.compute(intentName, {'dashboardId': this.dashboardId});
+      ZorphyIntentDigest.compute(intentName, {'dashboard': this.dashboard});
 }
 
 class AddTileIntent implements ZorphyIntentBase {
@@ -674,7 +695,7 @@ class RemoveTileIntent implements ZorphyIntentBase {
 
   String get intentName => r'RemoveTileIntent';
 
-  bool get replaySafe => true;
+  bool get replaySafe => false;
 
   Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
     if (depth > maxDepth) {
@@ -1202,7 +1223,7 @@ class _RemoveTileIntentDescriptor
 
   String get intentName => r'RemoveTileIntent';
 
-  bool get replaySafe => true;
+  bool get replaySafe => false;
 
   String get discriminator => r'kind';
 
@@ -1415,7 +1436,7 @@ class SaveDashboardIntentMockData {
   SaveDashboardIntentMockData._();
 
   static SaveDashboardIntent single({int seed = 0, int depth = 0}) {
-    return SaveDashboardIntent(dashboardId: 'dashboardid-${seed}');
+    return SaveDashboardIntent(dashboard: {});
   }
 
   static SaveDashboardIntent? maybeSingle({int seed = 0, int depth = 0}) {
@@ -1444,8 +1465,8 @@ class SaveDashboardIntentWireFixtures {
   static List<Map<String, Object?>> corruptMaps() {
     final base = validMap();
     final maps = <Map<String, Object?>>[];
-    maps.add(Map<String, Object?>.of(base)..remove('dashboardId'));
-    maps.add(Map<String, Object?>.of(base)..['dashboardId'] = 12345);
+    maps.add(Map<String, Object?>.of(base)..remove('dashboard'));
+    maps.add(Map<String, Object?>.of(base)..['dashboard'] = 'not-a-map');
     return maps;
   }
 }

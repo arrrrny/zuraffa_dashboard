@@ -385,6 +385,20 @@ void main() {
       );
     });
 
+    test('injecting repository and dataSource together is rejected', () {
+      final store = InMemoryDashboardStore();
+      expect(
+        () => DashboardModule(
+          repository: DataDashboardRepository(
+            InMemoryDashboardDataSource(store),
+          ),
+          dataSource: InMemoryDashboardDataSource(store),
+        ),
+        throwsA(isA<AssertionError>()),
+        reason: 'repository wins, so the pair is asserted apart',
+      );
+    });
+
     test('a platform port factory switches the module default', () async {
       final nativePort = InMemoryDashboardAdapter();
       setPlatformDashboardPortFactory(() => nativePort);

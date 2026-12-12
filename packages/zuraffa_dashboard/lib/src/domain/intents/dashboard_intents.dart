@@ -27,10 +27,14 @@ abstract class $GetDashboardIntent {
   String get id;
 }
 
-/// Upserts the stored board; the same write twice is the same state.
+/// Upserts the given board; the same write twice is the same state.
+///
+/// The board travels as its wire map, like [AddTileIntent]'s tile: a zorphy
+/// DTO of another library is not a canonical intent payload (zorphy#600);
+/// the use case decodes it through `Dashboard.fromJson`.
 @ZorphyIntent(replaySafe: true)
 abstract class $SaveDashboardIntent {
-  String get dashboardId;
+  Map<String, Object?> get dashboard;
 }
 
 /// Appends a tile; a replay would duplicate it, so it is fenced.
@@ -44,8 +48,8 @@ abstract class $AddTileIntent {
   Map<String, Object?> get tile;
 }
 
-/// Removes a tile; a replay is a no-op.
-@ZorphyIntent(replaySafe: true)
+/// Removes a tile; the tile must exist, so a replay is fenced.
+@ZorphyIntent(replaySafe: false)
 abstract class $RemoveTileIntent {
   String get dashboardId;
   String get tileId;

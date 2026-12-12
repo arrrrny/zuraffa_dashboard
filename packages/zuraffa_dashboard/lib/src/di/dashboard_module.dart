@@ -41,11 +41,19 @@ DashboardPort _defaultDashboardPort() =>
 /// adapters (phase 2), and starts/stops the object graph (phase 3/teardown).
 final class DashboardModule implements ZfaModule {
   /// Builds the graph, defaulting each collaborator.
+  ///
+  /// Pass at most one of [repository] and [dataSource]: when both are given
+  /// the injected [repository] wins and [dataSource] is ignored, so the
+  /// constructor asserts the pair apart instead of silently dropping one.
   DashboardModule({
     DashboardPort? port,
     DashboardRepository? repository,
     DashboardDataSource? dataSource,
-  }) : _port = port ?? _defaultDashboardPort(),
+  }) : assert(
+         repository == null || dataSource == null,
+         'Pass repository or dataSource, not both: repository wins.',
+       ),
+       _port = port ?? _defaultDashboardPort(),
        _dataSource =
            dataSource ?? InMemoryDashboardDataSource(InMemoryDashboardStore()) {
     _repository = repository ?? DataDashboardRepository(_dataSource);

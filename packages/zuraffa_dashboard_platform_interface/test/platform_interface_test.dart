@@ -47,6 +47,27 @@ void main() {
         reason: 'writes stay no-ops on the default instance',
       );
     });
+
+    test('default instance honors a cancelled context', () async {
+      final token = CancellationToken()..cancel('test');
+      final c = ZfaContext.root(cancellation: token);
+      final platform = DefaultZuraffaDashboardPlatform();
+
+      expect(
+        failureOf(await platform.loadLayouts(c)),
+        isA<CancelledFailure>(),
+        reason: 'the abort answers a typed failure, never a silent Ok',
+      );
+      expect(
+        failureOf(await platform.saveLayout(kMain, const [], c)),
+        isA<CancelledFailure>(),
+      );
+      expect(
+        failureOf(await platform.removeLayout(kMain, c)),
+        isA<CancelledFailure>(),
+      );
+      expect(failureOf(await platform.removeAll(c)), isA<CancelledFailure>());
+    });
   });
 
   group('method channel (FR-006)', () {
@@ -143,6 +164,29 @@ void main() {
         );
       },
     );
+
+    test('a malformed wire payload answers a typed failure', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
+            call,
+          ) async => {kMain: 'not-a-tile-list'});
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              MethodChannelZuraffaDashboard.channel,
+              null,
+            );
+      });
+
+      final failure = failureOf(
+        await MethodChannelZuraffaDashboard().loadLayouts(ctx()),
+      );
+      expect(
+        failure,
+        isA<UnexpectedFailure>(),
+        reason: 'a decode TypeError is normalized into the kernel union',
+      );
+    });
 
     test(
       'removeLayout/removeAll send their methods; PlatformException maps to a typed failure',

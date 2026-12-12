@@ -21,25 +21,6 @@ class InMemoryDashboardStore {
   }
 }
 
-/// Shared helpers for the in-memory datasource adapters (sibling idiom).
-class InMemoryStoreOps {
-  /// The typed not-found failure for [what].
-  static AppFailure notFound(String what) => AppFailure.notFound(
-    message: 'No $what matches the query.',
-    code: 'not_found',
-  );
-
-  /// Reads a required non-empty [key] from a query-shaped [params] map.
-  static String require(Map<String, dynamic>? params, String key) {
-    final value = params?[key];
-    if (value is String && value.isNotEmpty) return value;
-    throw AppFailure.unexpected(
-      message: 'Query is missing the required "$key" parameter.',
-      code: 'invalid_query',
-    );
-  }
-}
-
 /// The in-memory [DashboardDataSource]: reads and writes through the
 /// shared [InMemoryDashboardStore].
 class InMemoryDashboardDataSource implements DashboardDataSource {

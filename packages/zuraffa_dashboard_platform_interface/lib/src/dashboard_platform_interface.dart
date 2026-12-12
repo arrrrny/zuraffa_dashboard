@@ -70,27 +70,45 @@ abstract class ZuraffaDashboardPlatform extends PlatformInterface {
 /// safe to depend on before a platform package loads (tests, pure-Dart
 /// hosts), mirroring the sibling packages' defaults.
 class DefaultZuraffaDashboardPlatform extends ZuraffaDashboardPlatform {
+  /// The context's abort failure, or `null` when it is still live.
+  static AppFailure? _abort(ZfaContext context) => context.abortFailure;
+
   @override
   Future<Result<Map<String, List<Object?>>, AppFailure>> loadLayouts(
     ZfaContext context,
-  ) async => const Ok(<String, List<Object?>>{});
+  ) async {
+    final failure = _abort(context);
+    if (failure != null) return Err(failure);
+    return const Ok(<String, List<Object?>>{});
+  }
 
   @override
   Future<Result<void, AppFailure>> saveLayout(
     String dashboardId,
     List<Object?> tiles,
     ZfaContext context,
-  ) async => const Ok(null);
+  ) async {
+    final failure = _abort(context);
+    if (failure != null) return Err(failure);
+    return const Ok(null);
+  }
 
   @override
   Future<Result<void, AppFailure>> removeLayout(
     String dashboardId,
     ZfaContext context,
-  ) async => const Ok(null);
+  ) async {
+    final failure = _abort(context);
+    if (failure != null) return Err(failure);
+    return const Ok(null);
+  }
 
   @override
-  Future<Result<void, AppFailure>> removeAll(ZfaContext context) async =>
-      const Ok(null);
+  Future<Result<void, AppFailure>> removeAll(ZfaContext context) async {
+    final failure = _abort(context);
+    if (failure != null) return Err(failure);
+    return const Ok(null);
+  }
 }
 
 /// Maps native channel errors onto the kernel's typed [AppFailure] union.

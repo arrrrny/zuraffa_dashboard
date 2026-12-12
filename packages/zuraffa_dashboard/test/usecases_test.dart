@@ -405,8 +405,11 @@ void main() {
         repository,
       ).call(AddTileIntent(dashboardId: kMain, tile: sampleTile().toJson()), c);
       final useCase = SaveDashboardUseCase(repository, port);
+      final board = valueOf(await repository.get(kMain, c));
 
-      valueOf(await useCase.call(SaveDashboardIntent(dashboardId: kMain), c));
+      valueOf(
+        await useCase.call(SaveDashboardIntent(dashboard: board.toJson()), c),
+      );
 
       final stored = valueOf(await repository.get(kMain, c));
       expect(stored.tiles, hasLength(1), reason: 'repository holds the board');
@@ -414,6 +417,31 @@ void main() {
       final layouts = valueOf(await port.loadLayouts(c));
       expect(layouts[kMain], hasLength(1), reason: 'port holds the layout');
       expect(layouts[kMain]!.first.id, kTile, reason: 'layout tile intact');
+    });
+
+    test('persists the passed board, not the stored one', () async {
+      final repository = repositoryForTest();
+      final port = InMemoryDashboardAdapter();
+      final c = ctx();
+      await CreateDashboardUseCase(
+        repository,
+      ).call(CreateDashboardIntent(id: kMain, title: 'Main', owner: kOwner), c);
+      final board = valueOf(await repository.get(kMain, c));
+      final edited = board.copyWith(title: 'Renamed');
+
+      valueOf(
+        await SaveDashboardUseCase(
+          repository,
+          port,
+        ).call(SaveDashboardIntent(dashboard: edited.toJson()), c),
+      );
+
+      final stored = valueOf(await repository.get(kMain, c));
+      expect(
+        stored.title,
+        'Renamed',
+        reason: 'a caller mutation is persisted, not silently dropped',
+      );
     });
   });
 

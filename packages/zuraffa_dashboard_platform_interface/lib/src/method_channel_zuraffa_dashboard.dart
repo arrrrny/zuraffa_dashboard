@@ -30,6 +30,8 @@ class MethodChannelZuraffaDashboard extends ZuraffaDashboardPlatform {
           code: 'platform.unimplemented',
         ),
       );
+    } on Object catch (error) {
+      return Err(AppFailure.unexpected(message: '$error'));
     }
   }
 

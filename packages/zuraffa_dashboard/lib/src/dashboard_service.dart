@@ -65,11 +65,11 @@ final class DashboardService {
   Future<Result<Dashboard, AppFailure>> get(String id, ZfaContext context) =>
       _get.call(GetDashboardIntent(id: id), context);
 
-  /// Persists the stored board through the repository and the port.
+  /// Persists [dashboard] through the repository and the port.
   Future<Result<void, AppFailure>> save(
     Dashboard dashboard,
     ZfaContext context,
-  ) => _save.call(SaveDashboardIntent(dashboardId: dashboard.id), context);
+  ) => _save.call(SaveDashboardIntent(dashboard: dashboard.toJson()), context);
 
   /// Appends [tile] to the board [dashboardId].
   Future<Result<Dashboard, AppFailure>> addTile(
