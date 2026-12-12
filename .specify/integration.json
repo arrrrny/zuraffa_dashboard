@@ -1,5 +1,5 @@
 {
-  "version": "1.0.6",
+  "version": "1.4.1.dev0",
   "integration_state_schema": 1,
   "installed_integrations": [
     "kimi"
@@ -7,10 +7,6 @@
   "integration_settings": {
     "kimi": {
       "script": "sh",
-      "raw_options": "--skills",
-      "parsed_options": {
-        "skills": true
-      },
       "invoke_separator": "-"
     }
   },

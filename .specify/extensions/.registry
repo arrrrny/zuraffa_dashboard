@@ -18,7 +18,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:48.865775+00:00"
+      "installed_at": "2026-12-12T14:35:18.712041+00:00"
     },
     "git": {
       "version": "1.0.0",
@@ -36,12 +36,12 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:49.280079+00:00"
+      "installed_at": "2026-12-12T14:35:19.295737+00:00"
     },
     "gh-triage": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "local",
-      "manifest_hash": "sha256:d294e02bbc8a2ec60d4a1c33446d295d8fc9fac5e525a16ab112e169ccae5552",
+      "manifest_hash": "sha256:e4ee0f349a9c6f52a352717eae2556374a357aad7b85f7317f2c3aba86d3ade2",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -51,7 +51,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:49.710603+00:00"
+      "installed_at": "2026-12-12T14:35:19.921266+00:00"
     },
     "gym": {
       "version": "1.0.0",
@@ -69,12 +69,12 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:50.152025+00:00"
+      "installed_at": "2026-12-12T14:35:20.503458+00:00"
     },
     "tdd": {
-      "version": "1.1.2",
+      "version": "2.0.1",
       "source": "local",
-      "manifest_hash": "sha256:39534941d021fbaec6e9bd6a7df182d6751ac807deb907f599850abdba3a5e74",
+      "manifest_hash": "sha256:0eefd13f4faca8168b8adedc47e351823d1ff82ca749d554228175fe90455612",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -86,7 +86,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:50.592026+00:00"
+      "installed_at": "2026-12-12T14:35:21.115036+00:00"
     },
     "chore": {
       "version": "1.0.0",
@@ -104,7 +104,25 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-08-29T08:37:51.063906+00:00"
+      "installed_at": "2026-12-12T14:35:21.724170+00:00"
+    },
+    "spec-stats": {
+      "version": "1.2.0",
+      "source": "local",
+      "manifest_hash": "sha256:3281437807cdc2d09c972210e9a92d6e95aea65b38bd0f70619485a542a41175",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "kimi": [
+          "speckit.spec-stats.report",
+          "speckit.spec-stats.open",
+          "speckit.spec-stats.not-green",
+          "speckit.spec-stats.reconcile",
+          "speckit.spec-stats.runs"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-12T14:35:22.315397+00:00"
     }
   }
 }
