@@ -1,36 +1,15 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'tile_placement.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class TilePlacement {
-  TilePlacement({
-    required int this.row,
-    required int this.column,
-    required int this.rowSpan,
-    required int this.colSpan,
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class TilePlacement implements ZorphyValueBase {
+  const TilePlacement.fromTrusted({
+    required this.row,
+    required this.column,
+    required this.rowSpan,
+    required this.colSpan,
   });
-
-  factory TilePlacement.create({
-    required int row,
-    required int column,
-    required int rowSpan,
-    required int colSpan,
-  }) => $TilePlacement.create(
-    row: row,
-    column: column,
-    rowSpan: rowSpan,
-    colSpan: colSpan,
-  );
-
-  factory TilePlacement.fromJson(Map<String, dynamic> json) =>
-      _$TilePlacementFromJson(json);
 
   final int row;
 
@@ -40,219 +19,381 @@ class TilePlacement {
 
   final int colSpan;
 
-  TilePlacement copyWith({int? row, int? column, int? rowSpan, int? colSpan}) {
-    return TilePlacement(
-      row: row ?? this.row,
-      column: column ?? this.column,
-      rowSpan: rowSpan ?? this.rowSpan,
-      colSpan: colSpan ?? this.colSpan,
-    );
-  }
+  static const TilePlacementLenses lenses = TilePlacementLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  TilePlacement copyWithField<T>(Field<TilePlacement, T> field, T value) {
-    switch (field.name) {
-      case 'row':
-        return copyWith(row: value as int);
-      case 'column':
-        return copyWith(column: value as int);
-      case 'rowSpan':
-        return copyWith(rowSpan: value as int);
-      case 'colSpan':
-        return copyWith(colSpan: value as int);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'TilePlacement has no settable field with this name',
-        );
-    }
-  }
+  static const String rowPointer = '/row';
 
-  TilePlacement copyWithTilePlacement({
-    int? row,
-    int? column,
-    int? rowSpan,
-    int? colSpan,
-  }) {
-    return copyWith(
-      row: row,
-      column: column,
-      rowSpan: rowSpan,
-      colSpan: colSpan,
-    );
-  }
+  static const String columnPointer = '/column';
 
-  TilePlacement patchWithTilePlacement([TilePlacementPatch? patchInput]) {
-    final _patcher = patchInput ?? TilePlacementPatch();
-    final _patchMap = _patcher.patchMap;
-    return TilePlacement(
-      row: _patchMap.containsKey(TilePlacement$.row)
-          ? ((_patchMap[TilePlacement$.row] is Function)
-                    ? _patchMap[TilePlacement$.row](this.row)
-                    : (_patchMap[TilePlacement$.row] is Patch)
-                    ? _patchMap[TilePlacement$.row].applyTo(this.row)
-                    : _patchMap[TilePlacement$.row])
-                as int
-          : this.row,
-      column: _patchMap.containsKey(TilePlacement$.column)
-          ? ((_patchMap[TilePlacement$.column] is Function)
-                    ? _patchMap[TilePlacement$.column](this.column)
-                    : (_patchMap[TilePlacement$.column] is Patch)
-                    ? _patchMap[TilePlacement$.column].applyTo(this.column)
-                    : _patchMap[TilePlacement$.column])
-                as int
-          : this.column,
-      rowSpan: _patchMap.containsKey(TilePlacement$.rowSpan)
-          ? ((_patchMap[TilePlacement$.rowSpan] is Function)
-                    ? _patchMap[TilePlacement$.rowSpan](this.rowSpan)
-                    : (_patchMap[TilePlacement$.rowSpan] is Patch)
-                    ? _patchMap[TilePlacement$.rowSpan].applyTo(this.rowSpan)
-                    : _patchMap[TilePlacement$.rowSpan])
-                as int
-          : this.rowSpan,
-      colSpan: _patchMap.containsKey(TilePlacement$.colSpan)
-          ? ((_patchMap[TilePlacement$.colSpan] is Function)
-                    ? _patchMap[TilePlacement$.colSpan](this.colSpan)
-                    : (_patchMap[TilePlacement$.colSpan] is Patch)
-                    ? _patchMap[TilePlacement$.colSpan].applyTo(this.colSpan)
-                    : _patchMap[TilePlacement$.colSpan])
-                as int
-          : this.colSpan,
-    );
-  }
+  static const String rowSpanPointer = '/rowSpan';
+
+  static const String colSpanPointer = '/colSpan';
+
+  TilePlacementCopyWith get copyWith => _TilePlacementCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is TilePlacement &&
-        row == other.row &&
-        column == other.column &&
-        rowSpan == other.rowSpan &&
-        colSpan == other.colSpan;
+        this.row == other.row &&
+        this.column == other.column &&
+        this.rowSpan == other.rowSpan &&
+        this.colSpan == other.colSpan;
   }
 
   @override
-  int get hashCode {
-    return Object.hash(this.row, this.column, this.rowSpan, this.colSpan);
-  }
+  int get hashCode => Object.hashAll([row, column, rowSpan, colSpan]);
 
   @override
-  String toString() {
-    return 'TilePlacement(' +
-        'row: ${row}' +
-        ', ' +
-        'column: ${column}' +
-        ', ' +
-        'rowSpan: ${rowSpan}' +
-        ', ' +
-        'colSpan: ${colSpan})';
-  }
+  String toString() =>
+      'TilePlacement(row: ${row}, column: ${column}, rowSpan: ${rowSpan}, colSpan: ${colSpan})';
 
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$TilePlacementToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  static ZorphyBoundaryResult<TilePlacement> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
     }
-    return json;
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<TilePlacement>(
+        targetType: 'TilePlacement',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{'row', 'column', 'rowSpan', 'colSpan'}.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_row = rawMap['row'];
+    final int? _row = _boundaryAs<int>(raw_row, rowPointer, violations);
+    final Object? raw_column = rawMap['column'];
+    final int? _column = _boundaryAs<int>(
+      raw_column,
+      columnPointer,
+      violations,
+    );
+    final Object? raw_rowSpan = rawMap['rowSpan'];
+    final int? _rowSpan = _boundaryAs<int>(
+      raw_rowSpan,
+      rowSpanPointer,
+      violations,
+    );
+    final Object? raw_colSpan = rawMap['colSpan'];
+    final int? _colSpan = _boundaryAs<int>(
+      raw_colSpan,
+      colSpanPointer,
+      violations,
+    );
+    if (violations.isNotEmpty) {
+      return BoundaryErr<TilePlacement>(
+        targetType: 'TilePlacement',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<TilePlacement>(
+      TilePlacement.fromTrusted(
+        row: _row!,
+        column: _column!,
+        rowSpan: _rowSpan!,
+        colSpan: _colSpan!,
+      ),
+    );
   }
-}
 
-extension TilePlacementPropertyHelpers on TilePlacement {}
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding TilePlacement',
+      );
+    }
+    final map = <String, Object?>{};
+    map['row'] = this.row;
+    map['column'] = this.column;
+    map['rowSpan'] = this.rowSpan;
+    map['colSpan'] = this.colSpan;
+    return map;
+  }
 
-extension TilePlacementSerialization on TilePlacement {
+  static ZorphyBoundaryResult<TilePlacement> fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return TilePlacement.fromWire(json);
+  }
+
   Map<String, dynamic> toJson() {
-    return _$TilePlacementToJson(this);
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [TilePlacement].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<TilePlacement, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      rowPointer => ZorphyLens<TilePlacement, Object?>(
+        path: rowPointer,
+        get: (root) => root.row,
+        set: (root, value) => root.copyWith(row: value as int),
+      ),
+      columnPointer => ZorphyLens<TilePlacement, Object?>(
+        path: columnPointer,
+        get: (root) => root.column,
+        set: (root, value) => root.copyWith(column: value as int),
+      ),
+      rowSpanPointer => ZorphyLens<TilePlacement, Object?>(
+        path: rowSpanPointer,
+        get: (root) => root.rowSpan,
+        set: (root, value) => root.copyWith(rowSpan: value as int),
+      ),
+      colSpanPointer => ZorphyLens<TilePlacement, Object?>(
+        path: colSpanPointer,
+        get: (root) => root.colSpan,
+        set: (root, value) => root.copyWith(colSpan: value as int),
+      ),
+      _ => null,
+    };
   }
 }
 
-enum TilePlacement$ { row, column, rowSpan, colSpan }
+abstract interface class TilePlacementCopyWith {
+  TilePlacement call({int? row, int? column, int? rowSpan, int? colSpan});
+}
 
-class TilePlacementPatch extends PatchBase<TilePlacement, TilePlacement$> {
-  TilePlacement applyTo(TilePlacement entity) {
-    return entity.patchWithTilePlacement(this);
-  }
+final class _TilePlacementCopyWith implements TilePlacementCopyWith {
+  const _TilePlacementCopyWith(this._value);
 
-  TilePlacementPatch withRow(int? value) {
-    patchMap[TilePlacement$.row] = value;
-    return this;
-  }
+  final TilePlacement _value;
 
-  TilePlacementPatch withColumn(int? value) {
-    patchMap[TilePlacement$.column] = value;
-    return this;
-  }
-
-  TilePlacementPatch withRowSpan(int? value) {
-    patchMap[TilePlacement$.rowSpan] = value;
-    return this;
-  }
-
-  TilePlacementPatch withColSpan(int? value) {
-    patchMap[TilePlacement$.colSpan] = value;
-    return this;
+  @override
+  TilePlacement call({
+    Object? row,
+    Object? column,
+    Object? rowSpan,
+    Object? colSpan,
+  }) {
+    _value;
+    return TilePlacement.fromTrusted(
+      row: row == null ? _value.row : row as int,
+      column: column == null ? _value.column : column as int,
+      rowSpan: rowSpan == null ? _value.rowSpan : rowSpan as int,
+      colSpan: colSpan == null ? _value.colSpan : colSpan as int,
+    );
   }
 }
 
-/// Field descriptors for [TilePlacement] query construction
+class TilePlacementMockData {
+  TilePlacementMockData._();
+
+  static TilePlacement single({int seed = 0, int depth = 0}) {
+    return TilePlacement.fromTrusted(
+      row: seed % 97 + 114,
+      column: seed % 97 + 134,
+      rowSpan: seed % 97 + 796,
+      colSpan: seed % 97 + 850,
+    );
+  }
+
+  static TilePlacement? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<TilePlacement> list({int count = 10}) {
+    return List<TilePlacement>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [TilePlacement] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `TilePlacement.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class TilePlacementLenses {
+  const TilePlacementLenses();
+
+  ZorphyLens<TilePlacement, int> get row =>
+      const ZorphyLens<TilePlacement, int>(
+        path: TilePlacement.rowPointer,
+        get: _getRow,
+        set: _setRow,
+      );
+
+  static int _getRow(TilePlacement root) => root.row;
+
+  static TilePlacement _setRow(TilePlacement root, int value) =>
+      root.copyWith(row: value);
+
+  ZorphyLens<TilePlacement, int> get column =>
+      const ZorphyLens<TilePlacement, int>(
+        path: TilePlacement.columnPointer,
+        get: _getColumn,
+        set: _setColumn,
+      );
+
+  static int _getColumn(TilePlacement root) => root.column;
+
+  static TilePlacement _setColumn(TilePlacement root, int value) =>
+      root.copyWith(column: value);
+
+  ZorphyLens<TilePlacement, int> get rowSpan =>
+      const ZorphyLens<TilePlacement, int>(
+        path: TilePlacement.rowSpanPointer,
+        get: _getRowSpan,
+        set: _setRowSpan,
+      );
+
+  static int _getRowSpan(TilePlacement root) => root.rowSpan;
+
+  static TilePlacement _setRowSpan(TilePlacement root, int value) =>
+      root.copyWith(rowSpan: value);
+
+  ZorphyLens<TilePlacement, int> get colSpan =>
+      const ZorphyLens<TilePlacement, int>(
+        path: TilePlacement.colSpanPointer,
+        get: _getColSpan,
+        set: _setColSpan,
+      );
+
+  static int _getColSpan(TilePlacement root) => root.colSpan;
+
+  static TilePlacement _setColSpan(TilePlacement root, int value) =>
+      root.copyWith(colSpan: value);
+}
+
+/// Typed field descriptors over [TilePlacement] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `TilePlacementFields.all`.
 abstract final class TilePlacementFields {
-  static const row = Field<TilePlacement, int>('row', _$row);
+  static const ZorphyField<TilePlacement, int> row =
+      ZorphyField<TilePlacement, int>(
+        name: 'row',
+        jsonKey: 'row',
+        pointer: TilePlacement.rowPointer,
+        get: _getRow,
+        set: _setRow,
+      );
 
-  static const column = Field<TilePlacement, int>('column', _$column);
+  static const ZorphyField<TilePlacement, int> column =
+      ZorphyField<TilePlacement, int>(
+        name: 'column',
+        jsonKey: 'column',
+        pointer: TilePlacement.columnPointer,
+        get: _getColumn,
+        set: _setColumn,
+      );
 
-  static const rowSpan = Field<TilePlacement, int>('rowSpan', _$rowSpan);
+  static const ZorphyField<TilePlacement, int> rowSpan =
+      ZorphyField<TilePlacement, int>(
+        name: 'rowSpan',
+        jsonKey: 'rowSpan',
+        pointer: TilePlacement.rowSpanPointer,
+        get: _getRowSpan,
+        set: _setRowSpan,
+      );
 
-  static const colSpan = Field<TilePlacement, int>('colSpan', _$colSpan);
+  static const ZorphyField<TilePlacement, int> colSpan =
+      ZorphyField<TilePlacement, int>(
+        name: 'colSpan',
+        jsonKey: 'colSpan',
+        pointer: TilePlacement.colSpanPointer,
+        get: _getColSpan,
+        set: _setColSpan,
+      );
 
-  static int _$row(TilePlacement e) {
-    return e.row;
-  }
+  static final List<ZorphyField<TilePlacement, Object?>> all =
+      List.unmodifiable([
+        row.asObject,
+        column.asObject,
+        rowSpan.asObject,
+        colSpan.asObject,
+      ]);
 
-  static int _$column(TilePlacement e) {
-    return e.column;
-  }
+  static int _getRow(TilePlacement root) => root.row;
 
-  static int _$rowSpan(TilePlacement e) {
-    return e.rowSpan;
-  }
+  static TilePlacement _setRow(TilePlacement root, int value) =>
+      root.copyWith(row: value);
 
-  static int _$colSpan(TilePlacement e) {
-    return e.colSpan;
-  }
-}
+  static int _getColumn(TilePlacement root) => root.column;
 
-extension TilePlacementCompareE on TilePlacement {
-  Map<String, dynamic> compareToTilePlacement(TilePlacement other) {
-    final Map<String, dynamic> diff = {};
+  static TilePlacement _setColumn(TilePlacement root, int value) =>
+      root.copyWith(column: value);
 
-    if (row != other.row) {
-      diff['row'] = () => other.row;
-    }
+  static int _getRowSpan(TilePlacement root) => root.rowSpan;
 
-    if (column != other.column) {
-      diff['column'] = () => other.column;
-    }
+  static TilePlacement _setRowSpan(TilePlacement root, int value) =>
+      root.copyWith(rowSpan: value);
 
-    if (rowSpan != other.rowSpan) {
-      diff['rowSpan'] = () => other.rowSpan;
-    }
+  static int _getColSpan(TilePlacement root) => root.colSpan;
 
-    if (colSpan != other.colSpan) {
-      diff['colSpan'] = () => other.colSpan;
-    }
-    return diff;
-  }
+  static TilePlacement _setColSpan(TilePlacement root, int value) =>
+      root.copyWith(colSpan: value);
 }

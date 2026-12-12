@@ -1,32 +1,24 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../dashboard_port.dart';
-import '../../entities/dashboard/dashboard.dart';
+import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
+import '../../result_x.dart';
 
-/// Parameters for [SaveDashboardUseCase].
-class SaveDashboardParams {
-  const SaveDashboardParams({required this.dashboard});
-
-  final Dashboard dashboard;
-}
-
-/// Dashboard lifecycle (FR-003): persists [SaveDashboardParams.dashboard]
-/// through BOTH persistence faces — the repository (domain state) and the
-/// port (the layout snapshot platform adapters mirror).
-class SaveDashboardUseCase extends UseCase<void, SaveDashboardParams> {
+/// Dashboard lifecycle (FR-003): persists the stored board through BOTH
+/// persistence faces — the repository (domain state) and the port (the
+/// layout snapshot platform adapters mirror).
+final class SaveDashboardUseCase extends ZfaUseCase<SaveDashboardIntent, void> {
   SaveDashboardUseCase(this._repository, this._port);
 
   final DashboardRepository _repository;
   final DashboardPort _port;
 
   @override
-  Future<void> execute(
-    SaveDashboardParams params,
-    CancelToken? cancelToken,
-  ) async {
-    cancelToken?.throwIfCancelled();
-    await _repository.update(params.dashboard);
-    await _port.saveLayout(params.dashboard.id, params.dashboard.tiles);
+  Future<void> execute(SaveDashboardIntent intent, ZfaContext ctx) async {
+    final dashboard = (await _repository.get(intent.dashboardId, ctx)).orThrow;
+    ctx.throwIfCancelled();
+    final updated = (await _repository.update(dashboard, ctx)).orThrow;
+    (await _port.saveLayout(updated.id, updated.tiles, ctx)).orThrow;
   }
 }

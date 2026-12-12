@@ -1,41 +1,46 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
-/// Typed dashboard errors (FR-003 contracts): thin subclasses of
-/// Zuraffa's platform exception carrying stable wire codes, so hosts can
-/// catch either the typed class or match on `code`.
+/// Stable machine-readable codes the dashboard layer reports.
+abstract final class DashboardFailureCodes {
+  /// No dashboard matches the queried id.
+  static const String dashboardNotFound = 'dashboard_not_found';
 
-/// No dashboard matches the queried id.
-class DashboardNotFoundException extends ZuraffaPlatformException {
-  const DashboardNotFoundException(String id)
-    : super(
-        code: 'dashboard_not_found',
-        message: 'No dashboard with id "$id" exists.',
-      );
+  /// No tile matches the queried id within its dashboard.
+  static const String tileNotFound = 'tile_not_found';
+
+  /// The dashboard already holds a tile with the incoming id.
+  static const String duplicateTile = 'duplicate_tile';
+
+  /// A dashboard with the incoming id already exists.
+  static const String duplicateDashboard = 'duplicate_dashboard';
 }
 
-/// No tile matches the queried id within the dashboard.
-class TileNotFoundException extends ZuraffaPlatformException {
-  const TileNotFoundException(String dashboardId, String tileId)
-    : super(
-        code: 'tile_not_found',
+/// Typed dashboard failures (FR-003 contracts), built as [AppFailure]
+/// variants with stable wire codes so hosts can match on `code`.
+abstract final class DashboardFailures {
+  /// No dashboard matches the queried [id].
+  static AppFailure dashboardNotFound(String id) => AppFailure.notFound(
+    message: 'No dashboard with id "$id" exists.',
+    code: DashboardFailureCodes.dashboardNotFound,
+  );
+
+  /// No tile matches the queried [tileId] within [dashboardId].
+  static AppFailure tileNotFound(String dashboardId, String tileId) =>
+      AppFailure.notFound(
         message: 'Dashboard "$dashboardId" has no tile with id "$tileId".',
+        code: DashboardFailureCodes.tileNotFound,
       );
-}
 
-/// The dashboard already holds a tile with the incoming id.
-class DuplicateTileException extends ZuraffaPlatformException {
-  const DuplicateTileException(String dashboardId, String tileId)
-    : super(
-        code: 'duplicate_tile',
+  /// The dashboard already holds a tile with the incoming [tileId].
+  static AppFailure duplicateTile(String dashboardId, String tileId) =>
+      AppFailure.conflict(
         message: 'Dashboard "$dashboardId" already has a tile "$tileId".',
+        code: DashboardFailureCodes.duplicateTile,
       );
-}
 
-/// A dashboard with the incoming id already exists.
-class DuplicateDashboardException extends ZuraffaPlatformException {
-  const DuplicateDashboardException(String id)
-    : super(
-        code: 'duplicate_dashboard',
-        message: 'A dashboard with id "$id" already exists.',
-      );
+  /// A dashboard with the incoming [id] already exists.
+  static AppFailure duplicateDashboard(String id) => AppFailure.conflict(
+    message: 'A dashboard with id "$id" already exists.',
+    code: DashboardFailureCodes.duplicateDashboard,
+  );
 }

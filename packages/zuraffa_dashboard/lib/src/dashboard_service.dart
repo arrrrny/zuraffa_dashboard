@@ -1,6 +1,9 @@
+import 'package:zuraffa_core/zuraffa_core.dart';
+
 import 'domain/dashboard_port.dart';
 import 'domain/entities/dashboard/dashboard.dart';
 import 'domain/entities/dashboard_tile/dashboard_tile.dart';
+import 'domain/intents/dashboard_intents.dart';
 import 'domain/repositories/dashboard_repository.dart';
 import 'domain/usecases/dashboard/add_tile_usecase.dart';
 import 'domain/usecases/dashboard/create_dashboard_usecase.dart';
@@ -13,20 +16,22 @@ import 'domain/usecases/dashboard/reset_dashboard_usecase.dart';
 import 'domain/usecases/dashboard/save_dashboard_usecase.dart';
 
 /// The dashboard facade (FR-004): every common journey one call away,
-/// backed by the use cases. Hosts resolve this from GetIt after
-/// [registerDashboardDependencies].
-class DashboardService {
-  DashboardService({required DashboardPort port, required DashboardRepository repository})
-    : _port = port,
-      _create = CreateDashboardUseCase(repository),
-      _list = ListDashboardsUseCase(repository),
-      _get = GetDashboardUseCase(repository),
-      _save = SaveDashboardUseCase(repository, port),
-      _addTile = AddTileUseCase(repository),
-      _removeTile = RemoveTileUseCase(repository),
-      _moveTile = MoveTileUseCase(repository),
-      _resizeTile = ResizeTileUseCase(repository),
-      _reset = ResetDashboardUseCase(repository, port);
+/// backed by the use cases. Constructed by [DashboardModule] with explicit
+/// constructor-injected ports — there is no service locator.
+final class DashboardService {
+  DashboardService({
+    required DashboardPort port,
+    required DashboardRepository repository,
+  }) : _port = port,
+       _create = CreateDashboardUseCase(repository),
+       _list = ListDashboardsUseCase(repository),
+       _get = GetDashboardUseCase(repository),
+       _save = SaveDashboardUseCase(repository, port),
+       _addTile = AddTileUseCase(repository),
+       _removeTile = RemoveTileUseCase(repository),
+       _moveTile = MoveTileUseCase(repository),
+       _resizeTile = ResizeTileUseCase(repository),
+       _reset = ResetDashboardUseCase(repository, port);
 
   final DashboardPort _port;
   final CreateDashboardUseCase _create;
@@ -40,64 +45,94 @@ class DashboardService {
   final ResetDashboardUseCase _reset;
 
   /// Creates and persists an empty board.
-  Future<Dashboard> create({
+  Future<Result<Dashboard, AppFailure>> create({
     required String id,
     required String title,
     required String owner,
-  }) =>
-      _create.execute(CreateDashboardParams(id: id, title: title, owner: owner), null);
+    required ZfaContext context,
+  }) => _create.call(
+    CreateDashboardIntent(id: id, title: title, owner: owner),
+    context,
+  );
 
   /// Lists the boards owned by [owner].
-  Future<List<Dashboard>> list(String owner) =>
-      _list.execute(ListDashboardsParams(owner: owner), null);
+  Future<Result<List<Dashboard>, AppFailure>> list(
+    String owner,
+    ZfaContext context,
+  ) => _list.call(ListDashboardsIntent(owner: owner), context);
 
   /// Loads the board with [id].
-  Future<Dashboard> get(String id) => _get.execute(GetDashboardParams(id: id), null);
+  Future<Result<Dashboard, AppFailure>> get(String id, ZfaContext context) =>
+      _get.call(GetDashboardIntent(id: id), context);
 
-  /// Persists the board through the repository and the port.
-  Future<void> save(Dashboard dashboard) =>
-      _save.execute(SaveDashboardParams(dashboard: dashboard), null);
+  /// Persists the stored board through the repository and the port.
+  Future<Result<void, AppFailure>> save(
+    Dashboard dashboard,
+    ZfaContext context,
+  ) => _save.call(SaveDashboardIntent(dashboardId: dashboard.id), context);
 
   /// Appends [tile] to the board [dashboardId].
-  Future<Dashboard> addTile(String dashboardId, DashboardTile tile) =>
-      _addTile.execute(AddTileParams(dashboardId: dashboardId, tile: tile), null);
+  Future<Result<Dashboard, AppFailure>> addTile(
+    String dashboardId,
+    DashboardTile tile,
+    ZfaContext context,
+  ) => _addTile.call(
+    AddTileIntent(dashboardId: dashboardId, tile: tile.toJson()),
+    context,
+  );
 
   /// Removes the tile [tileId] from the board [dashboardId].
-  Future<Dashboard> removeTile(String dashboardId, String tileId) =>
-      _removeTile.execute(RemoveTileParams(dashboardId: dashboardId, tileId: tileId), null);
+  Future<Result<Dashboard, AppFailure>> removeTile(
+    String dashboardId,
+    String tileId,
+    ZfaContext context,
+  ) => _removeTile.call(
+    RemoveTileIntent(dashboardId: dashboardId, tileId: tileId),
+    context,
+  );
 
   /// Moves the tile [tileId] to [row]/[column].
-  Future<Dashboard> moveTile(
+  Future<Result<Dashboard, AppFailure>> moveTile(
     String dashboardId,
     String tileId, {
     required int row,
     required int column,
-  }) =>
-      _moveTile.execute(MoveTileParams(
-        dashboardId: dashboardId,
-        tileId: tileId,
-        row: row,
-        column: column,
-      ), null);
+    required ZfaContext context,
+  }) => _moveTile.call(
+    MoveTileIntent(
+      dashboardId: dashboardId,
+      tileId: tileId,
+      row: row,
+      column: column,
+    ),
+    context,
+  );
 
   /// Resizes the tile [tileId] to [rowSpan] x [colSpan].
-  Future<Dashboard> resizeTile(
+  Future<Result<Dashboard, AppFailure>> resizeTile(
     String dashboardId,
     String tileId, {
     required int rowSpan,
     required int colSpan,
-  }) =>
-      _resizeTile.execute(ResizeTileParams(
-        dashboardId: dashboardId,
-        tileId: tileId,
-        rowSpan: rowSpan,
-        colSpan: colSpan,
-      ), null);
+    required ZfaContext context,
+  }) => _resizeTile.call(
+    ResizeTileIntent(
+      dashboardId: dashboardId,
+      tileId: tileId,
+      rowSpan: rowSpan,
+      colSpan: colSpan,
+    ),
+    context,
+  );
 
   /// Restores the board [dashboardId] to the owner's default template.
-  Future<Dashboard> reset(String dashboardId) =>
-      _reset.execute(ResetDashboardParams(dashboardId: dashboardId), null);
+  Future<Result<Dashboard, AppFailure>> reset(
+    String dashboardId,
+    ZfaContext context,
+  ) => _reset.call(ResetDashboardIntent(dashboardId: dashboardId), context);
 
   /// The persisted layouts mirrored through the port (diagnostics).
-  Future<Map<String, List<DashboardTile>>> layouts() => _port.loadLayouts();
+  Future<Result<Map<String, List<DashboardTile>>, AppFailure>> layouts(
+    ZfaContext context,
+  ) => _port.loadLayouts(context);
 }

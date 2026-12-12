@@ -1,26 +1,17 @@
 // dart format width=80
-// ignore_for_file: UNNECESSARY_CAST
-// ignore_for_file: type=lint
-
 part of 'dashboard_tile.dart';
 
-// **************************************************************************
-// ZorphyGenerator
-// **************************************************************************
-
-@JsonSerializable(explicitToJson: true, checked: true)
-class DashboardTile {
-  DashboardTile({
-    required String this.id,
-    required String this.type,
-    required String this.title,
-    required TilePlacement this.placement,
-    required bool this.enabled,
-    required Map<String, Object?> this.config,
-  });
-
-  factory DashboardTile.fromJson(Map<String, dynamic> json) =>
-      _$DashboardTileFromJson(json);
+// ignore_for_file: UNNECESSARY_CAST
+// ignore_for_file: type=lint
+final class DashboardTile implements ZorphyValueBase {
+  DashboardTile.fromTrusted({
+    required this.id,
+    required this.type,
+    required this.title,
+    required this.placement,
+    required this.enabled,
+    required Map<String, Object?> config,
+  }) : config = Map<String, Object?>.of(config);
 
   final String id;
 
@@ -34,350 +25,578 @@ class DashboardTile {
 
   final Map<String, Object?> config;
 
-  DashboardTile copyWith({
-    String? id,
-    String? type,
-    String? title,
-    TilePlacement? placement,
-    bool? enabled,
-    Map<String, Object?>? config,
-  }) {
-    return DashboardTile(
-      id: id ?? this.id,
-      type: type ?? this.type,
-      title: title ?? this.title,
-      placement: placement ?? this.placement,
-      enabled: enabled ?? this.enabled,
-      config: config ?? this.config,
-    );
-  }
+  static const DashboardTileLenses lenses = DashboardTileLenses();
 
-  /// Returns a copy of this entity with [field] set to [value].
-  ///
-  /// Delegates to [copyWith]: the receiver is never mutated and a
-  /// null [value] keeps the current field value.
-  DashboardTile copyWithField<T>(Field<DashboardTile, T> field, T value) {
-    switch (field.name) {
-      case 'id':
-        return copyWith(id: value as String);
-      case 'type':
-        return copyWith(type: value as String);
-      case 'title':
-        return copyWith(title: value as String);
-      case 'placement':
-        return copyWith(placement: value as TilePlacement);
-      case 'enabled':
-        return copyWith(enabled: value as bool);
-      case 'config':
-        return copyWith(config: value as Map<String, Object?>);
-      default:
-        throw ArgumentError.value(
-          field.name,
-          'field',
-          'DashboardTile has no settable field with this name',
-        );
-    }
-  }
+  static const String idPointer = '/id';
 
-  DashboardTile copyWithDashboardTile({
-    String? id,
-    String? type,
-    String? title,
-    TilePlacement? placement,
-    bool? enabled,
-    Map<String, Object?>? config,
-  }) {
-    return copyWith(
-      id: id,
-      type: type,
-      title: title,
-      placement: placement,
-      enabled: enabled,
-      config: config,
-    );
-  }
+  static const String typePointer = '/type';
 
-  DashboardTile patchWithDashboardTile([DashboardTilePatch? patchInput]) {
-    final _patcher = patchInput ?? DashboardTilePatch();
-    final _patchMap = _patcher.patchMap;
-    return DashboardTile(
-      id: _patchMap.containsKey(DashboardTile$.id)
-          ? ((_patchMap[DashboardTile$.id] is Function)
-                    ? _patchMap[DashboardTile$.id](this.id)
-                    : (_patchMap[DashboardTile$.id] is Patch)
-                    ? _patchMap[DashboardTile$.id].applyTo(this.id)
-                    : _patchMap[DashboardTile$.id])
-                as String
-          : this.id,
-      type: _patchMap.containsKey(DashboardTile$.type)
-          ? ((_patchMap[DashboardTile$.type] is Function)
-                    ? _patchMap[DashboardTile$.type](this.type)
-                    : (_patchMap[DashboardTile$.type] is Patch)
-                    ? _patchMap[DashboardTile$.type].applyTo(this.type)
-                    : _patchMap[DashboardTile$.type])
-                as String
-          : this.type,
-      title: _patchMap.containsKey(DashboardTile$.title)
-          ? ((_patchMap[DashboardTile$.title] is Function)
-                    ? _patchMap[DashboardTile$.title](this.title)
-                    : (_patchMap[DashboardTile$.title] is Patch)
-                    ? _patchMap[DashboardTile$.title].applyTo(this.title)
-                    : _patchMap[DashboardTile$.title])
-                as String
-          : this.title,
-      placement: _patchMap.containsKey(DashboardTile$.placement)
-          ? ((_patchMap[DashboardTile$.placement] is Function)
-                    ? _patchMap[DashboardTile$.placement](this.placement)
-                    : (_patchMap[DashboardTile$.placement] is Patch)
-                    ? _patchMap[DashboardTile$.placement].applyTo(
-                        this.placement,
-                      )
-                    : _patchMap[DashboardTile$.placement])
-                as TilePlacement
-          : this.placement,
-      enabled: _patchMap.containsKey(DashboardTile$.enabled)
-          ? ((_patchMap[DashboardTile$.enabled] is Function)
-                    ? _patchMap[DashboardTile$.enabled](this.enabled)
-                    : (_patchMap[DashboardTile$.enabled] is Patch)
-                    ? _patchMap[DashboardTile$.enabled].applyTo(this.enabled)
-                    : _patchMap[DashboardTile$.enabled])
-                as bool
-          : this.enabled,
-      config: _patchMap.containsKey(DashboardTile$.config)
-          ? ((_patchMap[DashboardTile$.config] is Function)
-                    ? _patchMap[DashboardTile$.config](this.config)
-                    : (_patchMap[DashboardTile$.config] is Patch)
-                    ? _patchMap[DashboardTile$.config].applyTo(this.config)
-                    : _patchMap[DashboardTile$.config])
-                as Map<String, Object?>
-          : this.config,
-    );
-  }
+  static const String titlePointer = '/title';
+
+  static const String placementPointer = '/placement';
+
+  static const String enabledPointer = '/enabled';
+
+  static const String configPointer = '/config';
+
+  DashboardTileCopyWith get copyWith => _DashboardTileCopyWith(this);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is DashboardTile &&
-        id == other.id &&
-        type == other.type &&
-        title == other.title &&
-        placement == other.placement &&
-        enabled == other.enabled &&
-        config == other.config;
+        this.id == other.id &&
+        this.type == other.type &&
+        this.title == other.title &&
+        this.placement == other.placement &&
+        this.enabled == other.enabled &&
+        ZorphyCollections.equals(this.config, other.config);
   }
 
   @override
-  int get hashCode {
-    return Object.hash(
-      this.id,
-      this.type,
-      this.title,
-      this.placement,
-      this.enabled,
-      this.config,
+  int get hashCode => Object.hashAll([
+    id,
+    type,
+    title,
+    placement,
+    enabled,
+    ZorphyCollections.hash(config),
+  ]);
+
+  @override
+  String toString() =>
+      'DashboardTile(id: ${id}, type: ${type}, title: ${title}, placement: ${placement}, enabled: ${enabled}, config: ${config})';
+
+  static ZorphyBoundaryResult<DashboardTile> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+    int depth = 0,
+    int maxDepth = 64,
+  }) {
+    final violations = <FieldViolation>[];
+    var rawMap = raw;
+    final persistedVersion = rawMap['schemaVersion'] ?? 1;
+    if (persistedVersion is! int) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion > 1) {
+      violations.add(
+        FieldViolation(
+          path: '/schemaVersion',
+          expected: 'int <= 1',
+          actual: _boundaryDescribe(persistedVersion),
+        ),
+      );
+    } else if (persistedVersion < 1) {
+      rawMap = rawMap;
+    }
+    if (rawMap.containsKey('schemaVersion')) {
+      rawMap = Map<String, Object?>.of(rawMap)..remove('schemaVersion');
+    }
+    if (depth > maxDepth) {
+      return BoundaryErr<DashboardTile>(
+        targetType: 'DashboardTile',
+        violations: <FieldViolation>[
+          FieldViolation(
+            path: '',
+            expected: 'depth <= $maxDepth',
+            actual: 'depth $depth',
+            code: 'max_depth_exceeded',
+          ),
+        ],
+      );
+    }
+    if (mode == ZorphyWireMode.strict) {
+      for (final key in rawMap.keys) {
+        if (!<String>{
+          'id',
+          'type',
+          'title',
+          'placement',
+          'enabled',
+          'config',
+        }.contains(key)) {
+          violations.add(
+            FieldViolation(
+              path: '/${ZorphyPatchWire.pointerToken(key)}',
+              expected: 'a declared field',
+              actual: 'unknown key',
+              code: 'unknown_field',
+            ),
+          );
+        }
+      }
+    }
+    final Object? raw_id = rawMap['id'];
+    final String? _id = _boundaryAs<String>(raw_id, idPointer, violations);
+    final Object? raw_type = rawMap['type'];
+    final String? _type = _boundaryAs<String>(
+      raw_type,
+      typePointer,
+      violations,
+    );
+    final Object? raw_title = rawMap['title'];
+    final String? _title = _boundaryAs<String>(
+      raw_title,
+      titlePointer,
+      violations,
+    );
+    final Object? raw_placement = rawMap['placement'];
+    TilePlacement? _placement;
+    final map_placement = _boundaryObject(
+      raw_placement,
+      placementPointer,
+      violations,
+    );
+    if (map_placement != null) {
+      TilePlacement.fromWire(
+        map_placement,
+        mode: mode,
+        depth: depth + 1,
+        maxDepth: maxDepth,
+      ).fold(
+        (value) {
+          _placement = value;
+        },
+        (error) => violations.addAll(
+          _boundaryPrefix(error.violations, placementPointer),
+        ),
+      );
+    }
+    final Object? raw_enabled = rawMap['enabled'];
+    final bool? _enabled = _boundaryAs<bool>(
+      raw_enabled,
+      enabledPointer,
+      violations,
+    );
+    final Object? raw_config = rawMap['config'];
+    Map<String, Object?>? _config;
+    final map_config = _boundaryObject(raw_config, configPointer, violations);
+    if (map_config != null) {
+      final decoded_config = <String, Object?>{};
+      for (final entry in map_config.entries) {
+        final path_config =
+            configPointer + '/' + ZorphyPatchWire.pointerToken(entry.key);
+        if (map_config[entry.key] == null) {
+          decoded_config[entry.key] = null;
+        } else {
+          final element_config = _boundaryAs<Object?>(
+            map_config[entry.key],
+            path_config,
+            violations,
+          );
+          if (element_config != null) {
+            decoded_config[entry.key] = element_config;
+          }
+        }
+      }
+      _config = decoded_config;
+    }
+    if (violations.isNotEmpty) {
+      return BoundaryErr<DashboardTile>(
+        targetType: 'DashboardTile',
+        violations: violations,
+      );
+    }
+    return BoundaryOk<DashboardTile>(
+      DashboardTile.fromTrusted(
+        id: _id!,
+        type: _type!,
+        title: _title!,
+        placement: _placement!,
+        enabled: _enabled!,
+        config: _config!,
+      ),
     );
   }
 
-  @override
-  String toString() {
-    return 'DashboardTile(' +
-        'id: ${id}' +
-        ', ' +
-        'type: ${type}' +
-        ', ' +
-        'title: ${title}' +
-        ', ' +
-        'placement: ${placement}' +
-        ', ' +
-        'enabled: ${enabled}' +
-        ', ' +
-        'config: ${config})';
-  }
-
-  Map<String, dynamic> toJsonLean() {
-    final Map<String, dynamic> data = _$DashboardTileToJson(this);
-    _sanitizeJson(data);
-    return data;
-  }
-
-  dynamic _sanitizeJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      json.remove('__typename');
-      return json..forEach((key, value) {
-        json[key] = _sanitizeJson(value);
-      });
-    } else if (json is List) {
-      return json.map((e) => _sanitizeJson(e)).toList();
+  Map<String, Object?> toWire({int depth = 0, int maxDepth = 64}) {
+    if (depth > maxDepth) {
+      throw StateError(
+        'max_depth_exceeded: depth $depth > maxDepth $maxDepth while encoding DashboardTile',
+      );
     }
-    return json;
-  }
-}
-
-extension DashboardTilePropertyHelpers on DashboardTile {
-  bool get hasId {
-    return this.id.isNotEmpty;
-  }
-
-  bool get noId {
-    return this.id.isEmpty;
-  }
-
-  bool get hasType {
-    return this.type.isNotEmpty;
+    final map = <String, Object?>{};
+    map['id'] = this.id;
+    map['type'] = this.type;
+    map['title'] = this.title;
+    map['placement'] = this.placement.toWire(
+      depth: depth + 1,
+      maxDepth: maxDepth,
+    );
+    map['enabled'] = this.enabled;
+    map['config'] = this.config;
+    return map;
   }
 
-  bool get noType {
-    return this.type.isEmpty;
-  }
-
-  bool get hasTitle {
-    return this.title.isNotEmpty;
-  }
-
-  bool get noTitle {
-    return this.title.isEmpty;
-  }
-
-  bool get hasConfig {
-    return this.config.isNotEmpty;
-  }
-
-  bool get noConfig {
-    return this.config.isEmpty;
-  }
-}
-
-extension DashboardTileSerialization on DashboardTile {
-  Map<String, dynamic> toJson() {
-    return _$DashboardTileToJson(this);
-  }
-}
-
-enum DashboardTile$ { id, type, title, placement, enabled, config }
-
-class DashboardTilePatch extends PatchBase<DashboardTile, DashboardTile$> {
-  DashboardTile applyTo(DashboardTile entity) {
-    return entity.patchWithDashboardTile(this);
-  }
-
-  DashboardTilePatch withId(String? value) {
-    patchMap[DashboardTile$.id] = value;
-    return this;
-  }
-
-  DashboardTilePatch withType(String? value) {
-    patchMap[DashboardTile$.type] = value;
-    return this;
-  }
-
-  DashboardTilePatch withTitle(String? value) {
-    patchMap[DashboardTile$.title] = value;
-    return this;
-  }
-
-  DashboardTilePatch withPlacement(TilePlacement? value) {
-    patchMap[DashboardTile$.placement] = value;
-    return this;
-  }
-
-  DashboardTilePatch withPlacementPatch(TilePlacementPatch patch) {
-    patchMap[DashboardTile$.placement] = patch;
-    return this;
-  }
-
-  DashboardTilePatch withPlacementPatchFunc(
-    TilePlacementPatch Function(TilePlacementPatch) patch,
+  static ZorphyBoundaryResult<DashboardTile> fromJson(
+    Map<String, dynamic> json,
   ) {
-    patchMap[DashboardTile$.placement] = (dynamic current) {
-      var currentPatch = TilePlacementPatch();
-      return patch(currentPatch).applyTo(current as TilePlacement);
+    return DashboardTile.fromWire(json);
+  }
+
+  Map<String, dynamic> toJson() {
+    return toWire();
+  }
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [DashboardTile].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<DashboardTile, Object?>? resolvePath(String pointer) {
+    final separator = pointer.indexOf('/', 1);
+    if (separator > 0) {
+      final remainder = pointer.substring(separator);
+      if (pointer.startsWith('/placement/')) {
+        final nested = TilePlacement.resolvePath(remainder);
+        if (nested == null) return null;
+        return ZorphyLens<DashboardTile, TilePlacement>(
+          path: placementPointer,
+          get: (root) => root.placement,
+          set: (root, value) =>
+              root.copyWith(placement: value as TilePlacement),
+        ).then(nested);
+      }
+    }
+    return switch (pointer) {
+      idPointer => ZorphyLens<DashboardTile, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      typePointer => ZorphyLens<DashboardTile, Object?>(
+        path: typePointer,
+        get: (root) => root.type,
+        set: (root, value) => root.copyWith(type: value as String),
+      ),
+      titlePointer => ZorphyLens<DashboardTile, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String),
+      ),
+      placementPointer => ZorphyLens<DashboardTile, Object?>(
+        path: placementPointer,
+        get: (root) => root.placement,
+        set: (root, value) => root.copyWith(placement: value as TilePlacement),
+      ),
+      enabledPointer => ZorphyLens<DashboardTile, Object?>(
+        path: enabledPointer,
+        get: (root) => root.enabled,
+        set: (root, value) => root.copyWith(enabled: value as bool),
+      ),
+      configPointer => ZorphyLens<DashboardTile, Object?>(
+        path: configPointer,
+        get: (root) => root.config,
+        set: (root, value) =>
+            root.copyWith(config: value as Map<String, Object?>),
+      ),
+      _ => null,
     };
-    return this;
-  }
-
-  DashboardTilePatch withEnabled(bool? value) {
-    patchMap[DashboardTile$.enabled] = value;
-    return this;
-  }
-
-  DashboardTilePatch withConfig(Map<String, Object?>? value) {
-    patchMap[DashboardTile$.config] = value;
-    return this;
   }
 }
 
-/// Field descriptors for [DashboardTile] query construction
+abstract interface class DashboardTileCopyWith {
+  DashboardTile call({
+    String? id,
+    String? type,
+    String? title,
+    TilePlacement? placement,
+    bool? enabled,
+    Map<String, Object?>? config,
+  });
+}
+
+final class _DashboardTileCopyWith implements DashboardTileCopyWith {
+  const _DashboardTileCopyWith(this._value);
+
+  final DashboardTile _value;
+
+  @override
+  DashboardTile call({
+    Object? id,
+    Object? type,
+    Object? title,
+    Object? placement,
+    Object? enabled,
+    Object? config,
+  }) {
+    _value;
+    return DashboardTile.fromTrusted(
+      id: id == null ? _value.id : id as String,
+      type: type == null ? _value.type : type as String,
+      title: title == null ? _value.title : title as String,
+      placement: placement == null
+          ? _value.placement
+          : placement as TilePlacement,
+      enabled: enabled == null ? _value.enabled : enabled as bool,
+      config: config == null ? _value.config : config as Map<String, Object?>,
+    );
+  }
+}
+
+class DashboardTileMockData {
+  DashboardTileMockData._();
+
+  static DashboardTile single({int seed = 0, int depth = 0}) {
+    throw UnsupportedError(
+      'DashboardTileMockData has no seedable value: placement is TilePlacement, which this emitter cannot seed',
+    );
+  }
+
+  static DashboardTile? maybeSingle({int seed = 0, int depth = 0}) {
+    try {
+      return single(seed: seed, depth: depth);
+    } on UnsupportedError {
+      return null;
+    }
+  }
+
+  static List<DashboardTile> list({int count = 10}) {
+    return List<DashboardTile>.generate(count, (index) => single(seed: index));
+  }
+}
+
+String _boundaryDescribe(Object? value) {
+  if (value == null) return 'null';
+  final text = value.toString();
+  final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
+  return '${value.runtimeType} ("$clipped")';
+}
+
+List<FieldViolation> _boundaryPrefix(
+  List<FieldViolation> violations,
+  String path,
+) {
+  return violations
+      .map(
+        (violation) => FieldViolation(
+          path: path + violation.path,
+          expected: violation.expected,
+          actual: violation.actual,
+          code: violation.code,
+        ),
+      )
+      .toList();
+}
+
+T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
+  if (value is T) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: '$T',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+Map<String, Object?>? _boundaryObject(
+  Object? value,
+  String path,
+  List<FieldViolation> violations,
+) {
+  if (value is Map<String, Object?>) return value;
+  violations.add(
+    FieldViolation(
+      path: path,
+      expected: 'Map<String, Object?>',
+      actual: _boundaryDescribe(value),
+    ),
+  );
+  return null;
+}
+
+/// Typed lenses over [DashboardTile] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `DashboardTile.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class DashboardTileLenses {
+  const DashboardTileLenses();
+
+  ZorphyLens<DashboardTile, String> get id =>
+      const ZorphyLens<DashboardTile, String>(
+        path: DashboardTile.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(DashboardTile root) => root.id;
+
+  static DashboardTile _setId(DashboardTile root, String value) =>
+      root.copyWith(id: value);
+
+  ZorphyLens<DashboardTile, String> get type =>
+      const ZorphyLens<DashboardTile, String>(
+        path: DashboardTile.typePointer,
+        get: _getType,
+        set: _setType,
+      );
+
+  static String _getType(DashboardTile root) => root.type;
+
+  static DashboardTile _setType(DashboardTile root, String value) =>
+      root.copyWith(type: value);
+
+  ZorphyLens<DashboardTile, String> get title =>
+      const ZorphyLens<DashboardTile, String>(
+        path: DashboardTile.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String _getTitle(DashboardTile root) => root.title;
+
+  static DashboardTile _setTitle(DashboardTile root, String value) =>
+      root.copyWith(title: value);
+
+  ZorphyLens<DashboardTile, TilePlacement> get placement =>
+      const ZorphyLens<DashboardTile, TilePlacement>(
+        path: DashboardTile.placementPointer,
+        get: _getPlacement,
+        set: _setPlacement,
+      );
+
+  static TilePlacement _getPlacement(DashboardTile root) => root.placement;
+
+  static DashboardTile _setPlacement(DashboardTile root, TilePlacement value) =>
+      root.copyWith(placement: value);
+
+  ZorphyLens<DashboardTile, bool> get enabled =>
+      const ZorphyLens<DashboardTile, bool>(
+        path: DashboardTile.enabledPointer,
+        get: _getEnabled,
+        set: _setEnabled,
+      );
+
+  static bool _getEnabled(DashboardTile root) => root.enabled;
+
+  static DashboardTile _setEnabled(DashboardTile root, bool value) =>
+      root.copyWith(enabled: value);
+
+  ZorphyLens<DashboardTile, Map<String, Object?>> get config =>
+      const ZorphyLens<DashboardTile, Map<String, Object?>>(
+        path: DashboardTile.configPointer,
+        get: _getConfig,
+        set: _setConfig,
+      );
+
+  static Map<String, Object?> _getConfig(DashboardTile root) => root.config;
+
+  static DashboardTile _setConfig(
+    DashboardTile root,
+    Map<String, Object?> value,
+  ) => root.copyWith(config: value);
+}
+
+/// Typed field descriptors over [DashboardTile] — one
+/// `ZorphyField` per payload field, inherited fields
+/// included (issue #247).
+///
+/// Query with the predicate methods, sort with `asc` /
+/// `desc`, resolve wire pointers through
+/// `DashboardTileFields.all`.
 abstract final class DashboardTileFields {
-  static const id = Field<DashboardTile, String>('id', _$id);
+  static const ZorphyField<DashboardTile, String> id =
+      ZorphyField<DashboardTile, String>(
+        name: 'id',
+        jsonKey: 'id',
+        pointer: DashboardTile.idPointer,
+        get: _getId,
+        set: _setId,
+      );
 
-  static const type = Field<DashboardTile, String>('type', _$type);
+  static const ZorphyField<DashboardTile, String> type =
+      ZorphyField<DashboardTile, String>(
+        name: 'type',
+        jsonKey: 'type',
+        pointer: DashboardTile.typePointer,
+        get: _getType,
+        set: _setType,
+      );
 
-  static const title = Field<DashboardTile, String>('title', _$title);
+  static const ZorphyField<DashboardTile, String> title =
+      ZorphyField<DashboardTile, String>(
+        name: 'title',
+        jsonKey: 'title',
+        pointer: DashboardTile.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
 
-  static const placement = Field<DashboardTile, TilePlacement>(
-    'placement',
-    _$placement,
-  );
+  static const ZorphyField<DashboardTile, TilePlacement> placement =
+      ZorphyField<DashboardTile, TilePlacement>(
+        name: 'placement',
+        jsonKey: 'placement',
+        pointer: DashboardTile.placementPointer,
+        get: _getPlacement,
+        set: _setPlacement,
+      );
 
-  static const enabled = Field<DashboardTile, bool>('enabled', _$enabled);
+  static const ZorphyField<DashboardTile, bool> enabled =
+      ZorphyField<DashboardTile, bool>(
+        name: 'enabled',
+        jsonKey: 'enabled',
+        pointer: DashboardTile.enabledPointer,
+        get: _getEnabled,
+        set: _setEnabled,
+      );
 
-  static const config = Field<DashboardTile, Map<String, Object?>>(
-    'config',
-    _$config,
-  );
+  static const ZorphyField<DashboardTile, Map<String, Object?>> config =
+      ZorphyField<DashboardTile, Map<String, Object?>>(
+        name: 'config',
+        jsonKey: 'config',
+        pointer: DashboardTile.configPointer,
+        get: _getConfig,
+        set: _setConfig,
+      );
 
-  static String _$id(DashboardTile e) {
-    return e.id;
-  }
+  static final List<ZorphyField<DashboardTile, Object?>> all =
+      List.unmodifiable([
+        id.asObject,
+        type.asObject,
+        title.asObject,
+        placement.asObject,
+        enabled.asObject,
+        config.asObject,
+      ]);
 
-  static String _$type(DashboardTile e) {
-    return e.type;
-  }
+  static String _getId(DashboardTile root) => root.id;
 
-  static String _$title(DashboardTile e) {
-    return e.title;
-  }
+  static DashboardTile _setId(DashboardTile root, String value) =>
+      root.copyWith(id: value);
 
-  static TilePlacement _$placement(DashboardTile e) {
-    return e.placement;
-  }
+  static String _getType(DashboardTile root) => root.type;
 
-  static bool _$enabled(DashboardTile e) {
-    return e.enabled;
-  }
+  static DashboardTile _setType(DashboardTile root, String value) =>
+      root.copyWith(type: value);
 
-  static Map<String, Object?> _$config(DashboardTile e) {
-    return e.config;
-  }
-}
+  static String _getTitle(DashboardTile root) => root.title;
 
-extension DashboardTileCompareE on DashboardTile {
-  Map<String, dynamic> compareToDashboardTile(DashboardTile other) {
-    final Map<String, dynamic> diff = {};
+  static DashboardTile _setTitle(DashboardTile root, String value) =>
+      root.copyWith(title: value);
 
-    if (id != other.id) {
-      diff['id'] = () => other.id;
-    }
+  static TilePlacement _getPlacement(DashboardTile root) => root.placement;
 
-    if (type != other.type) {
-      diff['type'] = () => other.type;
-    }
+  static DashboardTile _setPlacement(DashboardTile root, TilePlacement value) =>
+      root.copyWith(placement: value);
 
-    if (title != other.title) {
-      diff['title'] = () => other.title;
-    }
+  static bool _getEnabled(DashboardTile root) => root.enabled;
 
-    if (placement != other.placement) {
-      diff['placement'] = () => other.placement;
-    }
+  static DashboardTile _setEnabled(DashboardTile root, bool value) =>
+      root.copyWith(enabled: value);
 
-    if (enabled != other.enabled) {
-      diff['enabled'] = () => other.enabled;
-    }
+  static Map<String, Object?> _getConfig(DashboardTile root) => root.config;
 
-    if (config != other.config) {
-      diff['config'] = () => other.config;
-    }
-    return diff;
-  }
+  static DashboardTile _setConfig(
+    DashboardTile root,
+    Map<String, Object?> value,
+  ) => root.copyWith(config: value);
 }

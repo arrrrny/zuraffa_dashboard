@@ -1,42 +1,31 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
 import '../../entities/dashboard_tile/dashboard_tile.dart';
 import '../../errors/dashboard_errors.dart';
+import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
+import '../../result_x.dart';
 
-/// Parameters for [AddTileUseCase].
-class AddTileParams {
-  const AddTileParams({required this.dashboardId, required this.tile});
-
-  final String dashboardId;
-  final DashboardTile tile;
-}
-
-/// Tile management (FR-003): appends [AddTileParams.tile] to the board,
+/// Tile management (FR-003): appends [AddTileIntent.tile] to the board,
 /// rejecting duplicate tile ids. The mutated board persists through the
 /// repository.
-class AddTileUseCase extends UseCase<Dashboard, AddTileParams> {
+final class AddTileUseCase extends ZfaUseCase<AddTileIntent, Dashboard> {
   AddTileUseCase(this._repository);
 
   final DashboardRepository _repository;
 
   @override
-  Future<Dashboard> execute(
-    AddTileParams params,
-    CancelToken? cancelToken,
-  ) async {
-    cancelToken?.throwIfCancelled();
-    final dashboard = await _repository.get(
-      QueryParams<Dashboard>(params: {'id': params.dashboardId}),
-    );
-    final exists = dashboard.tiles.any((t) => t.id == params.tile.id);
+  Future<Dashboard> execute(AddTileIntent intent, ZfaContext ctx) async {
+    final tile = DashboardTile.fromJson(Map<String, dynamic>.from(intent.tile))
+        .orThrow;
+    final dashboard = (await _repository.get(intent.dashboardId, ctx)).orThrow;
+    ctx.throwIfCancelled();
+    final exists = dashboard.tiles.any((t) => t.id == tile.id);
     if (exists) {
-      throw DuplicateTileException(params.dashboardId, params.tile.id);
+      throw DashboardFailures.duplicateTile(intent.dashboardId, tile.id);
     }
-    final updated = dashboard.copyWith(
-      tiles: [...dashboard.tiles, params.tile],
-    );
-    return _repository.update(updated);
+    final updated = dashboard.copyWith(tiles: [...dashboard.tiles, tile]);
+    return (await _repository.update(updated, ctx)).orThrow;
   }
 }

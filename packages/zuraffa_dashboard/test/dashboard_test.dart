@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:zuraffa/zuraffa.dart' show ListQueryParams, QueryParams;
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
 /// Named identifiers reused across tests so a typo fails a compile rather
@@ -8,18 +8,52 @@ const kMain = 'main';
 const kOwner = 'user-1';
 const kTile = 'tile.sales';
 
+ZfaContext ctx() => ZfaContext.root();
+
+T valueOf<T>(Result<T, AppFailure> result) => switch (result) {
+  Ok<T, AppFailure>(:final value) => value,
+  Err<T, AppFailure>(:final failure) => fail('expected Ok, got Err($failure)'),
+};
+
+AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
+  Err<T, AppFailure>(:final failure) => failure,
+  Ok<T, AppFailure>(:final value) => fail('expected Err, got Ok($value)'),
+};
+
+DashboardTile sampleTile({
+  TilePlacement? placement,
+  Map<String, Object?> config = const {'metric': 'revenue'},
+}) => DashboardTile.fromTrusted(
+  id: kTile,
+  type: 'chart.sales',
+  title: 'Sales',
+  placement:
+      placement ??
+      TilePlacement.fromTrusted(row: 0, column: 0, rowSpan: 1, colSpan: 2),
+  enabled: true,
+  config: config,
+);
+
+Dashboard sampleDashboard({
+  String id = kMain,
+  String title = 'Main',
+  String owner = kOwner,
+  List<DashboardTile> tiles = const [],
+  bool isDefault = false,
+}) => Dashboard.fromTrusted(
+  id: id,
+  title: title,
+  owner: owner,
+  tiles: tiles,
+  isDefault: isDefault,
+);
+
 /// Feature `001-v6-dashboard-migration` — the Zuraffa entity / repository /
-/// use-case / DI surface of the dashboard package (pure Dart).
+/// use-case / module surface of the dashboard package (pure Dart).
 void main() {
   group('entities (FR-001)', () {
     test('dashboard constructs from required fields and carries them', () {
-      final dashboard = Dashboard(
-        id: kMain,
-        title: 'Main',
-        owner: kOwner,
-        tiles: const [],
-        isDefault: true,
-      );
+      final dashboard = sampleDashboard(isDefault: true);
       expect(dashboard.id, kMain, reason: 'id is carried');
       expect(dashboard.title, 'Main', reason: 'title is carried');
       expect(dashboard.owner, kOwner, reason: 'owner is carried');
@@ -27,15 +61,14 @@ void main() {
       expect(dashboard.isDefault, isTrue, reason: 'isDefault is carried');
     });
 
-    test('dashboard tile constructs from required fields and carries them',
-        () {
-      final placement = TilePlacement(
+    test('dashboard tile constructs from required fields and carries them', () {
+      final placement = TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
         colSpan: 2,
       );
-      final tile = DashboardTile(
+      final tile = DashboardTile.fromTrusted(
         id: kTile,
         type: 'chart.sales',
         title: 'Sales',
@@ -52,7 +85,7 @@ void main() {
     });
 
     test('tile placement guards its boundaries on construction', () {
-      final atOrigin = TilePlacement.create(
+      final atOrigin = createTilePlacement(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -64,78 +97,46 @@ void main() {
       expect(atOrigin.colSpan, 1, reason: 'colSpan 1 is the minimum');
 
       expect(
-        () => TilePlacement.create(
-          row: -1,
-          column: 0,
-          rowSpan: 1,
-          colSpan: 1,
-        ),
+        () => createTilePlacement(row: -1, column: 0, rowSpan: 1, colSpan: 1),
         throwsArgumentError,
         reason: 'row below 0 is rejected',
       );
       expect(
-        () => TilePlacement.create(
-          row: 0,
-          column: -1,
-          rowSpan: 1,
-          colSpan: 1,
-        ),
+        () => createTilePlacement(row: 0, column: -1, rowSpan: 1, colSpan: 1),
         throwsArgumentError,
         reason: 'column below 0 is rejected',
       );
       expect(
-        () => TilePlacement.create(
-          row: 0,
-          column: 0,
-          rowSpan: 0,
-          colSpan: 1,
-        ),
+        () => createTilePlacement(row: 0, column: 0, rowSpan: 0, colSpan: 1),
         throwsArgumentError,
         reason: 'rowSpan 0 is below the minimum 1',
       );
       expect(
-        () => TilePlacement.create(
-          row: 0,
-          column: 0,
-          rowSpan: 1,
-          colSpan: 0,
-        ),
+        () => createTilePlacement(row: 0, column: 0, rowSpan: 1, colSpan: 0),
         throwsArgumentError,
         reason: 'colSpan 0 is below the minimum 1',
       );
     });
 
     test('entities round-trip through JSON', () {
-      final placement = TilePlacement.create(
+      final placement = createTilePlacement(
         row: 2,
         column: 3,
         rowSpan: 1,
         colSpan: 2,
       );
-      final tile = DashboardTile(
-        id: kTile,
-        type: 'chart.sales',
-        title: 'Sales',
-        placement: placement,
-        enabled: true,
-        config: {'metric': 'revenue'},
-      );
-      final dashboard = Dashboard(
-        id: kMain,
-        title: 'Main',
-        owner: kOwner,
-        tiles: [tile],
-        isDefault: false,
-      );
+      final tile = sampleTile(placement: placement);
+      final dashboard = sampleDashboard(tiles: [tile]);
 
-      final restoredPlacement = TilePlacement.fromJson(placement.toJson());
+      final restoredPlacement = TilePlacement.fromJson(placement.toJson())
+          .orThrow;
       expect(restoredPlacement, placement, reason: 'placement round-trips');
       expect(restoredPlacement.row, 2, reason: 'placement row preserved');
       expect(restoredPlacement.column, 3, reason: 'placement column preserved');
       expect(restoredPlacement.rowSpan, 1, reason: 'rowSpan preserved');
       expect(restoredPlacement.colSpan, 2, reason: 'colSpan preserved');
 
-      final restoredTile = DashboardTile.fromJson(tile.toJson());
+      final restoredTile = DashboardTile.fromJson(tile.toJson()).orThrow;
       expect(restoredTile.id, kTile, reason: 'tile id round-trips');
       expect(restoredTile.type, 'chart.sales', reason: 'tile type kept');
       expect(restoredTile.title, 'Sales', reason: 'tile title kept');
@@ -144,7 +145,7 @@ void main() {
       expect(restoredTile.enabled, isTrue, reason: 'enabled kept');
       expect(restoredTile.config['metric'], 'revenue', reason: 'config kept');
 
-      final restoredDashboard = Dashboard.fromJson(dashboard.toJson());
+      final restoredDashboard = Dashboard.fromJson(dashboard.toJson()).orThrow;
       expect(restoredDashboard.id, kMain, reason: 'dashboard id round-trips');
       expect(restoredDashboard.title, 'Main', reason: 'dashboard title kept');
       expect(restoredDashboard.owner, kOwner, reason: 'dashboard owner kept');
@@ -159,7 +160,7 @@ void main() {
     });
 
     test('companions: copyWith changes only the targeted field and equal instances compare equal', () {
-      final placement = TilePlacement.create(
+      final placement = TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -171,7 +172,7 @@ void main() {
       expect(retitled.rowSpan, 1, reason: 'copyWith keeps rowSpan');
       expect(retitled.colSpan, 1, reason: 'copyWith keeps colSpan');
 
-      final twin = TilePlacement.create(
+      final twin = TilePlacement.fromTrusted(
         row: 4,
         column: 0,
         rowSpan: 1,
@@ -181,89 +182,74 @@ void main() {
       expect(retitled.hashCode, twin.hashCode, reason: 'hashCode agrees');
 
       final config = {'metric': 'revenue'};
-      final tileA = DashboardTile(
-        id: kTile,
-        type: 'chart.sales',
-        title: 'Sales',
-        placement: placement,
-        enabled: true,
-        config: config,
-      );
+      final tileA = sampleTile(config: config);
       final tileB = tileA.copyWith(title: 'Revenue');
       expect(tileB.title, 'Revenue', reason: 'tile copyWith applies title');
       expect(tileB.id, kTile, reason: 'tile copyWith keeps id');
-      expect(identical(tileB.config, config), isTrue,
-          reason: 'tile copyWith keeps the config reference');
+      expect(
+        tileB.config,
+        config,
+        reason: 'tile copyWith keeps the config value',
+      );
     });
   });
 
   group('repository (FR-002)', () {
-    test('create then get returns the stored dashboard; unknown id raises typed not-found',
-        () async {
+    test('create then get returns the stored dashboard; unknown id answers typed not-found', () async {
       final store = InMemoryDashboardStore();
-      final repository = DataDashboardRepository(InMemoryDashboardDataSource(store));
-      final dashboard = Dashboard(
-        id: kMain,
-        title: 'Main',
-        owner: kOwner,
-        tiles: const [],
-        isDefault: false,
+      final repository = DataDashboardRepository(
+        InMemoryDashboardDataSource(store),
       );
+      final c = ctx();
 
-      await repository.create(dashboard);
-      final loaded =
-          await repository.get(QueryParams<Dashboard>(params: {'id': kMain}));
+      valueOf(await repository.create(sampleDashboard(), c));
+      final loaded = valueOf(await repository.get(kMain, c));
       expect(loaded.id, kMain, reason: 'create stores under the entity id');
       expect(loaded.title, 'Main', reason: 'stored fields survive');
 
-      await expectLater(
-        repository.get(const QueryParams<Dashboard>(params: {'id': 'missing'})),
-        throwsA(isA<DashboardNotFoundException>()),
-        reason: 'an unknown id raises the typed not-found error',
+      final missing = failureOf(await repository.get('missing', c));
+      expect(
+        missing.code,
+        DashboardFailureCodes.dashboardNotFound,
+        reason: 'an unknown id answers the typed not-found failure',
       );
     });
 
-    test('getList filters by owner; non-matching owner yields an empty list',
-        () async {
-      final store = InMemoryDashboardStore();
-      final repository = DataDashboardRepository(InMemoryDashboardDataSource(store));
-      await repository.create(Dashboard(
-        id: 'a',
-        title: 'A',
-        owner: kOwner,
-        tiles: const [],
-        isDefault: false,
-      ));
-      await repository.create(Dashboard(
-        id: 'b',
-        title: 'B',
-        owner: 'user-2',
-        tiles: const [],
-        isDefault: false,
-      ));
+    test(
+      'getList filters by owner; non-matching owner yields an empty list',
+      () async {
+        final store = InMemoryDashboardStore();
+        final repository = DataDashboardRepository(
+          InMemoryDashboardDataSource(store),
+        );
+        final c = ctx();
+        valueOf(await repository.create(sampleDashboard(id: 'a'), c));
+        valueOf(
+          await repository.create(sampleDashboard(id: 'b', owner: 'user-2'), c),
+        );
 
-      final mine = await repository.getList(
-        ListQueryParams<Dashboard>(params: {'owner': kOwner}),
-      );
-      expect(mine, hasLength(1), reason: 'only the owner dashboards return');
-      expect(mine.first.id, 'a', reason: 'the matching dashboard is returned');
+        final mine = valueOf(await repository.getList(kOwner, c));
+        expect(mine, hasLength(1), reason: 'only the owner dashboards return');
+        expect(
+          mine.first.id,
+          'a',
+          reason: 'the matching dashboard is returned',
+        );
 
-      final theirs = await repository.getList(
-        ListQueryParams<Dashboard>(params: {'owner': 'nobody'}),
-      );
-      expect(theirs, isEmpty, reason: 'unknown owner yields an empty list');
-    });
+        final theirs = valueOf(await repository.getList('nobody', c));
+        expect(theirs, isEmpty, reason: 'unknown owner yields an empty list');
+
+        final all = valueOf(await repository.getList(null, c));
+        expect(all, hasLength(2), reason: 'no owner filter lists every board');
+      },
+    );
 
     test('store clear() empties every stored dashboard', () async {
       final store = InMemoryDashboardStore();
-      final repository = DataDashboardRepository(InMemoryDashboardDataSource(store));
-      await repository.create(Dashboard(
-        id: kMain,
-        title: 'Main',
-        owner: kOwner,
-        tiles: const [],
-        isDefault: false,
-      ));
+      final repository = DataDashboardRepository(
+        InMemoryDashboardDataSource(store),
+      );
+      valueOf(await repository.create(sampleDashboard(), ctx()));
       expect(store.dashboards, hasLength(1), reason: 'precondition: stored');
 
       store.clear();
@@ -272,165 +258,199 @@ void main() {
   });
 
   group('port (FR-005)', () {
-    test('in-memory adapter save then load round-trips the tile list',
-        () async {
-      final port = InMemoryDashboardAdapter();
-      final tiles = [
-        DashboardTile(
-          id: kTile,
-          type: 'chart.sales',
-          title: 'Sales',
-          placement: TilePlacement.create(
-            row: 0,
-            column: 0,
-            rowSpan: 1,
-            colSpan: 2,
-          ),
-          enabled: true,
-          config: const {'metric': 'revenue'},
-        ),
-      ];
+    test(
+      'in-memory adapter save then load round-trips the tile list',
+      () async {
+        final port = InMemoryDashboardAdapter();
+        final c = ctx();
+        final tiles = [sampleTile()];
 
-      await port.saveLayout(kMain, tiles);
-      final loaded = await port.loadLayouts();
-      expect(loaded[kMain], hasLength(1), reason: 'the layout is stored');
-      expect(loaded[kMain]!.first.id, kTile, reason: 'tile survives save');
-      expect(
-        loaded[kMain]!.first.placement.colSpan,
-        2,
-        reason: 'tile placement survives save',
-      );
-    });
+        expect(
+          (await port.saveLayout(kMain, tiles, c)).isOk,
+          isTrue,
+          reason: 'the save answers Ok',
+        );
+        final loaded = valueOf(await port.loadLayouts(c));
+        expect(loaded[kMain], hasLength(1), reason: 'the layout is stored');
+        expect(loaded[kMain]!.first.id, kTile, reason: 'tile survives save');
+        expect(
+          loaded[kMain]!.first.placement.colSpan,
+          2,
+          reason: 'tile placement survives save',
+        );
+      },
+    );
 
-    test('loading an absent dashboard id returns an empty map without throwing',
-        () async {
-      final port = InMemoryDashboardAdapter();
-      final loaded = await port.loadLayouts();
-      expect(loaded, isEmpty,
-          reason: 'nothing persisted -> empty map, no throw');
-      expect(loaded.containsKey('nope'), isFalse,
-          reason: 'absent ids are simply missing');
-    });
+    test(
+      'loading an absent dashboard id returns an empty map without throwing',
+      () async {
+        final port = InMemoryDashboardAdapter();
+        final loaded = valueOf(await port.loadLayouts(ctx()));
+        expect(
+          loaded,
+          isEmpty,
+          reason: 'nothing persisted -> empty map, no throw',
+        );
+        expect(
+          loaded.containsKey('nope'),
+          isFalse,
+          reason: 'absent ids are simply missing',
+        );
+      },
+    );
 
-    test('removeLayout is a no-op for absent ids; removeAll clears everything',
-        () async {
-      final port = InMemoryDashboardAdapter();
-      await port.saveLayout('a', const []);
-      await port.saveLayout('b', const []);
+    test(
+      'removeLayout is a no-op for absent ids; removeAll clears everything',
+      () async {
+        final port = InMemoryDashboardAdapter();
+        final c = ctx();
+        await port.saveLayout('a', const [], c);
+        await port.saveLayout('b', const [], c);
 
-      await port.removeLayout('missing');
-      final afterAbsentRemove = await port.loadLayouts();
-      expect(afterAbsentRemove.keys, containsAll(['a', 'b']),
-          reason: 'removing an absent id changes nothing');
+        await port.removeLayout('missing', c);
+        final afterAbsentRemove = valueOf(await port.loadLayouts(c));
+        expect(
+          afterAbsentRemove.keys,
+          containsAll(['a', 'b']),
+          reason: 'removing an absent id changes nothing',
+        );
 
-      await port.removeAll();
-      final afterRemoveAll = await port.loadLayouts();
-      expect(afterRemoveAll, isEmpty, reason: 'removeAll clears every layout');
-    });
+        await port.removeAll(c);
+        final afterRemoveAll = valueOf(await port.loadLayouts(c));
+        expect(
+          afterRemoveAll,
+          isEmpty,
+          reason: 'removeAll clears every layout',
+        );
+      },
+    );
   });
 
-  group('di (FR-004)', () {
-    test('registration wires port, repository, use cases, and service; the default port is in-memory',
-        () async {
-      final getIt = GetIt.asNewInstance();
-      registerDashboardDependencies(getIt);
+  group('module (FR-004)', () {
+    test('the module is the kernel ZfaModule contract', () {
+      expect(DashboardModule(), isA<ZfaModule>());
+    });
 
-      expect(getIt.isRegistered<DashboardPort>(), isTrue);
-      expect(getIt<DashboardPort>(), isA<InMemoryDashboardAdapter>(),
-          reason: 'no platform package registered -> in-memory default');
-      expect(getIt.isRegistered<DashboardRepository>(), isTrue);
+    test('the module composes port, repository and service; the default port is in-memory', () async {
+      final module = DashboardModule();
+      final c = ctx();
 
-      // All nine use cases resolve.
-      expect(getIt<CreateDashboardUseCase>(), isNotNull);
-      expect(getIt<ListDashboardsUseCase>(), isNotNull);
-      expect(getIt<GetDashboardUseCase>(), isNotNull);
-      expect(getIt<SaveDashboardUseCase>(), isNotNull);
-      expect(getIt<AddTileUseCase>(), isNotNull);
-      expect(getIt<RemoveTileUseCase>(), isNotNull);
-      expect(getIt<MoveTileUseCase>(), isNotNull);
-      expect(getIt<ResizeTileUseCase>(), isNotNull);
-      expect(getIt<ResetDashboardUseCase>(), isNotNull);
+      expect(module.id, DashboardModule.moduleId);
+      expect(module.dependsOn, isEmpty, reason: 'no module dependencies');
+      expect(
+        module.port,
+        isA<InMemoryDashboardAdapter>(),
+        reason: 'no platform package registered -> in-memory default',
+      );
+      expect(module.repository, isA<DashboardRepository>());
 
-      final service = getIt<DashboardService>();
-      final board = await service.create(
-        id: 'wired',
-        title: 'Wired',
-        owner: kOwner,
+      final board = valueOf(
+        await module.service.create(
+          id: 'wired',
+          title: 'Wired',
+          owner: kOwner,
+          context: c,
+        ),
       );
       expect(board.id, 'wired', reason: 'the service journey works end to end');
     });
 
-    test('injected port and repository win over the defaults', () async {
-      final getIt = GetIt.asNewInstance();
-      final customPort = InMemoryDashboardAdapter();
-      registerDashboardDependencies(getIt, port: customPort);
-
-      final port = getIt<DashboardPort>();
-      expect(identical(port, customPort), isTrue,
-          reason: 'the injected port is registered verbatim');
+    test('registerDescriptors feeds the entity descriptor into the kernel registry', () {
+      final registry = ZfaTypeRegistry();
+      DashboardModule().registerDescriptors(registry);
+      expect(
+        registry.contains('Dashboard'),
+        isTrue,
+        reason: 'the Dashboard descriptor is registered',
+      );
     });
 
-    test('a platform port factory switches the DI default', () async {
-      final getIt = GetIt.asNewInstance();
+    test('start and stop are idempotent', () async {
+      final module = DashboardModule();
+      final c = ctx();
+      expect((await module.start(c)).isOk, isTrue);
+      expect(module.isStarted, isTrue);
+      await module.stop();
+      await module.stop();
+      expect(module.isStarted, isFalse, reason: 'stop is idempotent');
+    });
+
+    test('injected port and repository win over the defaults', () async {
+      final customPort = InMemoryDashboardAdapter();
+      final module = DashboardModule(port: customPort);
+      expect(
+        identical(module.port, customPort),
+        isTrue,
+        reason: 'the injected port is used verbatim',
+      );
+    });
+
+    test('a platform port factory switches the module default', () async {
       final nativePort = InMemoryDashboardAdapter();
       setPlatformDashboardPortFactory(() => nativePort);
-      registerDashboardDependencies(getIt);
+      addTearDown(() => setPlatformDashboardPortFactory(null));
 
-      final port = getIt<DashboardPort>();
-      expect(identical(port, nativePort), isTrue,
-          reason: 'the factory product becomes the default port');
-      setPlatformDashboardPortFactory(null);
+      final module = DashboardModule();
+      expect(
+        identical(module.port, nativePort),
+        isTrue,
+        reason: 'the factory product becomes the default port',
+      );
     });
   });
 
   group('acceptance: host journey (SC-002, FR-004)', () {
-    test('a host drives the full journey through the public API and a fresh service restores the moved layout',
-        () async {
-      // One shared store; two service lifetimes over it (app restart).
+    test('a host drives the full journey through the public API and a fresh service restores the moved layout', () async {
+      // One shared store; two module lifetimes over it (app restart).
       final store = InMemoryDashboardStore();
-      DashboardService serviceFor() {
-        final getIt = GetIt.asNewInstance();
-        final repository =
-            DataDashboardRepository(InMemoryDashboardDataSource(store));
-        registerDashboardDependencies(getIt, repository: repository);
-        return getIt<DashboardService>();
-      }
-
-      // Boot 1: register, create, add, move, save.
-      final first = serviceFor();
-      var board = await first.create(
-        id: kMain,
-        title: 'Main',
-        owner: kOwner,
+      final c = ctx();
+      DashboardModule moduleFor() => DashboardModule(
+        repository: DataDashboardRepository(InMemoryDashboardDataSource(store)),
       );
-      board = await first.addTile(
-        kMain,
-        DashboardTile(
-          id: kTile,
-          type: 'chart.sales',
-          title: 'Sales',
-          placement: TilePlacement.create(
-            row: 0,
-            column: 0,
-            rowSpan: 1,
-            colSpan: 2,
-          ),
-          enabled: true,
-          config: {'metric': 'revenue'},
+
+      // Boot 1: compose, create, add, move, save.
+      final first = moduleFor();
+      await first.start(c);
+      var board = valueOf(
+        await first.service.create(
+          id: kMain,
+          title: 'Main',
+          owner: kOwner,
+          context: c,
         ),
       );
-      board = await first.moveTile(kMain, kTile, row: 2, column: 3);
-      await first.save(board);
+      board = valueOf(await first.service.addTile(kMain, sampleTile(), c));
+      board = valueOf(
+        await first.service.moveTile(
+          kMain,
+          kTile,
+          row: 2,
+          column: 3,
+          context: c,
+        ),
+      );
+      valueOf(await first.service.save(board, c));
 
-      // Boot 2: a fresh service over the same store restores the journey.
-      final second = serviceFor();
-      final restored = await second.get(kMain);
+      // Boot 2: a fresh module over the same store restores the journey.
+      final second = moduleFor();
+      await second.start(c);
+      final restored = valueOf(await second.service.get(kMain, c));
       expect(restored.tiles, hasLength(1), reason: 'the tile persists');
-      expect(restored.tiles.first.placement.row, 2, reason: 'the move persists');
-      expect(restored.tiles.first.placement.column, 3,
-          reason: 'the column persists');
-      expect(await second.list(kOwner), hasLength(1),
-          reason: 'the owner sees the board');
+      expect(
+        restored.tiles.first.placement.row,
+        2,
+        reason: 'the move persists',
+      );
+      expect(
+        restored.tiles.first.placement.column,
+        3,
+        reason: 'the column persists',
+      );
+      expect(
+        valueOf(await second.service.list(kOwner, c)),
+        hasLength(1),
+        reason: 'the owner sees the board',
+      );
     });
   });
 }
