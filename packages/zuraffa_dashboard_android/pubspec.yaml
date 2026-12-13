@@ -6,7 +6,7 @@ version: 7.6.1
 homepage: https://zuraffa.com
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
   flutter: ">=3.41.0"
 
 flutter:
@@ -21,8 +21,8 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_dashboard: ^7.6.1
-  zuraffa_dashboard_platform_interface: ^7.6.1
+  zuraffa_dashboard: ^8.0.0-dev.33
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.33
 
 dependency_overrides:
   # Fleet-wide xml policy: pin the override to the latest xml so graphs

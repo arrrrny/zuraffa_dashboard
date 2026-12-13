@@ -1,31 +1,23 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
+import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
+import '../../result_x.dart';
 
-/// Parameters for [ListDashboardsUseCase].
-class ListDashboardsParams {
-  const ListDashboardsParams({required this.owner});
-
-  final String owner;
-}
-
-/// Dashboard query (FR-003): lists the dashboards owned by [ListDashboardsParams.owner].
-/// An unknown owner yields an empty list.
-class ListDashboardsUseCase
-    extends UseCase<List<Dashboard>, ListDashboardsParams> {
+/// Dashboard query (FR-003): lists the dashboards owned by
+/// [ListDashboardsIntent.owner]. An unknown owner yields an empty list.
+final class ListDashboardsUseCase
+    extends ZfaUseCase<ListDashboardsIntent, List<Dashboard>> {
   ListDashboardsUseCase(this._repository);
 
   final DashboardRepository _repository;
 
   @override
   Future<List<Dashboard>> execute(
-    ListDashboardsParams params,
-    CancelToken? cancelToken,
+    ListDashboardsIntent intent,
+    ZfaContext ctx,
   ) async {
-    cancelToken?.throwIfCancelled();
-    return _repository.getList(
-      ListQueryParams<Dashboard>(params: {'owner': params.owner}),
-    );
+    return (await _repository.getList(intent.owner, ctx)).orThrow;
   }
 }

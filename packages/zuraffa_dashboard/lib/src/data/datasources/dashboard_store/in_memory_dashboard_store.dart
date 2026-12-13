@@ -1,4 +1,4 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../../domain/entities/dashboard/dashboard.dart';
 import '../../../domain/errors/dashboard_errors.dart';
@@ -8,10 +8,11 @@ import '../dashboard/dashboard_datasource.dart';
 /// the in-memory datasource adapter, so the whole dashboard layer — and
 /// every host app's dashboard logic — runs and tests without a platform.
 ///
-/// Used as the default store wired by `registerDashboardDependencies`;
-/// swap in backed implementations of the same datasource contract for
-/// production persistence.
+/// Used as the default store wired by `DashboardModule`; swap in backed
+/// implementations of the same datasource contract for production
+/// persistence.
 class InMemoryDashboardStore {
+  /// The stored boards, keyed by dashboard id.
   final Map<String, Dashboard> dashboards = {};
 
   /// Removes every stored dashboard (useful between tests).
@@ -20,61 +21,58 @@ class InMemoryDashboardStore {
   }
 }
 
-/// Shared helpers for the in-memory datasource adapters (sibling idiom).
-class InMemoryStoreOps {
-  static ZuraffaPlatformException notFound(String what) =>
-      ZuraffaPlatformException(
-        code: 'not_found',
-        message: 'No $what matches the query.',
-      );
-
-  static String require(Map<String, dynamic>? params, String key) {
-    final value = params?[key];
-    if (value is String && value.isNotEmpty) return value;
-    throw ZuraffaPlatformException(
-      code: 'invalid_query',
-      message: 'Query is missing the required "$key" parameter.',
-    );
-  }
-}
-
 /// The in-memory [DashboardDataSource]: reads and writes through the
 /// shared [InMemoryDashboardStore].
-class InMemoryDashboardDataSource
-    with Loggable, FailureHandler
-    implements DashboardDataSource {
+class InMemoryDashboardDataSource implements DashboardDataSource {
   InMemoryDashboardDataSource(this.store);
 
+  /// The shared backing state.
   final InMemoryDashboardStore store;
 
   @override
-  Future<Dashboard> get(QueryParams<Dashboard> params) async {
-    final id = InMemoryStoreOps.require(params.params, 'id');
+  Future<Result<Dashboard, AppFailure>> get(
+    String id,
+    ZfaContext context,
+  ) async {
+    context.throwIfCancelled();
     final dashboard = store.dashboards[id];
-    if (dashboard == null) throw DashboardNotFoundException(id);
-    return dashboard;
+    if (dashboard == null) {
+      return Err(DashboardFailures.dashboardNotFound(id));
+    }
+    return Ok(dashboard);
   }
 
   @override
-  Future<List<Dashboard>> getList(ListQueryParams<Dashboard> params) async {
-    final owner = params.params?['owner'];
+  Future<Result<List<Dashboard>, AppFailure>> getList(
+    String? owner,
+    ZfaContext context,
+  ) async {
+    context.throwIfCancelled();
     final all = store.dashboards.values.toList(growable: false);
-    if (owner is! String || owner.isEmpty) return all;
-    return all.where((d) => d.owner == owner).toList(growable: false);
+    if (owner == null || owner.isEmpty) return Ok(all);
+    return Ok(all.where((d) => d.owner == owner).toList(growable: false));
   }
 
   @override
-  Future<Dashboard> update(Dashboard dashboard) async {
+  Future<Result<Dashboard, AppFailure>> update(
+    Dashboard dashboard,
+    ZfaContext context,
+  ) async {
+    context.throwIfCancelled();
     store.dashboards[dashboard.id] = dashboard;
-    return dashboard;
+    return Ok(dashboard);
   }
 
   @override
-  Future<Dashboard> create(Dashboard dashboard) async {
+  Future<Result<Dashboard, AppFailure>> create(
+    Dashboard dashboard,
+    ZfaContext context,
+  ) async {
+    context.throwIfCancelled();
     if (store.dashboards.containsKey(dashboard.id)) {
-      throw DuplicateDashboardException(dashboard.id);
+      return Err(DashboardFailures.duplicateDashboard(dashboard.id));
     }
     store.dashboards[dashboard.id] = dashboard;
-    return dashboard;
+    return Ok(dashboard);
   }
 }

@@ -1,31 +1,21 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
+import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
-
-/// Parameters for [GetDashboardUseCase].
-class GetDashboardParams {
-  const GetDashboardParams({required this.id});
-
-  final String id;
-}
+import '../../result_x.dart';
 
 /// Dashboard query (FR-003): returns the stored board for
-/// [GetDashboardParams.id]; an unknown id raises the typed
-/// [DashboardNotFoundException].
-class GetDashboardUseCase extends UseCase<Dashboard, GetDashboardParams> {
+/// [GetDashboardIntent.id]; an unknown id raises the typed
+/// `dashboard_not_found` failure.
+final class GetDashboardUseCase
+    extends ZfaUseCase<GetDashboardIntent, Dashboard> {
   GetDashboardUseCase(this._repository);
 
   final DashboardRepository _repository;
 
   @override
-  Future<Dashboard> execute(
-    GetDashboardParams params,
-    CancelToken? cancelToken,
-  ) async {
-    cancelToken?.throwIfCancelled();
-    return _repository.get(
-      QueryParams<Dashboard>(params: {'id': params.id}),
-    );
+  Future<Dashboard> execute(GetDashboardIntent intent, ZfaContext ctx) async {
+    return (await _repository.get(intent.id, ctx)).orThrow;
   }
 }

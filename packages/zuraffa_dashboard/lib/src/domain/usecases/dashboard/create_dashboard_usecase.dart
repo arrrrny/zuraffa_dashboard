@@ -1,58 +1,55 @@
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
 import '../../errors/dashboard_errors.dart';
+import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
-
-/// Parameters for [CreateDashboardUseCase].
-class CreateDashboardParams {
-  const CreateDashboardParams({
-    required this.id,
-    required this.title,
-    required this.owner,
-  });
-
-  final String id;
-  final String title;
-  final String owner;
-}
+import '../../result_x.dart';
 
 /// Dashboard lifecycle (FR-003): creates a new, empty, non-default board
 /// and persists it through the repository. Duplicate ids and empty
 /// required fields fail typed.
-class CreateDashboardUseCase extends UseCase<Dashboard, CreateDashboardParams> {
+final class CreateDashboardUseCase
+    extends ZfaUseCase<CreateDashboardIntent, Dashboard> {
   CreateDashboardUseCase(this._repository);
 
   final DashboardRepository _repository;
 
   @override
   Future<Dashboard> execute(
-    CreateDashboardParams params,
-    CancelToken? cancelToken,
+    CreateDashboardIntent intent,
+    ZfaContext ctx,
   ) async {
-    cancelToken?.throwIfCancelled();
-    if (params.id.isEmpty) {
-      throw ArgumentError.value(params.id, 'id', 'must not be empty');
+    if (intent.id.isEmpty) {
+      throw ArgumentError.value(intent.id, 'id', 'must not be empty');
     }
-    if (params.title.isEmpty) {
-      throw ArgumentError.value(params.title, 'title', 'must not be empty');
+    if (intent.title.isEmpty) {
+      throw ArgumentError.value(intent.title, 'title', 'must not be empty');
     }
-    if (params.owner.isEmpty) {
-      throw ArgumentError.value(params.owner, 'owner', 'must not be empty');
+    if (intent.owner.isEmpty) {
+      throw ArgumentError.value(intent.owner, 'owner', 'must not be empty');
     }
 
-    try {
-      await _repository.get(QueryParams<Dashboard>(params: {'id': params.id}));
-      throw DuplicateDashboardException(params.id);
-    } on DashboardNotFoundException {
-      // expected: the id is free.
+    final existing = await _repository.get(intent.id, ctx);
+    ctx.throwIfCancelled();
+    switch (existing) {
+      case Ok(:final value):
+        throw DashboardFailures.duplicateDashboard(value.id);
+      case Err(:final failure):
+        // expected: the id is free; any other failure is real.
+        if (failure.code != DashboardFailureCodes.dashboardNotFound) {
+          throw failure;
+        }
     }
-    return _repository.create(Dashboard(
-      id: params.id,
-      title: params.title,
-      owner: params.owner,
-      tiles: const [],
-      isDefault: false,
-    ));
+    return (await _repository.create(
+      Dashboard.fromTrusted(
+        id: intent.id,
+        title: intent.title,
+        owner: intent.owner,
+        tiles: const [],
+        isDefault: false,
+      ),
+      ctx,
+    )).orThrow;
   }
 }

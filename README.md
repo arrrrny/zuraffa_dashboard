@@ -13,15 +13,14 @@
 
 # zuraffa_dashboard
 
-Typed, persistence-backed dashboard layouts for the [Zuraffa](https://pub.dev/packages/zuraffa)
-ecosystem — clean architecture end to end: Zuraffa entities →
-datasources/repositories → use cases → a `DashboardService` facade wired
-through GetIt, with federated android/ios/macos implementations that persist
-layouts to platform preferences.
+Typed, persistence-backed dashboard layouts for the Zuraffa ecosystem —
+clean architecture end to end: Zuraffa entities → datasources/repositories →
+use cases → a `DashboardService` facade composed by `DashboardModule` (a
+`ZfaModule` with constructor injection, no service locator), with federated
+android/ios/macos implementations that persist layouts to platform
+preferences.
 
-Part of the ZikZak package family migration to Zuraffa v6
-([EPIC arrrrny/zuraffa#214](https://github.com/arrrrny/zuraffa/issues/214),
-migration issue arrrrny/zuraffa#673).
+Built on the Zuraffa v8 kernel ([`zuraffa_core`](https://pub.dev/packages/zuraffa_core)).
 
 ## Packages
 
