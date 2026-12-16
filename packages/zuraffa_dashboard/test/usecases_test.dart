@@ -465,7 +465,7 @@ void main() {
                   id: 'tile.default',
                   type: 'chart.revenue',
                   title: 'Revenue',
-                  placement: TilePlacement.fromTrusted(
+                  placement: const TilePlacement.fromTrusted(
                     row: 0,
                     column: 0,
                     rowSpan: 1,

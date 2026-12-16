@@ -29,7 +29,7 @@ DashboardTile sampleTile({
   title: 'Sales',
   placement:
       placement ??
-      TilePlacement.fromTrusted(row: 0, column: 0, rowSpan: 1, colSpan: 2),
+      const TilePlacement.fromTrusted(row: 0, column: 0, rowSpan: 1, colSpan: 2),
   enabled: true,
   config: config,
 );
@@ -62,7 +62,7 @@ void main() {
     });
 
     test('dashboard tile constructs from required fields and carries them', () {
-      final placement = TilePlacement.fromTrusted(
+      final placement = const TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -160,7 +160,7 @@ void main() {
     });
 
     test('companions: copyWith changes only the targeted field and equal instances compare equal', () {
-      final placement = TilePlacement.fromTrusted(
+      final placement = const TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -172,7 +172,7 @@ void main() {
       expect(retitled.rowSpan, 1, reason: 'copyWith keeps rowSpan');
       expect(retitled.colSpan, 1, reason: 'copyWith keeps colSpan');
 
-      final twin = TilePlacement.fromTrusted(
+      final twin = const TilePlacement.fromTrusted(
         row: 4,
         column: 0,
         rowSpan: 1,

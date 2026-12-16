@@ -1,0 +1,72 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zuraffa_core/testing.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
+
+/// A module startable in isolation: the suite needs one teardown to prove.
+final class _PlatformModule extends ZfaModule {
+  @override
+  String get id => 'zuraffa_dashboard_platform';
+}
+
+/// Drives the platform contract through the conformance suite
+/// (zuraffa_core#362): registration, cancellation, the error taxonomy and
+/// teardown are pinned once in the kernel, and this subject supplies only
+/// the dashboard-specific wiring.
+final class _DashboardPlatformSubject
+    implements ZfaPlatformConformanceSubject {
+  @override
+  String get name => 'zuraffa_dashboard';
+
+  @override
+  ZfaModule get module => _PlatformModule();
+
+  @override
+  ZfaContext liveContext() => ZfaContext.root();
+
+  @override
+  ZfaContext cancelledContext() {
+    final token = CancellationToken()..cancel('conformance');
+    return ZfaContext.root(cancellation: token);
+  }
+
+  @override
+  Future<Result<Object?, AppFailure>> invoke(ZfaContext context) async {
+    final result = await MethodChannelZuraffaDashboard().loadLayouts(context);
+    return result.map<Object?>((layouts) => layouts);
+  }
+
+  @override
+  Map<Object, String> get platformErrors => <Object, String>{
+    PlatformException(code: 'boom'): zfaPlatformChannelErrorCode,
+    MissingPluginException('missing'): zfaPlatformMissingPluginCode,
+    StateError('native'): zfaPlatformNativeErrorCode,
+  };
+
+  @override
+  ZfaPlatformPort? registerWith() {
+    zuraffaDashboardPlatforms.register(MethodChannelZuraffaDashboard());
+    return zuraffaDashboardPlatforms.port;
+  }
+
+  @override
+  int get liveResourceCount => 0;
+}
+
+void main() {
+  tearDown(() => zuraffaDashboardPlatforms.resetForTesting());
+
+  const harness = ZfaConformanceHarness(
+    group: group,
+    test: test,
+    expectEqual: expect,
+    fail: fail,
+    addTearDown: addTearDown,
+  );
+
+  ZfaPlatformConformanceSuite(
+    harness: harness,
+    subject: _DashboardPlatformSubject(),
+  ).run();
+}

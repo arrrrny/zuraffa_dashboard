@@ -198,7 +198,7 @@ void main() {
             ) async {
               methods.add(call.method);
               if (call.method == 'removeLayout' &&
-                  call.arguments.first == 'boom') {
+                  (call.arguments as List<Object?>).first == 'boom') {
                 throw PlatformException(code: 'storage_full');
               }
               return null;
