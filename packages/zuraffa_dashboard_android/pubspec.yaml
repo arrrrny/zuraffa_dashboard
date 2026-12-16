@@ -2,8 +2,9 @@ name: zuraffa_dashboard_android
 description: >-
   The Android implementation of zuraffa_dashboard
   (SharedPreferences-backed) persisting dashboard layouts on device.
-version: 7.6.1
+version: 8.0.0-dev.41
 homepage: https://zuraffa.com
+resolution: workspace
 
 environment:
   sdk: ^3.13.0
@@ -21,16 +22,9 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_dashboard: ^8.0.0-dev.33
-  zuraffa_dashboard_platform_interface: ^8.0.0-dev.33
+  zuraffa_dashboard: ^8.0.0-dev.41
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.41
 
-dependency_overrides:
-  # Fleet-wide xml policy: pin the override to the latest xml so graphs
-  # that still transitively pull the abandoned minio (xml 6.x) resolve
-  # cleanly. No sibling path stanzas - they poison the published archive
-  # (pub does NOT strip overrides); local dev resolution rides a
-  # gitignored pubspec_overrides.yaml.
-  xml: 7.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

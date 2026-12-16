@@ -532,50 +532,50 @@ packages:
     dependency: "direct main"
     description:
       name: zuraffa
-      sha256: ef610afd23f6a4c86ce1ad904db869265b9f8050bec145f907c8b6c8a6d488f6
+      sha256: "227fbffd7eca3b4ba96e646a204ef28da4be6559c75a14707488eabbfb5a195d"
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
   zuraffa_dashboard:
     dependency: "direct main"
     description:
       name: zuraffa_dashboard
-      sha256: "956fa9cfce67f78c7ff8d3aa506f5b02acbe9c6e5d799cedb09fe06925b64e4b"
+      sha256: "1d039e4f07937573313a777dfcd5019f99e252907ffc5c8a71494745399d6d3a"
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
   zuraffa_dashboard_android:
     dependency: "direct main"
     description:
       name: zuraffa_dashboard_android
-      sha256: a60ce69c32dcac546b9e8c675d8a1c6d034a61f9737fc227d90afc034cbd6b51
+      sha256: b8073f79bb6c484d08d56a75134e949483e2638e4521daf288ed2e6dcec666fd
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
   zuraffa_dashboard_ios:
     dependency: "direct main"
     description:
       name: zuraffa_dashboard_ios
-      sha256: "922110810110f8aba9f01de8318cc2b7a7f54eaddcaf266cbdec91db1c0eed3f"
+      sha256: "3c46a4ca29d17d5c284ec0bafe56b7820c3c4233465db7d00e54e3feb36eb56c"
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
   zuraffa_dashboard_macos:
     dependency: "direct main"
     description:
       name: zuraffa_dashboard_macos
-      sha256: e85c560fb9bfe663483360808e710cbaa71d01a38f5a80b6394d7fbea7e9744d
+      sha256: a4139c2f229b819268e3037241225bd6dae52749bea6b7de86f098000feb51cb
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
   zuraffa_dashboard_platform_interface:
     dependency: "direct main"
     description:
       name: zuraffa_dashboard_platform_interface
-      sha256: a6b88350a0c761ee30638b6b0b55581a168f442a5b65c16a754fc834ccff0ad7
+      sha256: "799cf562a1936c3d7aaec35c1f5764832aacb2a9370a53b3b466d9bc6f4d4d5c"
       url: "https://pub.dev"
     source: hosted
-    version: "7.6.0"
+    version: "7.6.1"
 sdks:
   dart: ">=3.13.3 <4.0.0"
   flutter: ">=3.41.0"
