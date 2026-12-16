@@ -118,14 +118,14 @@ final class DashboardModule extends ZfaModule {
         _started = true;
       }, context: context);
 
-  /// Reverse-order, idempotent shutdown: releases the composed port, and
-  /// forgets it in the registry when the module created it, so a later
-  /// module starts from a fresh port. Never throws.
+  /// Reverse-order, idempotent shutdown. When the module created its port,
+  /// the registry releases it (disposes it and forgets it) so a later module
+  /// starts from a fresh one; an injected port is left to the caller that
+  /// owns it. Never throws.
   @override
   Future<void> stop() async {
     if (!_started) return;
     _started = false;
-    await _port.dispose();
     if (_ownsPort) await dashboardPorts.resetForTesting();
   }
 }

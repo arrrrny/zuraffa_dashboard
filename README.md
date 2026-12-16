@@ -40,13 +40,13 @@ import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
 final module = DashboardModule();
 final context = ZfaContext.root();
-await module.start(context);
+(await module.start(context)).orThrow;
 
 final dashboards = module.service;
 final board = (await dashboards.create(
   id: 'main', title: 'Main', owner: currentUser.id, context: context,
 )).orThrow;
-await dashboards.addTile(
+(await dashboards.addTile(
   board.id,
   DashboardTile.fromTrusted(
     id: 'tile.sales',
@@ -59,7 +59,7 @@ await dashboards.addTile(
     config: const {'metric': 'revenue'},
   ),
   context,
-);
+)).orThrow;
 ```
 
 `DashboardModule` composes the object graph with constructor injection (no

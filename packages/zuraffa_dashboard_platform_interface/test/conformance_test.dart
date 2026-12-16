@@ -15,11 +15,16 @@ final class _PlatformModule extends ZfaModule {
 /// teardown are pinned once in the kernel, and this subject supplies only
 /// the dashboard-specific wiring.
 final class _DashboardPlatformSubject implements ZfaPlatformConformanceSubject {
+  /// One module instance, so the suite's start and repeated stops hit the
+  /// same object: a fresh instance per access would make the teardown check
+  /// vacuous.
+  final _PlatformModule _module = _PlatformModule();
+
   @override
   String get name => 'zuraffa_dashboard';
 
   @override
-  ZfaModule get module => _PlatformModule();
+  ZfaModule get module => _module;
 
   @override
   ZfaContext liveContext() => ZfaContext.root();

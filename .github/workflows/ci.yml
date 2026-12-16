@@ -12,6 +12,7 @@ jobs:
   workspace:
     name: Workspace gate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
@@ -25,6 +26,11 @@ jobs:
         run: dart analyze --fatal-infos
       - name: Test
         run: flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test
+      - name: Example
+        run: |
+          cd packages/zuraffa_dashboard/example
+          flutter pub get
+          flutter test --concurrency=2
       - name: Manifest
         run: dart run zuraffa_ci:zci manifest-check --profile ecosystem-flutter
       - name: Mutation gate

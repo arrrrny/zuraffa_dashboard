@@ -1,5 +1,10 @@
 import 'package:hooksman/hooksman.dart';
 
+/// Quotes each path for the shell, so a path with a space stays one argument
+/// and no filename can inject shell syntax into the command.
+String shellArgs(Iterable<String> paths) =>
+    paths.map((p) => "'${p.replaceAll("'", r"'\''")}'").join(' ');
+
 /// Formats and analyzes the files a commit touches, then verifies the
 /// federated workspace hygiene (ZFA019) before the commit lands.
 Hook main() {
@@ -14,8 +19,8 @@ Hook main() {
           Glob('**.zfa.dart'),
         ],
         commands: (filePaths) => [
-          'dart format ${filePaths.join(' ')}',
-          'dart analyze --fatal-infos ${filePaths.join(' ')}',
+          'dart format ${shellArgs(filePaths)}',
+          'dart analyze --fatal-infos ${shellArgs(filePaths)}',
         ],
       ),
       ShellTask.always(
