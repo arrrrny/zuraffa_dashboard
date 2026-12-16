@@ -36,54 +36,42 @@ class InMemoryDashboardDataSource implements DashboardDataSource {
 
   @override
   Future<Result<Dashboard, AppFailure>> get(String id, ZfaContext context) =>
-      const ZfaPlatformCallGuard().run(
-        () async {
-          final dashboard = store.dashboards[id];
-          if (dashboard == null) {
-            throw DashboardFailures.dashboardNotFound(id);
-          }
-          return dashboard;
-        },
-        context: context,
-      );
+      const ZfaPlatformCallGuard().run(() async {
+        final dashboard = store.dashboards[id];
+        if (dashboard == null) {
+          throw DashboardFailures.dashboardNotFound(id);
+        }
+        return dashboard;
+      }, context: context);
 
   @override
   Future<Result<List<Dashboard>, AppFailure>> getList(
     String? owner,
     ZfaContext context,
-  ) => const ZfaPlatformCallGuard().run(
-    () async {
-      final all = store.dashboards.values.toList(growable: false);
-      if (owner == null || owner.isEmpty) return all;
-      return all.where((d) => d.owner == owner).toList(growable: false);
-    },
-    context: context,
-  );
+  ) => const ZfaPlatformCallGuard().run(() async {
+    final all = store.dashboards.values.toList(growable: false);
+    if (owner == null || owner.isEmpty) return all;
+    return all.where((d) => d.owner == owner).toList(growable: false);
+  }, context: context);
 
   @override
   Future<Result<Dashboard, AppFailure>> update(
     Dashboard dashboard,
     ZfaContext context,
-  ) => const ZfaPlatformCallGuard().run(
-    () async {
-      store.dashboards[dashboard.id] = dashboard;
-      return dashboard;
-    },
-    context: context,
-  );
+  ) => const ZfaPlatformCallGuard().run(() async {
+    store.dashboards[dashboard.id] = dashboard;
+    return dashboard;
+  }, context: context);
 
   @override
   Future<Result<Dashboard, AppFailure>> create(
     Dashboard dashboard,
     ZfaContext context,
-  ) => const ZfaPlatformCallGuard().run(
-    () async {
-      if (store.dashboards.containsKey(dashboard.id)) {
-        throw DashboardFailures.duplicateDashboard(dashboard.id);
-      }
-      store.dashboards[dashboard.id] = dashboard;
-      return dashboard;
-    },
-    context: context,
-  );
+  ) => const ZfaPlatformCallGuard().run(() async {
+    if (store.dashboards.containsKey(dashboard.id)) {
+      throw DashboardFailures.duplicateDashboard(dashboard.id);
+    }
+    store.dashboards[dashboard.id] = dashboard;
+    return dashboard;
+  }, context: context);
 }

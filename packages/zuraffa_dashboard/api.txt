@@ -1,0 +1,24 @@
+# Public API surface of package:zuraffa_dashboard. One export per line.
+src/dashboard_service.dart
+src/data/dashboard/in_memory_dashboard_adapter.dart
+src/data/dashboard/method_channel_dashboard_adapter.dart
+src/data/datasources/dashboard_store/in_memory_dashboard_store.dart
+src/data/repositories/data_dashboard_repository.dart
+src/di/dashboard_module.dart
+src/domain/dashboard_port.dart
+src/domain/entities/dashboard/dashboard.dart
+src/domain/entities/dashboard_tile/dashboard_tile.dart
+src/domain/entities/tile_placement/tile_placement.dart
+src/domain/errors/dashboard_errors.dart
+src/domain/intents/dashboard_intents.dart
+src/domain/repositories/dashboard_repository.dart
+src/domain/result_x.dart
+src/domain/usecases/dashboard/add_tile_usecase.dart
+src/domain/usecases/dashboard/create_dashboard_usecase.dart
+src/domain/usecases/dashboard/get_dashboard_usecase.dart
+src/domain/usecases/dashboard/list_dashboards_usecase.dart
+src/domain/usecases/dashboard/move_tile_usecase.dart
+src/domain/usecases/dashboard/remove_tile_usecase.dart
+src/domain/usecases/dashboard/reset_dashboard_usecase.dart
+src/domain/usecases/dashboard/resize_tile_usecase.dart
+src/domain/usecases/dashboard/save_dashboard_usecase.dart

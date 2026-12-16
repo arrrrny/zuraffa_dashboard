@@ -1,0 +1,13 @@
+# SIP tasks: `sip run <task>` from the workspace root.
+format: dart format .
+analyze: dart analyze --fatal-infos
+test:
+  (command): flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test
+  workspace: flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test
+verify: zfa plugin verify
+manifest: dart run zuraffa_ci:zci manifest-check --profile ecosystem-flutter
+coverage: dart run zuraffa_ci:zci coverage
+mutation: dart run zuraffa_mutation_gate:zmutation_gate
+api: dart run tool/api_summary.dart --check
+hooks: dart run hooksman register
+ci: dart run zuraffa_ci:zci workspace all --packages "packages/*"

@@ -14,8 +14,7 @@ final class _PlatformModule extends ZfaModule {
 /// (zuraffa_core#362): registration, cancellation, the error taxonomy and
 /// teardown are pinned once in the kernel, and this subject supplies only
 /// the dashboard-specific wiring.
-final class _DashboardPlatformSubject
-    implements ZfaPlatformConformanceSubject {
+final class _DashboardPlatformSubject implements ZfaPlatformConformanceSubject {
   @override
   String get name => 'zuraffa_dashboard';
 

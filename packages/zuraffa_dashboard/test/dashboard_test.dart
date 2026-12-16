@@ -29,7 +29,12 @@ DashboardTile sampleTile({
   title: 'Sales',
   placement:
       placement ??
-      const TilePlacement.fromTrusted(row: 0, column: 0, rowSpan: 1, colSpan: 2),
+      const TilePlacement.fromTrusted(
+        row: 0,
+        column: 0,
+        rowSpan: 1,
+        colSpan: 2,
+      ),
   enabled: true,
   config: config,
 );

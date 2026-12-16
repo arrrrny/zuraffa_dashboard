@@ -1,78 +1,128 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
 import 'dashboard_grid.dart';
-
-final GetIt getIt = GetIt.instance;
 
 /// The demo owner + board ids shared by the seeder and the UI.
 const kOwner = 'demo-user';
 const kBoardId = 'main';
 
+/// One context for the demo host (a real app creates one per request).
+final ZfaContext appContext = ZfaContext.root();
+
+/// Unwraps a [Result], rethrowing its typed failure as an error the demo UI
+/// can surface.
+T value<T>(Result<T, AppFailure> result) => switch (result) {
+  Ok<T, AppFailure>(:final value) => value,
+  Err<T, AppFailure>(:final failure) => throw StateError(failure.message),
+};
+
+/// Asserts a [Result] carrying no value.
+void check(Result<void, AppFailure> result) {
+  if (result case Err(:final failure)) throw StateError(failure.message);
+}
+
 /// The default template the Reset action restores (a board flagged
 /// `isDefault` for the same owner — see ResetDashboardUseCase).
 final defaultTemplateTiles = [
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.revenue',
     type: 'stat',
     title: 'Revenue',
-    placement: TilePlacement(row: 0, column: 0, rowSpan: 1, colSpan: 1),
+    placement: TilePlacement.fromTrusted(
+      row: 0,
+      column: 0,
+      rowSpan: 1,
+      colSpan: 1,
+    ),
     enabled: true,
-    config: {'value': r'$48.2K', 'delta': '+12.4%'},
+    config: const {'value': r'$48.2K', 'delta': '+12.4%'},
   ),
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.sales',
     type: 'chart.bar',
     title: 'Sales by region',
-    placement: TilePlacement(row: 0, column: 1, rowSpan: 1, colSpan: 2),
+    placement: TilePlacement.fromTrusted(
+      row: 0,
+      column: 1,
+      rowSpan: 1,
+      colSpan: 2,
+    ),
     enabled: true,
-    config: {
+    config: const {
       'values': [42, 68, 55, 90, 74],
       'labels': ['EU', 'US', 'APAC', 'LATAM', 'MEA'],
     },
   ),
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.orders',
     type: 'stat',
     title: 'Orders',
-    placement: TilePlacement(row: 0, column: 3, rowSpan: 1, colSpan: 1),
+    placement: TilePlacement.fromTrusted(
+      row: 0,
+      column: 3,
+      rowSpan: 1,
+      colSpan: 1,
+    ),
     enabled: true,
-    config: {'value': '1,284', 'delta': '+3.1%'},
+    config: const {'value': '1,284', 'delta': '+3.1%'},
   ),
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.users',
     type: 'chart.line',
     title: 'Active users',
-    placement: TilePlacement(row: 1, column: 0, rowSpan: 1, colSpan: 1),
+    placement: TilePlacement.fromTrusted(
+      row: 1,
+      column: 0,
+      rowSpan: 1,
+      colSpan: 1,
+    ),
     enabled: true,
-    config: {
+    config: const {
       'values': [12, 30, 18, 45, 55, 48, 70],
     },
   ),
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.top-products',
     type: 'list',
     title: 'Top products',
-    placement: TilePlacement(row: 1, column: 1, rowSpan: 1, colSpan: 2),
+    placement: TilePlacement.fromTrusted(
+      row: 1,
+      column: 1,
+      rowSpan: 1,
+      colSpan: 2,
+    ),
     enabled: true,
-    config: {
-      'items': ['Zuraffa Hoodie', 'Clean Arch Mug', 'UseCase Sticker', 'GetIt Tee'],
+    config: const {
+      'items': [
+        'Zuraffa Hoodie',
+        'Clean Arch Mug',
+        'UseCase Sticker',
+        'Module Tee',
+      ],
     },
   ),
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.customers',
     type: 'stat',
     title: 'New customers',
-    placement: TilePlacement(row: 1, column: 3, rowSpan: 1, colSpan: 1),
+    placement: TilePlacement.fromTrusted(
+      row: 1,
+      column: 3,
+      rowSpan: 1,
+      colSpan: 1,
+    ),
     enabled: true,
-    config: {'value': '312', 'delta': '-1.8%'},
+    config: const {'value': '312', 'delta': '-1.8%'},
   ),
 ];
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  registerDashboardDependencies(getIt);
-  final dashboards = getIt<DashboardService>();
+  final module = DashboardModule();
+  check(await module.start(appContext));
+  final dashboards = module.service;
   await bootstrap(dashboards);
   runApp(DashboardExampleApp(service: dashboards));
 }
@@ -81,26 +131,36 @@ Future<void> main() async {
 /// device this is the native platform-preferences adapter), or seeds the
 /// default template on first run.
 Future<Dashboard> bootstrap(DashboardService dashboards) async {
-  final layouts = await dashboards.layouts();
-  try {
-    return await dashboards.get(kBoardId);
-  } on DashboardNotFoundException {
-    final board = await dashboards.create(
-      id: kBoardId,
-      title: 'Sales Dashboard',
-      owner: kOwner,
-    );
-    final tiles = layouts[kBoardId] ?? defaultTemplateTiles;
-    var current = board;
-    for (final tile in tiles) {
-      try {
-        current = await dashboards.addTile(board.id, tile);
-      } on DuplicateTileException {
-        // tile already on the board — nothing to do.
+  final layouts = value(await dashboards.layouts(appContext));
+  final existing = await dashboards.get(kBoardId, appContext);
+  switch (existing) {
+    case Ok(:final value):
+      return value;
+    case Err(:final failure)
+        when failure.code == DashboardFailureCodes.dashboardNotFound:
+      final board = value(
+        await dashboards.create(
+          id: kBoardId,
+          title: 'Sales Dashboard',
+          owner: kOwner,
+          context: appContext,
+        ),
+      );
+      final tiles = layouts[kBoardId] ?? defaultTemplateTiles;
+      var current = board;
+      for (final tile in tiles) {
+        final added = await dashboards.addTile(board.id, tile, appContext);
+        if (added case Ok(:final value)) {
+          current = value;
+        } else if (added case Err(:final failure)
+            when failure.code != DashboardFailureCodes.duplicateTile) {
+          throw StateError(failure.message);
+        }
       }
-    }
-    await dashboards.save(current);
-    return current;
+      check(await dashboards.save(current, appContext));
+      return current;
+    case Err(:final failure):
+      throw StateError(failure.message);
   }
 }
 
@@ -115,7 +175,10 @@ class DashboardExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'zuraffa_dashboard example',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF4F6DF5), useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF4F6DF5),
+        useMaterial3: true,
+      ),
       home: DashboardPage(service: service),
     );
   }
@@ -142,12 +205,12 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Future<void> _reload() async {
-    final board = await widget.service.get(kBoardId);
+    final board = value(await widget.service.get(kBoardId, appContext));
     if (mounted) setState(() => _board = board);
   }
 
   Future<void> _persist(Dashboard board) async {
-    await widget.service.save(board);
+    check(await widget.service.save(board, appContext));
     if (mounted) {
       setState(() {
         _board = board;
@@ -159,11 +222,14 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<void> _moveTile(DashboardTile tile, int row, int column) async {
     final board = _board;
     if (board == null) return;
-    final updated = await widget.service.moveTile(
-      board.id,
-      tile.id,
-      row: row,
-      column: column,
+    final updated = value(
+      await widget.service.moveTile(
+        board.id,
+        tile.id,
+        row: row,
+        column: column,
+        context: appContext,
+      ),
     );
     await _persist(updated);
   }
@@ -171,7 +237,9 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<void> _removeTile(DashboardTile tile) async {
     final board = _board;
     if (board == null) return;
-    final updated = await widget.service.removeTile(board.id, tile.id);
+    final updated = value(
+      await widget.service.removeTile(board.id, tile.id, appContext),
+    );
     await _persist(updated);
   }
 
@@ -179,14 +247,14 @@ class _DashboardPageState extends State<DashboardPage> {
     final board = _board;
     if (board == null) return;
     final spot = _firstFreeCell(board);
-    final demoTypes = ['stat', 'chart.bar', 'chart.line', 'list'];
+    const demoTypes = ['stat', 'chart.bar', 'chart.line', 'list'];
     final type = demoTypes[_newTileCounter % demoTypes.length];
     _newTileCounter++;
-    final tile = DashboardTile(
+    final tile = DashboardTile.fromTrusted(
       id: 'tile.new_$_newTileCounter',
       type: type,
       title: 'New $type tile',
-      placement: TilePlacement.create(
+      placement: TilePlacement.fromTrusted(
         row: spot.$1,
         column: spot.$2,
         rowSpan: 1,
@@ -194,23 +262,25 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       enabled: true,
       config: type == 'stat'
-          ? {'value': '42', 'delta': '+0.0%'}
+          ? const {'value': '42', 'delta': '+0.0%'}
           : type == 'list'
-              ? {
-                  'items': ['Fresh item A', 'Fresh item B'],
-                }
-              : {
-                  'values': [20, 50, 35, 65, 45],
-                },
+          ? const {
+              'items': ['Fresh item A', 'Fresh item B'],
+            }
+          : const {
+              'values': [20, 50, 35, 65, 45],
+            },
     );
-    final updated = await widget.service.addTile(board.id, tile);
+    final updated = value(
+      await widget.service.addTile(board.id, tile, appContext),
+    );
     await _persist(updated);
   }
 
   Future<void> _reset() async {
     final board = _board;
     if (board == null) return;
-    final updated = await widget.service.reset(board.id);
+    final updated = value(await widget.service.reset(board.id, appContext));
     await _persist(updated);
   }
 
@@ -248,7 +318,10 @@ class _DashboardPageState extends State<DashboardPage> {
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
-              child: Text(_status, style: Theme.of(context).textTheme.bodySmall),
+              child: Text(
+                _status,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
           ),
         ],

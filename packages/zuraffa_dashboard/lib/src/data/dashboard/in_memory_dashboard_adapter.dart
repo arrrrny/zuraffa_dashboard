@@ -27,32 +27,23 @@ class InMemoryDashboardAdapter implements DashboardPort {
     String dashboardId,
     List<DashboardTile> tiles,
     ZfaContext context,
-  ) => const ZfaPlatformCallGuard().run(
-    () async {
-      _layouts[dashboardId] = List<DashboardTile>.unmodifiable(tiles);
-    },
-    context: context,
-  );
+  ) => const ZfaPlatformCallGuard().run(() async {
+    _layouts[dashboardId] = List<DashboardTile>.unmodifiable(tiles);
+  }, context: context);
 
   @override
   Future<Result<void, AppFailure>> removeLayout(
     String dashboardId,
     ZfaContext context,
-  ) => const ZfaPlatformCallGuard().run(
-    () async {
-      _layouts.remove(dashboardId);
-    },
-    context: context,
-  );
+  ) => const ZfaPlatformCallGuard().run(() async {
+    _layouts.remove(dashboardId);
+  }, context: context);
 
   @override
   Future<Result<void, AppFailure>> removeAll(ZfaContext context) =>
-      const ZfaPlatformCallGuard().run(
-        () async {
-          _layouts.clear();
-        },
-        context: context,
-      );
+      const ZfaPlatformCallGuard().run(() async {
+        _layouts.clear();
+      }, context: context);
 
   /// Releases the in-memory layouts.
   @override

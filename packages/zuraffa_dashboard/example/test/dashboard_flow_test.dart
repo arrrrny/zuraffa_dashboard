@@ -1,46 +1,66 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 import 'package:example/main.dart' as app;
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
+
+T valueOf<T>(Result<T, AppFailure> result) => switch (result) {
+  Ok(:final value) => value,
+  Err(:final failure) => fail('expected Ok, got Err($failure)'),
+};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('the documented dashboard journey runs in a real host',
-      (tester) async {
-    // A fresh container so the example's global is not touched by tests.
-    final getIt = GetIt.asNewInstance();
-    registerDashboardDependencies(getIt);
-    final dashboards = getIt<DashboardService>();
+  testWidgets('the documented dashboard journey runs in a real host', (
+    tester,
+  ) async {
+    final module = DashboardModule();
+    final ctx = ZfaContext.root();
+    expect((await module.start(ctx)).isOk, isTrue);
+    final dashboards = module.service;
 
     // create → add → move → save (the same journey main() runs).
-    var board = await dashboards.create(
-      id: 'main',
-      title: 'Main',
-      owner: 'demo-user',
-    );
-    board = await dashboards.addTile(
-      board.id,
-      DashboardTile(
-        id: 'tile.sales',
-        type: 'chart.sales',
-        title: 'Sales',
-        placement: TilePlacement.create(
-          row: 0,
-          column: 0,
-          rowSpan: 1,
-          colSpan: 2,
-        ),
-        enabled: true,
-        config: {'metric': 'revenue'},
+    var board = valueOf(
+      await dashboards.create(
+        id: 'main',
+        title: 'Main',
+        owner: 'demo-user',
+        context: ctx,
       ),
     );
-    board =
-        await dashboards.moveTile(board.id, 'tile.sales', row: 1, column: 1);
-    await dashboards.save(board);
+    board = valueOf(
+      await dashboards.addTile(
+        board.id,
+        DashboardTile.fromTrusted(
+          id: 'tile.sales',
+          type: 'chart.sales',
+          title: 'Sales',
+          placement: TilePlacement.fromTrusted(
+            row: 0,
+            column: 0,
+            rowSpan: 1,
+            colSpan: 2,
+          ),
+          enabled: true,
+          config: const {'metric': 'revenue'},
+        ),
+        ctx,
+      ),
+    );
+    board = valueOf(
+      await dashboards.moveTile(
+        board.id,
+        'tile.sales',
+        row: 1,
+        column: 1,
+        context: ctx,
+      ),
+    );
+    expect((await dashboards.save(board, ctx)).isOk, isTrue);
 
     // The saved layout reads back through the port snapshot.
-    final layouts = await dashboards.layouts();
+    final layouts = valueOf(await dashboards.layouts(ctx));
     expect(layouts['main'], hasLength(1), reason: 'the save persisted');
     expect(layouts['main']!.first.placement.row, 1, reason: 'moved to row 1');
 

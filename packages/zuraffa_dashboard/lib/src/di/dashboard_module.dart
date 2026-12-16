@@ -112,12 +112,9 @@ final class DashboardModule implements ZfaModule {
   /// uncaught [ZfaContextAbortedException] from a [Result]-returning method.
   @override
   Future<Result<void, AppFailure>> start(ZfaContext context) =>
-      const ZfaPlatformCallGuard().run(
-        () async {
-          _started = true;
-        },
-        context: context,
-      );
+      const ZfaPlatformCallGuard().run(() async {
+        _started = true;
+      }, context: context);
 
   /// Reverse-order, idempotent shutdown. Never throws.
   @override

@@ -79,10 +79,9 @@ abstract class ZuraffaDashboardPlatform extends PlatformInterface
 /// with [ZfaPlatformPortRegistry.resetForTesting] so state never leaks
 /// across tests or profiles.
 final ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>
-zuraffaDashboardPlatforms =
-    ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>(
-      DefaultZuraffaDashboardPlatform.new,
-    );
+zuraffaDashboardPlatforms = ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>(
+  DefaultZuraffaDashboardPlatform.new,
+);
 
 /// The fallback used when no platform package registered — answers every
 /// call safely (empty layouts, no-op writes). This makes the interface

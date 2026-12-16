@@ -167,9 +167,10 @@ void main() {
 
     test('a malformed wire payload answers a typed failure', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-            call,
-          ) async => {kMain: 'not-a-tile-list'});
+          .setMockMethodCallHandler(
+            MethodChannelZuraffaDashboard.channel,
+            (call) async => {kMain: 'not-a-tile-list'},
+          );
       addTearDown(() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(
@@ -188,50 +189,47 @@ void main() {
       );
     });
 
-    test(
-      'removeLayout/removeAll send their methods; PlatformException maps to a typed failure',
-      () async {
-        final methods = <String>[];
+    test('removeLayout/removeAll send their methods; PlatformException maps to a typed failure', () async {
+      final methods = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
+            call,
+          ) async {
+            methods.add(call.method);
+            if (call.method == 'removeLayout' &&
+                (call.arguments as List<Object?>).first == 'boom') {
+              throw PlatformException(code: 'storage_full');
+            }
+            return null;
+          });
+      addTearDown(() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-              call,
-            ) async {
-              methods.add(call.method);
-              if (call.method == 'removeLayout' &&
-                  (call.arguments as List<Object?>).first == 'boom') {
-                throw PlatformException(code: 'storage_full');
-              }
-              return null;
-            });
-        addTearDown(() {
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-              .setMockMethodCallHandler(
-                MethodChannelZuraffaDashboard.channel,
-                null,
-              );
-        });
+            .setMockMethodCallHandler(
+              MethodChannelZuraffaDashboard.channel,
+              null,
+            );
+      });
 
-        final platform = MethodChannelZuraffaDashboard();
-        final c = ctx();
-        expect((await platform.removeLayout(kMain, c)).isOk, isTrue);
-        expect((await platform.removeAll(c)).isOk, isTrue);
-        expect(methods, [
-          'removeLayout',
-          'removeAll',
-        ], reason: 'the documented method names travel in order');
+      final platform = MethodChannelZuraffaDashboard();
+      final c = ctx();
+      expect((await platform.removeLayout(kMain, c)).isOk, isTrue);
+      expect((await platform.removeAll(c)).isOk, isTrue);
+      expect(methods, [
+        'removeLayout',
+        'removeAll',
+      ], reason: 'the documented method names travel in order');
 
-        final failure = failureOf(await platform.removeLayout('boom', c));
-        expect(
-          failure,
-          isA<StorageFailure>(),
-          reason: 'a native storage error maps onto the kernel union',
-        );
-        expect(
-          failure.code,
-          'platform.storage_full',
-          reason: 'the vendor code is preserved',
-        );
-      },
-    );
+      final failure = failureOf(await platform.removeLayout('boom', c));
+      expect(
+        failure,
+        isA<StorageFailure>(),
+        reason: 'a native storage error maps onto the kernel union',
+      );
+      expect(
+        failure.code,
+        'platform.storage_full',
+        reason: 'the vendor code is preserved',
+      );
+    });
   });
 }
