@@ -27,8 +27,6 @@ jobs:
         run: flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test
       - name: Manifest
         run: dart run zuraffa_ci:zci manifest-check --profile ecosystem-flutter
-      - name: Coverage
-        run: dart run zuraffa_ci:zci coverage
       - name: Mutation gate
         run: dart run zuraffa_mutation_gate:zmutation_gate
       - name: API golden

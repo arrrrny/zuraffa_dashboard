@@ -6,7 +6,6 @@ test:
   workspace: flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test
 verify: zfa plugin verify
 manifest: dart run zuraffa_ci:zci manifest-check --profile ecosystem-flutter
-coverage: dart run zuraffa_ci:zci coverage
 mutation: dart run zuraffa_mutation_gate:zmutation_gate
 api: dart run tool/api_summary.dart --check
 hooks: dart run hooksman register

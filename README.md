@@ -26,7 +26,7 @@ Built on the Zuraffa v8 kernel ([`zuraffa_core`](https://pub.dev/packages/zuraff
 
 | Package | Pub | Description |
 | --- | --- | --- |
-| [`zuraffa_dashboard`](packages/zuraffa_dashboard) | — | App-facing core (pure Dart): entities, repository, use cases, service, DI |
+| [`zuraffa_dashboard`](packages/zuraffa_dashboard) | — | App-facing package: entities, repository, use cases, service, DI; endorses the platform implementations |
 | [`zuraffa_dashboard_platform_interface`](packages/zuraffa_dashboard_platform_interface) | — | Native contract (MethodChannel protocol) + default-safe platform instance |
 | [`zuraffa_dashboard_android`](packages/zuraffa_dashboard_android) | — | Android implementation (SharedPreferences) |
 | [`zuraffa_dashboard_ios`](packages/zuraffa_dashboard_ios) | — | iOS implementation (NSUserDefaults) |
@@ -35,30 +35,41 @@ Built on the Zuraffa v8 kernel ([`zuraffa_core`](https://pub.dev/packages/zuraff
 ## Usage
 
 ```dart
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
-final getIt = GetIt.instance;
-registerDashboardDependencies(getIt);
+final module = DashboardModule();
+final context = ZfaContext.root();
+await module.start(context);
 
-final dashboards = getIt<DashboardService>();
-final board = await dashboards.create(
-  id: 'main', title: 'Main', owner: currentUser.id,
-);
+final dashboards = module.service;
+final board = (await dashboards.create(
+  id: 'main', title: 'Main', owner: currentUser.id, context: context,
+)).orThrow;
 await dashboards.addTile(
   board.id,
-  DashboardTile(
+  DashboardTile.fromTrusted(
     id: 'tile.sales',
     type: 'chart.sales',
     title: 'Sales',
-    placement: TilePlacement(row: 0, column: 0, rowSpan: 1, colSpan: 2),
+    placement: TilePlacement.fromTrusted(
+      row: 0, column: 0, rowSpan: 1, colSpan: 2,
+    ),
+    enabled: true,
+    config: const {'metric': 'revenue'},
   ),
+  context,
 );
 ```
 
-Depending only on the core keeps layouts in memory for the process lifetime;
-adding any federated package (`zuraffa_dashboard_android` / `_ios` / `_macos`)
-switches the default persistence to native platform preferences at app start —
-no host code changes.
+`DashboardModule` composes the object graph with constructor injection (no
+service locator): pass `port`, `repository` or `dataSource` to override any
+collaborator. The default port comes from `dashboardPorts`, a resettable
+`ZuraffaDashboardPlatform`-aware `ZfaPlatformPortRegistry`: the federated
+platform packages register their native implementation at app start, and until
+one does the module answers the pure-Dart in-memory adapter. Every
+`Result`-returning call is guarded (`ZfaPlatformCallGuard`), so a cancelled or
+expired `ZfaContext` arrives as `Err(AppFailure)`, never a thrown exception.
 
 ## Repo layout
 
@@ -71,9 +82,14 @@ PUBLISH.md  the release workflow
 
 ## Development
 
+The repository is one pub workspace (`resolution: workspace` in every
+package), so a single resolve at the root covers all five packages:
+
 ```bash
-cd packages/zuraffa_dashboard
-dart pub get && dart test && dart analyze
+flutter pub get
+dart analyze
+flutter test --concurrency=2 packages/zuraffa_dashboard/test \
+  packages/zuraffa_dashboard_platform_interface/test
 ```
 
 See [PUBLISH.md](PUBLISH.md) for the full publish workflow.

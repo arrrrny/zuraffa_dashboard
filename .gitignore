@@ -52,3 +52,4 @@ mutation-test-report/
 hooks/_/
 *.lock
 !pubspec.lock
+mutation-out/
