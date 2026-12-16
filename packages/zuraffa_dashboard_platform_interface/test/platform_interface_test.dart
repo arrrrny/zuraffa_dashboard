@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
 
@@ -232,4 +233,72 @@ void main() {
       );
     });
   });
+
+  group('failure taxonomy and the platform registry (zuraffa_core#362)', () {
+    test('every native error class maps to its kernel variant', () {
+      AppFailure mapped(String code) =>
+          DashboardPlatformFailures.fromPlatform(PlatformException(code: code));
+
+      expect(mapped('permission'), isA<PolicyDeniedFailure>());
+      expect(mapped('permission_denied'), isA<PolicyDeniedFailure>());
+      expect(mapped('unauthorized'), isA<UnauthenticatedFailure>());
+      expect(mapped('unauthenticated'), isA<UnauthenticatedFailure>());
+      expect(mapped('storage'), isA<StorageFailure>());
+      expect(mapped('storage_full'), isA<StorageFailure>());
+      expect(mapped('disk_full'), isA<StorageFailure>());
+      expect(mapped('timeout'), isA<TimeoutFailure>());
+      expect(mapped('something_else'), isA<UnexpectedFailure>());
+    });
+
+    test('the instance setter verifies the token and registers the port', () {
+      final registered = _RegisteredPlatform();
+      ZuraffaDashboardPlatform.instance = registered;
+      addTearDown(zuraffaDashboardPlatforms.resetForTesting);
+      expect(
+        ZuraffaDashboardPlatform.instance,
+        same(registered),
+        reason: 'the setter stores the implementation in the registry',
+      );
+      expect(
+        () => ZuraffaDashboardPlatform.instance = _ImpostorPlatform(),
+        throwsAssertionError,
+        reason: 'a foreign token is rejected, never silently installed',
+      );
+    });
+  });
+}
+
+/// A well-formed platform implementation (it carries the private token).
+final class _RegisteredPlatform extends ZuraffaDashboardPlatform {}
+
+/// A foreign implementation: it satisfies the interface but was constructed
+/// with a different [PlatformInterface] token.
+final class _ImpostorPlatform extends PlatformInterface
+    implements ZuraffaDashboardPlatform {
+  _ImpostorPlatform() : super(token: Object());
+
+  @override
+  Future<Result<Map<String, List<Object?>>, AppFailure>> loadLayouts(
+    ZfaContext context,
+  ) async => const Ok(<String, List<Object?>>{});
+
+  @override
+  Future<Result<void, AppFailure>> saveLayout(
+    String dashboardId,
+    List<Object?> tiles,
+    ZfaContext context,
+  ) async => const Ok(null);
+
+  @override
+  Future<Result<void, AppFailure>> removeLayout(
+    String dashboardId,
+    ZfaContext context,
+  ) async => const Ok(null);
+
+  @override
+  Future<Result<void, AppFailure>> removeAll(ZfaContext context) async =>
+      const Ok(null);
+
+  @override
+  Future<void> dispose() async {}
 }

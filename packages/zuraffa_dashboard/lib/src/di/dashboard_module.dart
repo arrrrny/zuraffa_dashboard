@@ -42,7 +42,7 @@ DashboardPort _defaultDashboardPort() => dashboardPorts.port;
 /// `GetIt` / service locator. A module is a descriptor, not a locator: it
 /// registers its entity descriptors (phase 1), contributes kernel-level
 /// adapters (phase 2), and starts/stops the object graph (phase 3/teardown).
-final class DashboardModule implements ZfaModule {
+final class DashboardModule extends ZfaModule {
   /// Builds the graph, defaulting each collaborator.
   ///
   /// Pass at most one of [repository] and [dataSource]: when both are given
@@ -57,6 +57,7 @@ final class DashboardModule implements ZfaModule {
          'Pass repository or dataSource, not both: repository wins.',
        ),
        _port = port ?? _defaultDashboardPort(),
+       _ownsPort = port == null,
        _dataSource =
            dataSource ?? InMemoryDashboardDataSource(InMemoryDashboardStore()) {
     _repository = repository ?? DataDashboardRepository(_dataSource);
@@ -67,6 +68,7 @@ final class DashboardModule implements ZfaModule {
   static const String moduleId = 'zuraffa_dashboard';
 
   final DashboardPort _port;
+  final bool _ownsPort;
   final DashboardDataSource _dataSource;
   late final DashboardRepository _repository;
   late final DashboardService _service;
@@ -116,9 +118,14 @@ final class DashboardModule implements ZfaModule {
         _started = true;
       }, context: context);
 
-  /// Reverse-order, idempotent shutdown. Never throws.
+  /// Reverse-order, idempotent shutdown: releases the composed port, and
+  /// forgets it in the registry when the module created it, so a later
+  /// module starts from a fresh port. Never throws.
   @override
   Future<void> stop() async {
+    if (!_started) return;
     _started = false;
+    await _port.dispose();
+    if (_ownsPort) await dashboardPorts.resetForTesting();
   }
 }
