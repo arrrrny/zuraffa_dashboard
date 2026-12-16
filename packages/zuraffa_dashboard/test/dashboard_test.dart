@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
@@ -399,16 +399,16 @@ void main() {
       );
     });
 
-    test('a platform port factory switches the module default', () async {
+    test('the port registry switches the module default and resets', () async {
       final nativePort = InMemoryDashboardAdapter();
-      setPlatformDashboardPortFactory(() => nativePort);
-      addTearDown(() => setPlatformDashboardPortFactory(null));
+      dashboardPorts.register(nativePort);
+      addTearDown(() => dashboardPorts.resetForTesting());
 
       final module = DashboardModule();
       expect(
         identical(module.port, nativePort),
         isTrue,
-        reason: 'the factory product becomes the default port',
+        reason: 'the registered port becomes the default',
       );
     });
   });

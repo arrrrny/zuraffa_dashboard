@@ -21,7 +21,6 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_dashboard: ^8.0.0-dev.41
   zuraffa_dashboard_platform_interface: ^8.0.0-dev.41
 
 dev_dependencies:

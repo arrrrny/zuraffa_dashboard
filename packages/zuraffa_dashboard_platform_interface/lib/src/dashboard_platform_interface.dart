@@ -15,22 +15,22 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 /// Every method takes the caller's [ZfaContext] last and answers a
 /// [Result]: a native [PlatformException] is mapped onto a typed
 /// [AppFailure] by the channel driver, never rethrown raw.
-abstract class ZuraffaDashboardPlatform extends PlatformInterface {
+abstract class ZuraffaDashboardPlatform extends PlatformInterface
+    implements ZfaPlatformPort {
   /// Constructs a platform interface.
   ZuraffaDashboardPlatform() : super(token: _token);
 
   static final Object _token = Object();
 
-  static ZuraffaDashboardPlatform _instance = DefaultZuraffaDashboardPlatform();
+  /// The current implementation: the registry's cached port (the safe
+  /// [DefaultZuraffaDashboardPlatform] until a platform package registers).
+  static ZuraffaDashboardPlatform get instance =>
+      zuraffaDashboardPlatforms.port;
 
-  /// The default instance (overridden by platform packages at
-  /// registration time via [instance = ...]).
-  static ZuraffaDashboardPlatform get instance => _instance;
-
-  /// Platform packages set this to their native implementation.
+  /// Platform packages register their native implementation here.
   static set instance(ZuraffaDashboardPlatform value) {
     PlatformInterface.verifyToken(value, _token);
-    _instance = value;
+    zuraffaDashboardPlatforms.register(value);
   }
 
   /// Returns every persisted layout (dashboardId → tile list). An empty
@@ -63,7 +63,26 @@ abstract class ZuraffaDashboardPlatform extends PlatformInterface {
   Future<Result<void, AppFailure>> removeAll(ZfaContext context) {
     throw UnimplementedError('removeAll() has not been implemented.');
   }
+
+  /// Releases every resource this platform holds. Idempotent and never
+  /// throws (zuraffa_core#362); implementations with native handles
+  /// override it.
+  @override
+  Future<void> dispose() async {}
 }
+
+/// The typed, resettable platform registry (zuraffa_core#362): one slot, a
+/// lazy factory and a lifecycle, replacing the hand-rolled mutable global
+/// each federated package used to grow.
+///
+/// Platform packages register into it from `registerWith()`; tests reset it
+/// with [ZfaPlatformPortRegistry.resetForTesting] so state never leaks
+/// across tests or profiles.
+final ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>
+zuraffaDashboardPlatforms =
+    ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>(
+      DefaultZuraffaDashboardPlatform.new,
+    );
 
 /// The fallback used when no platform package registered — answers every
 /// call safely (empty layouts, no-op writes). This makes the interface

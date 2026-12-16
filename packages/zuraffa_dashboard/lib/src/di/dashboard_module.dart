@@ -1,7 +1,9 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
+import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
 
 import '../dashboard_service.dart';
 import '../data/dashboard/in_memory_dashboard_adapter.dart';
+import '../data/dashboard/method_channel_dashboard_adapter.dart';
 import '../data/datasources/dashboard/dashboard_datasource.dart';
 import '../data/datasources/dashboard_store/in_memory_dashboard_store.dart';
 import '../data/repositories/data_dashboard_repository.dart';
@@ -9,28 +11,29 @@ import '../domain/dashboard_port.dart';
 import '../domain/entities/dashboard/dashboard.dart';
 import '../domain/repositories/dashboard_repository.dart';
 
-/// Optional factory installed by a federated platform package so apps get
-/// real on-device layout persistence without wiring the adapter by hand.
+/// The app-facing [DashboardPort] registry (zuraffa_core#362): one typed
+/// slot, a lazy factory and a resettable lifecycle. It replaces the old
+/// global mutable factory, so state never leaks across tests or profiles:
+/// a test calls `dashboardPorts.resetForTesting()` in its teardown.
 ///
-/// `zuraffa_dashboard_android` / `_ios` / `_macos` call
-/// [setPlatformDashboardPortFactory] from their `registerWith()` (which
-/// Flutter runs when the app starts). Until one does, the package stays
-/// pure Dart and defaults to [InMemoryDashboardAdapter] — so it tests
-/// without a platform (FR-005) and consumers can still inject a custom
-/// [DashboardPort].
-DashboardPort? Function()? _platformDashboardPortFactory;
+/// Federated platform packages no longer call into this package. Their
+/// `registerWith()` registers the native implementation in
+/// `zuraffaDashboardPlatforms` (the `zuraffa_dashboard_platform_interface`
+/// registry), and this registry's factory then builds the MethodChannel
+/// bridge on first read; until one registers, it answers the pure-Dart
+/// [InMemoryDashboardAdapter].
+final ZfaPlatformPortRegistry<DashboardPort> dashboardPorts =
+    ZfaPlatformPortRegistry<DashboardPort>(_createDefaultDashboardPort);
 
-/// Called by a platform package at registration time to supply the real
-/// [DashboardPort] (bridged onto its native `ZuraffaDashboardPlatform`).
-void setPlatformDashboardPortFactory(DashboardPort Function()? factory) {
-  _platformDashboardPortFactory = factory;
-}
+DashboardPort _createDefaultDashboardPort() =>
+    ZuraffaDashboardPlatform.instance is DefaultZuraffaDashboardPlatform
+    ? InMemoryDashboardAdapter()
+    : MethodChannelDashboardAdapter();
 
 /// The default [DashboardPort] when the caller injects none: the platform
 /// package's real adapter if one registered, otherwise the in-memory
 /// default.
-DashboardPort _defaultDashboardPort() =>
-    _platformDashboardPortFactory?.call() ?? InMemoryDashboardAdapter();
+DashboardPort _defaultDashboardPort() => dashboardPorts.port;
 
 /// The dashboard composition unit (FR-004): a [ZfaModule] that owns the
 /// object graph and the kernel lifecycle.
@@ -103,12 +106,18 @@ final class DashboardModule implements ZfaModule {
   void configure(ZfaBootstrapBuilder builder) {}
 
   /// Phase 3: async startup. Idempotent; nothing to acquire yet.
+  ///
+  /// Guarded (zuraffa_core#362): a cancelled or expired context answers its
+  /// typed abort failure as `Err(AppFailure)` instead of escaping as an
+  /// uncaught [ZfaContextAbortedException] from a [Result]-returning method.
   @override
-  Future<Result<void, AppFailure>> start(ZfaContext context) async {
-    context.throwIfCancelled();
-    _started = true;
-    return const Ok(null);
-  }
+  Future<Result<void, AppFailure>> start(ZfaContext context) =>
+      const ZfaPlatformCallGuard().run(
+        () async {
+          _started = true;
+        },
+        context: context,
+      );
 
   /// Reverse-order, idempotent shutdown. Never throws.
   @override
