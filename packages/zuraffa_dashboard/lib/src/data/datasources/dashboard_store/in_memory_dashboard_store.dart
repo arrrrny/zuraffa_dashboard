@@ -23,6 +23,11 @@ class InMemoryDashboardStore {
 
 /// The in-memory [DashboardDataSource]: reads and writes through the
 /// shared [InMemoryDashboardStore].
+///
+/// Every method answers a [Result] and never throws: the
+/// [ZfaPlatformCallGuard] turns a cancelled/expired context into its typed
+/// abort failure (`Err(AppFailure)`) instead of an uncaught
+/// `ZfaContextAbortedException` (zuraffa_core#362).
 class InMemoryDashboardDataSource implements DashboardDataSource {
   InMemoryDashboardDataSource(this.store);
 
@@ -30,49 +35,43 @@ class InMemoryDashboardDataSource implements DashboardDataSource {
   final InMemoryDashboardStore store;
 
   @override
-  Future<Result<Dashboard, AppFailure>> get(
-    String id,
-    ZfaContext context,
-  ) async {
-    context.throwIfCancelled();
-    final dashboard = store.dashboards[id];
-    if (dashboard == null) {
-      return Err(DashboardFailures.dashboardNotFound(id));
-    }
-    return Ok(dashboard);
-  }
+  Future<Result<Dashboard, AppFailure>> get(String id, ZfaContext context) =>
+      const ZfaPlatformCallGuard().run(() async {
+        final dashboard = store.dashboards[id];
+        if (dashboard == null) {
+          throw DashboardFailures.dashboardNotFound(id);
+        }
+        return dashboard;
+      }, context: context);
 
   @override
   Future<Result<List<Dashboard>, AppFailure>> getList(
     String? owner,
     ZfaContext context,
-  ) async {
-    context.throwIfCancelled();
+  ) => const ZfaPlatformCallGuard().run(() async {
     final all = store.dashboards.values.toList(growable: false);
-    if (owner == null || owner.isEmpty) return Ok(all);
-    return Ok(all.where((d) => d.owner == owner).toList(growable: false));
-  }
+    if (owner == null || owner.isEmpty) return all;
+    return all.where((d) => d.owner == owner).toList(growable: false);
+  }, context: context);
 
   @override
   Future<Result<Dashboard, AppFailure>> update(
     Dashboard dashboard,
     ZfaContext context,
-  ) async {
-    context.throwIfCancelled();
+  ) => const ZfaPlatformCallGuard().run(() async {
     store.dashboards[dashboard.id] = dashboard;
-    return Ok(dashboard);
-  }
+    return dashboard;
+  }, context: context);
 
   @override
   Future<Result<Dashboard, AppFailure>> create(
     Dashboard dashboard,
     ZfaContext context,
-  ) async {
-    context.throwIfCancelled();
+  ) => const ZfaPlatformCallGuard().run(() async {
     if (store.dashboards.containsKey(dashboard.id)) {
-      return Err(DashboardFailures.duplicateDashboard(dashboard.id));
+      throw DashboardFailures.duplicateDashboard(dashboard.id);
     }
     store.dashboards[dashboard.id] = dashboard;
-    return Ok(dashboard);
-  }
+    return dashboard;
+  }, context: context);
 }

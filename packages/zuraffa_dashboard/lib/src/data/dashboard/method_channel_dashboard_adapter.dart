@@ -1,12 +1,13 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
+import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
 
-import 'dashboard_platform_interface.dart';
+import '../../domain/dashboard_port.dart';
+import '../../domain/entities/dashboard_tile/dashboard_tile.dart';
+import '../../domain/result_x.dart';
 
 /// Bridges the [ZuraffaDashboardPlatform] native implementation onto the
-/// core package's pure-Dart [DashboardPort], so hosts compose the real
-/// platform stack with the same constructor-injection seam as the
-/// in-memory tests:
+/// pure-Dart [DashboardPort], so hosts compose the real platform stack with
+/// the same constructor-injection seam as the in-memory tests:
 ///
 /// ```dart
 /// final module = DashboardModule(port: MethodChannelDashboardAdapter());
@@ -54,6 +55,10 @@ class MethodChannelDashboardAdapter implements DashboardPort {
   @override
   Future<Result<void, AppFailure>> removeAll(ZfaContext context) =>
       platform.removeAll(context);
+
+  /// Releases the underlying platform port.
+  @override
+  Future<void> dispose() => platform.dispose();
 
   /// Decodes wire tile maps; entries that fail to decode are skipped.
   static List<DashboardTile> _decodeTiles(List<Object?> tiles) {

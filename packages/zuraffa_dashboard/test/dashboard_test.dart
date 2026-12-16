@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
@@ -29,7 +29,12 @@ DashboardTile sampleTile({
   title: 'Sales',
   placement:
       placement ??
-      TilePlacement.fromTrusted(row: 0, column: 0, rowSpan: 1, colSpan: 2),
+      const TilePlacement.fromTrusted(
+        row: 0,
+        column: 0,
+        rowSpan: 1,
+        colSpan: 2,
+      ),
   enabled: true,
   config: config,
 );
@@ -62,7 +67,7 @@ void main() {
     });
 
     test('dashboard tile constructs from required fields and carries them', () {
-      final placement = TilePlacement.fromTrusted(
+      final placement = const TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -160,7 +165,7 @@ void main() {
     });
 
     test('companions: copyWith changes only the targeted field and equal instances compare equal', () {
-      final placement = TilePlacement.fromTrusted(
+      final placement = const TilePlacement.fromTrusted(
         row: 0,
         column: 0,
         rowSpan: 1,
@@ -172,7 +177,7 @@ void main() {
       expect(retitled.rowSpan, 1, reason: 'copyWith keeps rowSpan');
       expect(retitled.colSpan, 1, reason: 'copyWith keeps colSpan');
 
-      final twin = TilePlacement.fromTrusted(
+      final twin = const TilePlacement.fromTrusted(
         row: 4,
         column: 0,
         rowSpan: 1,
@@ -399,16 +404,16 @@ void main() {
       );
     });
 
-    test('a platform port factory switches the module default', () async {
+    test('the port registry switches the module default and resets', () async {
       final nativePort = InMemoryDashboardAdapter();
-      setPlatformDashboardPortFactory(() => nativePort);
-      addTearDown(() => setPlatformDashboardPortFactory(null));
+      dashboardPorts.register(nativePort);
+      addTearDown(() => dashboardPorts.resetForTesting());
 
       final module = DashboardModule();
       expect(
         identical(module.port, nativePort),
         isTrue,
-        reason: 'the factory product becomes the default port',
+        reason: 'the registered port becomes the default',
       );
     });
   });

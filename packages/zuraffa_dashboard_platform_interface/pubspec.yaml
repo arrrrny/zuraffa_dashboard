@@ -3,8 +3,9 @@ description: >-
   The platform interface contract for zuraffa_dashboard: the
   MethodChannel protocol and the DashboardPort bridge platform
   implementations conform to.
-version: 7.6.1
+version: 8.0.0-dev.41
 homepage: https://zuraffa.com
+resolution: workspace
 
 environment:
   sdk: ^3.13.0
@@ -14,16 +15,8 @@ dependencies:
   flutter:
     sdk: flutter
   plugin_platform_interface: ^2.1.8
-  zuraffa_core: ^8.0.0-dev.33
-  zuraffa_dashboard: ^8.0.0-dev.33
+  zuraffa_core: ^8.0.0-dev.41
 
-dependency_overrides:
-  # Fleet-wide xml policy: pin the override to the latest xml so graphs
-  # that still transitively pull the abandoned minio (xml 6.x) resolve
-  # cleanly. No sibling path stanzas - they poison the published archive
-  # (pub does NOT strip overrides); local dev resolution rides a
-  # gitignored pubspec_overrides.yaml.
-  xml: 7.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

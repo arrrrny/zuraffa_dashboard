@@ -1,12 +1,13 @@
 #!/bin/bash
 set -e
-# Publishes all packages in dependency order (app package first: the
-# federated adapters declare it as a hosted dependency).
+# Publishes all packages in dependency order: the platform interface first,
+# then the federated implementations, then the app-facing package that
+# endorses them.
 # Needs flutter/dart on PATH.
 
 GREEN='\033[0;32m'; BLUE='\033[0;34m'; RED='\033[0;31m'; NC='\033[0m'
 
-PACKAGES_IN_ORDER=("zuraffa_dashboard" "zuraffa_dashboard_platform_interface" "zuraffa_dashboard_android" "zuraffa_dashboard_ios" "zuraffa_dashboard_macos")
+PACKAGES_IN_ORDER=("zuraffa_dashboard_platform_interface" "zuraffa_dashboard_android" "zuraffa_dashboard_ios" "zuraffa_dashboard_macos" "zuraffa_dashboard")
 ROOT_DIR="$(cd "$(dirname "$0")/.." >/dev/null 2>&1; pwd -P)"
 
 for pkg in "${PACKAGES_IN_ORDER[@]}"; do

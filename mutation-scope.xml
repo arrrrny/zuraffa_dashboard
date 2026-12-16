@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mutation-scope.xml — the mutation gate for the federated platform contract.
+
+  The platform contract is the code every OS implementation inherits, so it is
+  the code whose mutants must be killed by tests: `dashboard_platform_interface.dart`
+  (the typed contract, the default-safe platform, the failure taxonomy) and
+  `method_channel_zuraffa_dashboard.dart` (the channel client under the kernel's
+  ZfaPlatformCallGuard). The sweep command is the workspace suite: a mutant is
+  killed only if the tests we ship can see it.
+-->
+<mutations version="1.2">
+  <files>
+    <file>packages/zuraffa_dashboard_platform_interface/lib/src/dashboard_platform_interface.dart</file>
+    <file>packages/zuraffa_dashboard_platform_interface/lib/src/method_channel_zuraffa_dashboard.dart</file>
+  </files>
+  <commands>
+    <command group="test" expected-return="0" working-directory="." timeout="900">flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test</command>
+  </commands>
+</mutations>

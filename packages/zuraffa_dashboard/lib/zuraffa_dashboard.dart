@@ -24,8 +24,9 @@
 library;
 
 export 'src/dashboard_service.dart';
-export 'src/data/datasources/dashboard_store/in_memory_dashboard_store.dart';
 export 'src/data/dashboard/in_memory_dashboard_adapter.dart';
+export 'src/data/dashboard/method_channel_dashboard_adapter.dart';
+export 'src/data/datasources/dashboard_store/in_memory_dashboard_store.dart';
 export 'src/data/repositories/data_dashboard_repository.dart';
 export 'src/di/dashboard_module.dart';
 export 'src/domain/dashboard_port.dart';
@@ -42,6 +43,6 @@ export 'src/domain/usecases/dashboard/get_dashboard_usecase.dart';
 export 'src/domain/usecases/dashboard/list_dashboards_usecase.dart';
 export 'src/domain/usecases/dashboard/move_tile_usecase.dart';
 export 'src/domain/usecases/dashboard/remove_tile_usecase.dart';
-export 'src/domain/usecases/dashboard/resize_tile_usecase.dart';
 export 'src/domain/usecases/dashboard/reset_dashboard_usecase.dart';
+export 'src/domain/usecases/dashboard/resize_tile_usecase.dart';
 export 'src/domain/usecases/dashboard/save_dashboard_usecase.dart';

@@ -1,16 +1,16 @@
 // dart format width=80
 part of 'dashboard.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Dashboard implements ZorphyEntityBase<String> {
+final class Dashboard
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   Dashboard.fromTrusted({
     required this.id,
     required this.title,
     required this.owner,
     required List<DashboardTile> tiles,
     required this.isDefault,
-  }) : tiles = List<DashboardTile>.of(tiles);
+  }) : tiles = List<DashboardTile>.unmodifiable(tiles);
 
   final String id;
 
@@ -483,7 +483,7 @@ final class DashboardPatch implements ZorphyPatch<Dashboard> {
     if (this.owner.isSet) wire['owner'] = this.owner.valueOrNull;
     if (this.tiles.isSet)
       wire['tiles'] = this.tiles.valueOrNull
-          ?.map((element) => element)
+          ?.map((element) => element.toWire())
           .toList();
     if (this.isDefault.isSet) wire['isDefault'] = this.isDefault.valueOrNull;
     return wire;
@@ -594,12 +594,22 @@ final class DashboardPatch implements ZorphyPatch<Dashboard> {
           rawValue,
           '$prefix/tiles',
           violations,
-          (element, elementPath, violations) =>
-              ZorphyPatchWire.as<DashboardTile>(
-                element,
-                elementPath,
-                violations,
-              ),
+          (element, elementPath, violations) => (() {
+            final map = ZorphyPatchWire.asObject(
+              element,
+              elementPath,
+              violations,
+            );
+            return map == null
+                ? null
+                : DashboardTile.fromWire(map)
+                      .fold<DashboardTile?>((decoded) => decoded, (error) {
+                        violations.addAll(
+                          ZorphyPatchWire.prefix(error.violations, elementPath),
+                        );
+                        return null;
+                      });
+          })(),
         );
         return tilesDecoded == null
             ? null
@@ -646,11 +656,16 @@ class DashboardMockData {
   DashboardMockData._();
 
   static Dashboard single({int seed = 0, int depth = 0}) {
+    if (depth > 8) {
+      throw UnsupportedError(
+        'DashboardMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
     return Dashboard.fromTrusted(
       id: 'id-${seed}',
       title: 'title-${seed}',
       owner: 'owner-${seed}',
-      tiles: [],
+      tiles: [?DashboardTileMockData.maybeSingle(seed: seed, depth: depth + 1)],
       isDefault: (seed + 399) % 2 == 0,
     );
   }
@@ -672,7 +687,9 @@ class DashboardMockData {
     patch = patch.withId('id-${0}');
     patch = patch.withTitle('title-${0}');
     patch = patch.withOwner('owner-${0}');
-    patch = patch.withTiles([]);
+    patch = patch.withTiles([
+      ?DashboardTileMockData.maybeSingle(seed: 0, depth: 1),
+    ]);
     patch = patch.withIsDefault((0 + 399) % 2 == 0);
     return patch;
   }
@@ -703,7 +720,9 @@ class DashboardWireFixtures {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -726,7 +745,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -742,7 +763,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -758,8 +781,12 @@ List<Object?>? _boundaryList(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is List<Object?>) return value;
-  if (value is List) return List<Object?>.of(value);
+  if (value is List<Object?>) {
+    return value;
+  }
+  if (value is List) {
+    return List<Object?>.of(value);
+  }
   violations.add(
     FieldViolation(
       path: path,

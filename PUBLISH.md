@@ -5,12 +5,12 @@
 ## Package Manager
 
 - **Type**: `pub.dev`
-- **Packages** (in publish order — app package first, the federated adapters declare it hosted):
-1. `zuraffa_dashboard`
-2. `zuraffa_dashboard_platform_interface`
-3. `zuraffa_dashboard_android`
-4. `zuraffa_dashboard_ios`
-5. `zuraffa_dashboard_macos`
+- **Packages** (in publish order — the platform interface first, then the implementations, then the app package that endorses them):
+1. `zuraffa_dashboard_platform_interface`
+2. `zuraffa_dashboard_android`
+3. `zuraffa_dashboard_ios`
+4. `zuraffa_dashboard_macos`
+5. `zuraffa_dashboard`
 - **All packages are public**
 
 ## Scripts
@@ -32,7 +32,7 @@
 
 - `zikzak`-style sibling path overrides never need converting: pub ignores `dependency_overrides` when publishing.
 - The example app resolves siblings through its own `dependency_overrides` and is never published.
-- Pre-flight sanity: `dart test` in `packages/zuraffa_dashboard`, `flutter test` in the other packages, `dart analyze` everywhere.
+- Pre-flight sanity (one workspace resolve at the root): `flutter pub get`, `dart analyze`, `flutter test --concurrency=2 packages/zuraffa_dashboard/test packages/zuraffa_dashboard_platform_interface/test`.
 
 ---
 

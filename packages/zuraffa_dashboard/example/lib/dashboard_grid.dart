@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
 /// Renders dashboard tiles on an absolutely-positioned grid that honors
@@ -53,8 +53,10 @@ class DashboardGrid extends StatelessWidget {
     final left = _gap + tile.placement.column * (cellWidth + _gap);
     final top = _gap + tile.placement.row * (_rowHeight + _gap);
     final width =
-        tile.placement.colSpan * cellWidth + (tile.placement.colSpan - 1) * _gap;
-    final height = tile.placement.rowSpan * _rowHeight +
+        tile.placement.colSpan * cellWidth +
+        (tile.placement.colSpan - 1) * _gap;
+    final height =
+        tile.placement.rowSpan * _rowHeight +
         (tile.placement.rowSpan - 1) * _gap;
 
     return Positioned(
@@ -75,10 +77,8 @@ class DashboardGrid extends StatelessWidget {
           await onMove(dragged, target.placement.row, target.placement.column);
           await onMove(target, dragged.placement.row, dragged.placement.column);
         },
-        builder: (context, candidate, rejected) => TileCard(
-          tile: tile,
-          onRemove: () => onRemove(tile),
-        ),
+        builder: (context, candidate, rejected) =>
+            TileCard(tile: tile, onRemove: () => onRemove(tile)),
       ),
     );
   }
@@ -124,7 +124,10 @@ class TileCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                InkWell(onTap: onRemove, child: Icon(Icons.close, size: 16, color: theme.hintColor)),
+                InkWell(
+                  onTap: onRemove,
+                  child: Icon(Icons.close, size: 16, color: theme.hintColor),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -143,8 +146,9 @@ class TileCard extends StatelessWidget {
           children: [
             Text(
               '${tile.config['value'] ?? '—'}',
-              style: theme.textTheme.headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: theme.textTheme.headlineMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             if (tile.config['delta'] != null)
               Text(
@@ -176,15 +180,18 @@ class TileCard extends StatelessWidget {
                     Text('${i + 1}.', style: theme.textTheme.bodySmall),
                     const SizedBox(width: 6),
                     Expanded(
-                        child: Text(items[i], overflow: TextOverflow.ellipsis)),
+                      child: Text(items[i], overflow: TextOverflow.ellipsis),
+                    ),
                   ],
                 ),
               ),
           ],
         );
       default:
-        return Text('Unknown type: ${tile.type}',
-            style: theme.textTheme.bodySmall);
+        return Text(
+          'Unknown type: ${tile.type}',
+          style: theme.textTheme.bodySmall,
+        );
     }
   }
 
@@ -244,8 +251,12 @@ class _BarPainter extends CustomPainter {
       final barHeight = size.height * 0.95 * (values[i] / max);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromLTWH(slot * i + slot * 0.15, size.height - barHeight,
-              slot * 0.7, barHeight),
+          Rect.fromLTWH(
+            slot * i + slot * 0.15,
+            size.height - barHeight,
+            slot * 0.7,
+            barHeight,
+          ),
           const Radius.circular(4),
         ),
         paint,
@@ -278,8 +289,7 @@ class _LinePainter extends CustomPainter {
     if (values.length < 2) return;
     final max = values.fold(1.0, (m, v) => v > m ? v : m);
     final step = size.width / (values.length - 1);
-    final path = Path()
-      ..moveTo(0, size.height * (1 - values.first / max));
+    final path = Path()..moveTo(0, size.height * (1 - values.first / max));
     for (var i = 1; i < values.length; i++) {
       path.lineTo(step * i, size.height * (1 - values[i] / max));
     }

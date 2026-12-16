@@ -1,17 +1,20 @@
 // dart format width=80
 part of 'dashboard_intents.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -27,7 +30,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -38,7 +43,330 @@ Map<String, Object?>? _boundaryObject(
   return null;
 }
 
-class CreateDashboardIntent implements ZorphyIntentBase {
+/// Typed lenses over [CreateDashboardIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `CreateDashboardIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class CreateDashboardIntentLenses {
+  const CreateDashboardIntentLenses();
+
+  ZorphyLens<CreateDashboardIntent, String> get id =>
+      const ZorphyLens<CreateDashboardIntent, String>(
+        path: CreateDashboardIntent.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(CreateDashboardIntent root) => root.id;
+
+  static CreateDashboardIntent _setId(
+    CreateDashboardIntent root,
+    String value,
+  ) => root.copyWith(id: value);
+
+  ZorphyLens<CreateDashboardIntent, String> get title =>
+      const ZorphyLens<CreateDashboardIntent, String>(
+        path: CreateDashboardIntent.titlePointer,
+        get: _getTitle,
+        set: _setTitle,
+      );
+
+  static String _getTitle(CreateDashboardIntent root) => root.title;
+
+  static CreateDashboardIntent _setTitle(
+    CreateDashboardIntent root,
+    String value,
+  ) => root.copyWith(title: value);
+
+  ZorphyLens<CreateDashboardIntent, String> get owner =>
+      const ZorphyLens<CreateDashboardIntent, String>(
+        path: CreateDashboardIntent.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static String _getOwner(CreateDashboardIntent root) => root.owner;
+
+  static CreateDashboardIntent _setOwner(
+    CreateDashboardIntent root,
+    String value,
+  ) => root.copyWith(owner: value);
+}
+
+/// Typed lenses over [ListDashboardsIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ListDashboardsIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ListDashboardsIntentLenses {
+  const ListDashboardsIntentLenses();
+
+  ZorphyLens<ListDashboardsIntent, String> get owner =>
+      const ZorphyLens<ListDashboardsIntent, String>(
+        path: ListDashboardsIntent.ownerPointer,
+        get: _getOwner,
+        set: _setOwner,
+      );
+
+  static String _getOwner(ListDashboardsIntent root) => root.owner;
+
+  static ListDashboardsIntent _setOwner(
+    ListDashboardsIntent root,
+    String value,
+  ) => root.copyWith(owner: value);
+}
+
+/// Typed lenses over [GetDashboardIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `GetDashboardIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class GetDashboardIntentLenses {
+  const GetDashboardIntentLenses();
+
+  ZorphyLens<GetDashboardIntent, String> get id =>
+      const ZorphyLens<GetDashboardIntent, String>(
+        path: GetDashboardIntent.idPointer,
+        get: _getId,
+        set: _setId,
+      );
+
+  static String _getId(GetDashboardIntent root) => root.id;
+
+  static GetDashboardIntent _setId(GetDashboardIntent root, String value) =>
+      root.copyWith(id: value);
+}
+
+/// Typed lenses over [SaveDashboardIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `SaveDashboardIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class SaveDashboardIntentLenses {
+  const SaveDashboardIntentLenses();
+
+  ZorphyLens<SaveDashboardIntent, Map<String, Object?>> get dashboard =>
+      const ZorphyLens<SaveDashboardIntent, Map<String, Object?>>(
+        path: SaveDashboardIntent.dashboardPointer,
+        get: _getDashboard,
+        set: _setDashboard,
+      );
+
+  static Map<String, Object?> _getDashboard(SaveDashboardIntent root) =>
+      root.dashboard;
+
+  static SaveDashboardIntent _setDashboard(
+    SaveDashboardIntent root,
+    Map<String, Object?> value,
+  ) => root.copyWith(dashboard: value);
+}
+
+/// Typed lenses over [AddTileIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `AddTileIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class AddTileIntentLenses {
+  const AddTileIntentLenses();
+
+  ZorphyLens<AddTileIntent, String> get dashboardId =>
+      const ZorphyLens<AddTileIntent, String>(
+        path: AddTileIntent.dashboardIdPointer,
+        get: _getDashboardId,
+        set: _setDashboardId,
+      );
+
+  static String _getDashboardId(AddTileIntent root) => root.dashboardId;
+
+  static AddTileIntent _setDashboardId(AddTileIntent root, String value) =>
+      root.copyWith(dashboardId: value);
+
+  ZorphyLens<AddTileIntent, Map<String, Object?>> get tile =>
+      const ZorphyLens<AddTileIntent, Map<String, Object?>>(
+        path: AddTileIntent.tilePointer,
+        get: _getTile,
+        set: _setTile,
+      );
+
+  static Map<String, Object?> _getTile(AddTileIntent root) => root.tile;
+
+  static AddTileIntent _setTile(
+    AddTileIntent root,
+    Map<String, Object?> value,
+  ) => root.copyWith(tile: value);
+}
+
+/// Typed lenses over [RemoveTileIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `RemoveTileIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class RemoveTileIntentLenses {
+  const RemoveTileIntentLenses();
+
+  ZorphyLens<RemoveTileIntent, String> get dashboardId =>
+      const ZorphyLens<RemoveTileIntent, String>(
+        path: RemoveTileIntent.dashboardIdPointer,
+        get: _getDashboardId,
+        set: _setDashboardId,
+      );
+
+  static String _getDashboardId(RemoveTileIntent root) => root.dashboardId;
+
+  static RemoveTileIntent _setDashboardId(
+    RemoveTileIntent root,
+    String value,
+  ) => root.copyWith(dashboardId: value);
+
+  ZorphyLens<RemoveTileIntent, String> get tileId =>
+      const ZorphyLens<RemoveTileIntent, String>(
+        path: RemoveTileIntent.tileIdPointer,
+        get: _getTileId,
+        set: _setTileId,
+      );
+
+  static String _getTileId(RemoveTileIntent root) => root.tileId;
+
+  static RemoveTileIntent _setTileId(RemoveTileIntent root, String value) =>
+      root.copyWith(tileId: value);
+}
+
+/// Typed lenses over [MoveTileIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `MoveTileIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class MoveTileIntentLenses {
+  const MoveTileIntentLenses();
+
+  ZorphyLens<MoveTileIntent, String> get dashboardId =>
+      const ZorphyLens<MoveTileIntent, String>(
+        path: MoveTileIntent.dashboardIdPointer,
+        get: _getDashboardId,
+        set: _setDashboardId,
+      );
+
+  static String _getDashboardId(MoveTileIntent root) => root.dashboardId;
+
+  static MoveTileIntent _setDashboardId(MoveTileIntent root, String value) =>
+      root.copyWith(dashboardId: value);
+
+  ZorphyLens<MoveTileIntent, String> get tileId =>
+      const ZorphyLens<MoveTileIntent, String>(
+        path: MoveTileIntent.tileIdPointer,
+        get: _getTileId,
+        set: _setTileId,
+      );
+
+  static String _getTileId(MoveTileIntent root) => root.tileId;
+
+  static MoveTileIntent _setTileId(MoveTileIntent root, String value) =>
+      root.copyWith(tileId: value);
+
+  ZorphyLens<MoveTileIntent, int> get row =>
+      const ZorphyLens<MoveTileIntent, int>(
+        path: MoveTileIntent.rowPointer,
+        get: _getRow,
+        set: _setRow,
+      );
+
+  static int _getRow(MoveTileIntent root) => root.row;
+
+  static MoveTileIntent _setRow(MoveTileIntent root, int value) =>
+      root.copyWith(row: value);
+
+  ZorphyLens<MoveTileIntent, int> get column =>
+      const ZorphyLens<MoveTileIntent, int>(
+        path: MoveTileIntent.columnPointer,
+        get: _getColumn,
+        set: _setColumn,
+      );
+
+  static int _getColumn(MoveTileIntent root) => root.column;
+
+  static MoveTileIntent _setColumn(MoveTileIntent root, int value) =>
+      root.copyWith(column: value);
+}
+
+/// Typed lenses over [ResizeTileIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ResizeTileIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ResizeTileIntentLenses {
+  const ResizeTileIntentLenses();
+
+  ZorphyLens<ResizeTileIntent, String> get dashboardId =>
+      const ZorphyLens<ResizeTileIntent, String>(
+        path: ResizeTileIntent.dashboardIdPointer,
+        get: _getDashboardId,
+        set: _setDashboardId,
+      );
+
+  static String _getDashboardId(ResizeTileIntent root) => root.dashboardId;
+
+  static ResizeTileIntent _setDashboardId(
+    ResizeTileIntent root,
+    String value,
+  ) => root.copyWith(dashboardId: value);
+
+  ZorphyLens<ResizeTileIntent, String> get tileId =>
+      const ZorphyLens<ResizeTileIntent, String>(
+        path: ResizeTileIntent.tileIdPointer,
+        get: _getTileId,
+        set: _setTileId,
+      );
+
+  static String _getTileId(ResizeTileIntent root) => root.tileId;
+
+  static ResizeTileIntent _setTileId(ResizeTileIntent root, String value) =>
+      root.copyWith(tileId: value);
+
+  ZorphyLens<ResizeTileIntent, int> get rowSpan =>
+      const ZorphyLens<ResizeTileIntent, int>(
+        path: ResizeTileIntent.rowSpanPointer,
+        get: _getRowSpan,
+        set: _setRowSpan,
+      );
+
+  static int _getRowSpan(ResizeTileIntent root) => root.rowSpan;
+
+  static ResizeTileIntent _setRowSpan(ResizeTileIntent root, int value) =>
+      root.copyWith(rowSpan: value);
+
+  ZorphyLens<ResizeTileIntent, int> get colSpan =>
+      const ZorphyLens<ResizeTileIntent, int>(
+        path: ResizeTileIntent.colSpanPointer,
+        get: _getColSpan,
+        set: _setColSpan,
+      );
+
+  static int _getColSpan(ResizeTileIntent root) => root.colSpan;
+
+  static ResizeTileIntent _setColSpan(ResizeTileIntent root, int value) =>
+      root.copyWith(colSpan: value);
+}
+
+/// Typed lenses over [ResetDashboardIntent] — one per writable field.
+///
+/// Compose with `then` to reach a nested value:
+/// `ResetDashboardIntent.lenses.<field>.then(<Nested>.lenses.<leaf>)`.
+final class ResetDashboardIntentLenses {
+  const ResetDashboardIntentLenses();
+
+  ZorphyLens<ResetDashboardIntent, String> get dashboardId =>
+      const ZorphyLens<ResetDashboardIntent, String>(
+        path: ResetDashboardIntent.dashboardIdPointer,
+        get: _getDashboardId,
+        set: _setDashboardId,
+      );
+
+  static String _getDashboardId(ResetDashboardIntent root) => root.dashboardId;
+
+  static ResetDashboardIntent _setDashboardId(
+    ResetDashboardIntent root,
+    String value,
+  ) => root.copyWith(dashboardId: value);
+}
+
+final class CreateDashboardIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   CreateDashboardIntent({
     required this.id,
     required this.title,
@@ -53,6 +381,15 @@ class CreateDashboardIntent implements ZorphyIntentBase {
 
   static const ZorphyIntentDescriptor<CreateDashboardIntent> descriptor =
       _CreateDashboardIntentDescriptor._();
+
+  static const CreateDashboardIntentLenses lenses =
+      CreateDashboardIntentLenses();
+
+  static const String idPointer = '/id';
+
+  static const String titlePointer = '/title';
+
+  static const String ownerPointer = '/owner';
 
   static ZorphyBoundaryResult<CreateDashboardIntent> fromWire(
     Map<String, Object?> raw, {
@@ -96,6 +433,16 @@ class CreateDashboardIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'create_dashboard_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'create_dashboard_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -152,15 +499,88 @@ class CreateDashboardIntent implements ZorphyIntentBase {
     'title': this.title,
     'owner': this.owner,
   });
+
+  CreateDashboardIntentCopyWith get copyWith =>
+      _CreateDashboardIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is CreateDashboardIntent &&
+        this.id == other.id &&
+        this.title == other.title &&
+        this.owner == other.owner;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([id, title, owner]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [CreateDashboardIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<CreateDashboardIntent, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      idPointer => ZorphyLens<CreateDashboardIntent, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      titlePointer => ZorphyLens<CreateDashboardIntent, Object?>(
+        path: titlePointer,
+        get: (root) => root.title,
+        set: (root, value) => root.copyWith(title: value as String),
+      ),
+      ownerPointer => ZorphyLens<CreateDashboardIntent, Object?>(
+        path: ownerPointer,
+        get: (root) => root.owner,
+        set: (root, value) => root.copyWith(owner: value as String),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class ListDashboardsIntent implements ZorphyIntentBase {
+abstract interface class CreateDashboardIntentCopyWith {
+  CreateDashboardIntent call({String? id, String? title, String? owner});
+}
+
+final class _CreateDashboardIntentCopyWith
+    implements CreateDashboardIntentCopyWith {
+  const _CreateDashboardIntentCopyWith(this._value);
+
+  final CreateDashboardIntent _value;
+
+  @override
+  CreateDashboardIntent call({Object? id, Object? title, Object? owner}) {
+    _value;
+    return CreateDashboardIntent(
+      id: id == null ? _value.id : id as String,
+      title: title == null ? _value.title : title as String,
+      owner: owner == null ? _value.owner : owner as String,
+    );
+  }
+}
+
+final class ListDashboardsIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   ListDashboardsIntent({required this.owner});
 
   final String owner;
 
   static const ZorphyIntentDescriptor<ListDashboardsIntent> descriptor =
       _ListDashboardsIntentDescriptor._();
+
+  static const ListDashboardsIntentLenses lenses = ListDashboardsIntentLenses();
+
+  static const String ownerPointer = '/owner';
 
   static ZorphyBoundaryResult<ListDashboardsIntent> fromWire(
     Map<String, Object?> raw, {
@@ -204,6 +624,16 @@ class ListDashboardsIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'list_dashboards_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'list_dashboards_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -251,15 +681,73 @@ class ListDashboardsIntent implements ZorphyIntentBase {
 
   String intentDigest() =>
       ZorphyIntentDigest.compute(intentName, {'owner': this.owner});
+
+  ListDashboardsIntentCopyWith get copyWith =>
+      _ListDashboardsIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is ListDashboardsIntent && this.owner == other.owner;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([owner]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ListDashboardsIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ListDashboardsIntent, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      ownerPointer => ZorphyLens<ListDashboardsIntent, Object?>(
+        path: ownerPointer,
+        get: (root) => root.owner,
+        set: (root, value) => root.copyWith(owner: value as String),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class GetDashboardIntent implements ZorphyIntentBase {
+abstract interface class ListDashboardsIntentCopyWith {
+  ListDashboardsIntent call({String? owner});
+}
+
+final class _ListDashboardsIntentCopyWith
+    implements ListDashboardsIntentCopyWith {
+  const _ListDashboardsIntentCopyWith(this._value);
+
+  final ListDashboardsIntent _value;
+
+  @override
+  ListDashboardsIntent call({Object? owner}) {
+    _value;
+    return ListDashboardsIntent(
+      owner: owner == null ? _value.owner : owner as String,
+    );
+  }
+}
+
+final class GetDashboardIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   GetDashboardIntent({required this.id});
 
   final String id;
 
   static const ZorphyIntentDescriptor<GetDashboardIntent> descriptor =
       _GetDashboardIntentDescriptor._();
+
+  static const GetDashboardIntentLenses lenses = GetDashboardIntentLenses();
+
+  static const String idPointer = '/id';
 
   static ZorphyBoundaryResult<GetDashboardIntent> fromWire(
     Map<String, Object?> raw, {
@@ -305,6 +793,16 @@ class GetDashboardIntent implements ZorphyIntentBase {
         ],
       );
     }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'get_dashboard_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'get_dashboard_intent',
+          actual: _boundaryDescribe(tag),
+        ),
+      );
+    }
     if (mode == ZorphyWireMode.strict) {
       for (final key in rawMap.keys) {
         if (!<String>{'id', 'kind'}.contains(key)) {
@@ -345,15 +843,67 @@ class GetDashboardIntent implements ZorphyIntentBase {
 
   String intentDigest() =>
       ZorphyIntentDigest.compute(intentName, {'id': this.id});
+
+  GetDashboardIntentCopyWith get copyWith => _GetDashboardIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is GetDashboardIntent && this.id == other.id;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([id]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [GetDashboardIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<GetDashboardIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      idPointer => ZorphyLens<GetDashboardIntent, Object?>(
+        path: idPointer,
+        get: (root) => root.id,
+        set: (root, value) => root.copyWith(id: value as String),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class SaveDashboardIntent implements ZorphyIntentBase {
+abstract interface class GetDashboardIntentCopyWith {
+  GetDashboardIntent call({String? id});
+}
+
+final class _GetDashboardIntentCopyWith implements GetDashboardIntentCopyWith {
+  const _GetDashboardIntentCopyWith(this._value);
+
+  final GetDashboardIntent _value;
+
+  @override
+  GetDashboardIntent call({Object? id}) {
+    _value;
+    return GetDashboardIntent(id: id == null ? _value.id : id as String);
+  }
+}
+
+final class SaveDashboardIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   SaveDashboardIntent({required this.dashboard});
 
   final Map<String, Object?> dashboard;
 
   static const ZorphyIntentDescriptor<SaveDashboardIntent> descriptor =
       _SaveDashboardIntentDescriptor._();
+
+  static const SaveDashboardIntentLenses lenses = SaveDashboardIntentLenses();
+
+  static const String dashboardPointer = '/dashboard';
 
   static ZorphyBoundaryResult<SaveDashboardIntent> fromWire(
     Map<String, Object?> raw, {
@@ -397,6 +947,16 @@ class SaveDashboardIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'save_dashboard_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'save_dashboard_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -469,9 +1029,65 @@ class SaveDashboardIntent implements ZorphyIntentBase {
 
   String intentDigest() =>
       ZorphyIntentDigest.compute(intentName, {'dashboard': this.dashboard});
+
+  SaveDashboardIntentCopyWith get copyWith =>
+      _SaveDashboardIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is SaveDashboardIntent &&
+        ZorphyCollections.equals(this.dashboard, other.dashboard);
+  }
+
+  @override
+  int get hashCode => Object.hashAll([ZorphyCollections.hash(dashboard)]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [SaveDashboardIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<SaveDashboardIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dashboardPointer => ZorphyLens<SaveDashboardIntent, Object?>(
+        path: dashboardPointer,
+        get: (root) => root.dashboard,
+        set: (root, value) =>
+            root.copyWith(dashboard: value as Map<String, Object?>),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class AddTileIntent implements ZorphyIntentBase {
+abstract interface class SaveDashboardIntentCopyWith {
+  SaveDashboardIntent call({Map<String, Object?>? dashboard});
+}
+
+final class _SaveDashboardIntentCopyWith
+    implements SaveDashboardIntentCopyWith {
+  const _SaveDashboardIntentCopyWith(this._value);
+
+  final SaveDashboardIntent _value;
+
+  @override
+  SaveDashboardIntent call({Object? dashboard}) {
+    _value;
+    return SaveDashboardIntent(
+      dashboard: dashboard == null
+          ? _value.dashboard
+          : dashboard as Map<String, Object?>,
+    );
+  }
+}
+
+final class AddTileIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   AddTileIntent({required this.dashboardId, required this.tile});
 
   final String dashboardId;
@@ -480,6 +1096,12 @@ class AddTileIntent implements ZorphyIntentBase {
 
   static const ZorphyIntentDescriptor<AddTileIntent> descriptor =
       _AddTileIntentDescriptor._();
+
+  static const AddTileIntentLenses lenses = AddTileIntentLenses();
+
+  static const String dashboardIdPointer = '/dashboardId';
+
+  static const String tilePointer = '/tile';
 
   static ZorphyBoundaryResult<AddTileIntent> fromWire(
     Map<String, Object?> raw, {
@@ -523,6 +1145,16 @@ class AddTileIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'add_tile_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'add_tile_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -600,9 +1232,71 @@ class AddTileIntent implements ZorphyIntentBase {
     'dashboardId': this.dashboardId,
     'tile': this.tile,
   });
+
+  AddTileIntentCopyWith get copyWith => _AddTileIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is AddTileIntent &&
+        this.dashboardId == other.dashboardId &&
+        ZorphyCollections.equals(this.tile, other.tile);
+  }
+
+  @override
+  int get hashCode =>
+      Object.hashAll([dashboardId, ZorphyCollections.hash(tile)]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [AddTileIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<AddTileIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dashboardIdPointer => ZorphyLens<AddTileIntent, Object?>(
+        path: dashboardIdPointer,
+        get: (root) => root.dashboardId,
+        set: (root, value) => root.copyWith(dashboardId: value as String),
+      ),
+      tilePointer => ZorphyLens<AddTileIntent, Object?>(
+        path: tilePointer,
+        get: (root) => root.tile,
+        set: (root, value) =>
+            root.copyWith(tile: value as Map<String, Object?>),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class RemoveTileIntent implements ZorphyIntentBase {
+abstract interface class AddTileIntentCopyWith {
+  AddTileIntent call({String? dashboardId, Map<String, Object?>? tile});
+}
+
+final class _AddTileIntentCopyWith implements AddTileIntentCopyWith {
+  const _AddTileIntentCopyWith(this._value);
+
+  final AddTileIntent _value;
+
+  @override
+  AddTileIntent call({Object? dashboardId, Object? tile}) {
+    _value;
+    return AddTileIntent(
+      dashboardId: dashboardId == null
+          ? _value.dashboardId
+          : dashboardId as String,
+      tile: tile == null ? _value.tile : tile as Map<String, Object?>,
+    );
+  }
+}
+
+final class RemoveTileIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   RemoveTileIntent({required this.dashboardId, required this.tileId});
 
   final String dashboardId;
@@ -611,6 +1305,12 @@ class RemoveTileIntent implements ZorphyIntentBase {
 
   static const ZorphyIntentDescriptor<RemoveTileIntent> descriptor =
       _RemoveTileIntentDescriptor._();
+
+  static const RemoveTileIntentLenses lenses = RemoveTileIntentLenses();
+
+  static const String dashboardIdPointer = '/dashboardId';
+
+  static const String tileIdPointer = '/tileId';
 
   static ZorphyBoundaryResult<RemoveTileIntent> fromWire(
     Map<String, Object?> raw, {
@@ -654,6 +1354,16 @@ class RemoveTileIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'remove_tile_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'remove_tile_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -714,9 +1424,69 @@ class RemoveTileIntent implements ZorphyIntentBase {
     'dashboardId': this.dashboardId,
     'tileId': this.tileId,
   });
+
+  RemoveTileIntentCopyWith get copyWith => _RemoveTileIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is RemoveTileIntent &&
+        this.dashboardId == other.dashboardId &&
+        this.tileId == other.tileId;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([dashboardId, tileId]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [RemoveTileIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<RemoveTileIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dashboardIdPointer => ZorphyLens<RemoveTileIntent, Object?>(
+        path: dashboardIdPointer,
+        get: (root) => root.dashboardId,
+        set: (root, value) => root.copyWith(dashboardId: value as String),
+      ),
+      tileIdPointer => ZorphyLens<RemoveTileIntent, Object?>(
+        path: tileIdPointer,
+        get: (root) => root.tileId,
+        set: (root, value) => root.copyWith(tileId: value as String),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class MoveTileIntent implements ZorphyIntentBase {
+abstract interface class RemoveTileIntentCopyWith {
+  RemoveTileIntent call({String? dashboardId, String? tileId});
+}
+
+final class _RemoveTileIntentCopyWith implements RemoveTileIntentCopyWith {
+  const _RemoveTileIntentCopyWith(this._value);
+
+  final RemoveTileIntent _value;
+
+  @override
+  RemoveTileIntent call({Object? dashboardId, Object? tileId}) {
+    _value;
+    return RemoveTileIntent(
+      dashboardId: dashboardId == null
+          ? _value.dashboardId
+          : dashboardId as String,
+      tileId: tileId == null ? _value.tileId : tileId as String,
+    );
+  }
+}
+
+final class MoveTileIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   MoveTileIntent({
     required this.dashboardId,
     required this.tileId,
@@ -734,6 +1504,16 @@ class MoveTileIntent implements ZorphyIntentBase {
 
   static const ZorphyIntentDescriptor<MoveTileIntent> descriptor =
       _MoveTileIntentDescriptor._();
+
+  static const MoveTileIntentLenses lenses = MoveTileIntentLenses();
+
+  static const String dashboardIdPointer = '/dashboardId';
+
+  static const String tileIdPointer = '/tileId';
+
+  static const String rowPointer = '/row';
+
+  static const String columnPointer = '/column';
 
   static ZorphyBoundaryResult<MoveTileIntent> fromWire(
     Map<String, Object?> raw, {
@@ -777,6 +1557,16 @@ class MoveTileIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'move_tile_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'move_tile_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -856,9 +1646,93 @@ class MoveTileIntent implements ZorphyIntentBase {
     'row': this.row,
     'column': this.column,
   });
+
+  MoveTileIntentCopyWith get copyWith => _MoveTileIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is MoveTileIntent &&
+        this.dashboardId == other.dashboardId &&
+        this.tileId == other.tileId &&
+        this.row == other.row &&
+        this.column == other.column;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([dashboardId, tileId, row, column]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [MoveTileIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<MoveTileIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dashboardIdPointer => ZorphyLens<MoveTileIntent, Object?>(
+        path: dashboardIdPointer,
+        get: (root) => root.dashboardId,
+        set: (root, value) => root.copyWith(dashboardId: value as String),
+      ),
+      tileIdPointer => ZorphyLens<MoveTileIntent, Object?>(
+        path: tileIdPointer,
+        get: (root) => root.tileId,
+        set: (root, value) => root.copyWith(tileId: value as String),
+      ),
+      rowPointer => ZorphyLens<MoveTileIntent, Object?>(
+        path: rowPointer,
+        get: (root) => root.row,
+        set: (root, value) => root.copyWith(row: value as int),
+      ),
+      columnPointer => ZorphyLens<MoveTileIntent, Object?>(
+        path: columnPointer,
+        get: (root) => root.column,
+        set: (root, value) => root.copyWith(column: value as int),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class ResizeTileIntent implements ZorphyIntentBase {
+abstract interface class MoveTileIntentCopyWith {
+  MoveTileIntent call({
+    String? dashboardId,
+    String? tileId,
+    int? row,
+    int? column,
+  });
+}
+
+final class _MoveTileIntentCopyWith implements MoveTileIntentCopyWith {
+  const _MoveTileIntentCopyWith(this._value);
+
+  final MoveTileIntent _value;
+
+  @override
+  MoveTileIntent call({
+    Object? dashboardId,
+    Object? tileId,
+    Object? row,
+    Object? column,
+  }) {
+    _value;
+    return MoveTileIntent(
+      dashboardId: dashboardId == null
+          ? _value.dashboardId
+          : dashboardId as String,
+      tileId: tileId == null ? _value.tileId : tileId as String,
+      row: row == null ? _value.row : row as int,
+      column: column == null ? _value.column : column as int,
+    );
+  }
+}
+
+final class ResizeTileIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   ResizeTileIntent({
     required this.dashboardId,
     required this.tileId,
@@ -876,6 +1750,16 @@ class ResizeTileIntent implements ZorphyIntentBase {
 
   static const ZorphyIntentDescriptor<ResizeTileIntent> descriptor =
       _ResizeTileIntentDescriptor._();
+
+  static const ResizeTileIntentLenses lenses = ResizeTileIntentLenses();
+
+  static const String dashboardIdPointer = '/dashboardId';
+
+  static const String tileIdPointer = '/tileId';
+
+  static const String rowSpanPointer = '/rowSpan';
+
+  static const String colSpanPointer = '/colSpan';
 
   static ZorphyBoundaryResult<ResizeTileIntent> fromWire(
     Map<String, Object?> raw, {
@@ -919,6 +1803,16 @@ class ResizeTileIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'resize_tile_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'resize_tile_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -998,15 +1892,103 @@ class ResizeTileIntent implements ZorphyIntentBase {
     'rowSpan': this.rowSpan,
     'colSpan': this.colSpan,
   });
+
+  ResizeTileIntentCopyWith get copyWith => _ResizeTileIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is ResizeTileIntent &&
+        this.dashboardId == other.dashboardId &&
+        this.tileId == other.tileId &&
+        this.rowSpan == other.rowSpan &&
+        this.colSpan == other.colSpan;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([dashboardId, tileId, rowSpan, colSpan]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ResizeTileIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ResizeTileIntent, Object?>? resolvePath(String pointer) {
+    return switch (pointer) {
+      dashboardIdPointer => ZorphyLens<ResizeTileIntent, Object?>(
+        path: dashboardIdPointer,
+        get: (root) => root.dashboardId,
+        set: (root, value) => root.copyWith(dashboardId: value as String),
+      ),
+      tileIdPointer => ZorphyLens<ResizeTileIntent, Object?>(
+        path: tileIdPointer,
+        get: (root) => root.tileId,
+        set: (root, value) => root.copyWith(tileId: value as String),
+      ),
+      rowSpanPointer => ZorphyLens<ResizeTileIntent, Object?>(
+        path: rowSpanPointer,
+        get: (root) => root.rowSpan,
+        set: (root, value) => root.copyWith(rowSpan: value as int),
+      ),
+      colSpanPointer => ZorphyLens<ResizeTileIntent, Object?>(
+        path: colSpanPointer,
+        get: (root) => root.colSpan,
+        set: (root, value) => root.copyWith(colSpan: value as int),
+      ),
+      _ => null,
+    };
+  }
 }
 
-class ResetDashboardIntent implements ZorphyIntentBase {
+abstract interface class ResizeTileIntentCopyWith {
+  ResizeTileIntent call({
+    String? dashboardId,
+    String? tileId,
+    int? rowSpan,
+    int? colSpan,
+  });
+}
+
+final class _ResizeTileIntentCopyWith implements ResizeTileIntentCopyWith {
+  const _ResizeTileIntentCopyWith(this._value);
+
+  final ResizeTileIntent _value;
+
+  @override
+  ResizeTileIntent call({
+    Object? dashboardId,
+    Object? tileId,
+    Object? rowSpan,
+    Object? colSpan,
+  }) {
+    _value;
+    return ResizeTileIntent(
+      dashboardId: dashboardId == null
+          ? _value.dashboardId
+          : dashboardId as String,
+      tileId: tileId == null ? _value.tileId : tileId as String,
+      rowSpan: rowSpan == null ? _value.rowSpan : rowSpan as int,
+      colSpan: colSpan == null ? _value.colSpan : colSpan as int,
+    );
+  }
+}
+
+final class ResetDashboardIntent
+    implements
+        ZorphyIntentBase,
+        ZorphyBoundedWireEncodable,
+        ZorphyIntentDigestible {
   ResetDashboardIntent({required this.dashboardId});
 
   final String dashboardId;
 
   static const ZorphyIntentDescriptor<ResetDashboardIntent> descriptor =
       _ResetDashboardIntentDescriptor._();
+
+  static const ResetDashboardIntentLenses lenses = ResetDashboardIntentLenses();
+
+  static const String dashboardIdPointer = '/dashboardId';
 
   static ZorphyBoundaryResult<ResetDashboardIntent> fromWire(
     Map<String, Object?> raw, {
@@ -1050,6 +2032,16 @@ class ResetDashboardIntent implements ZorphyIntentBase {
             code: 'max_depth_exceeded',
           ),
         ],
+      );
+    }
+    final Object? tag = rawMap['kind'];
+    if (tag != 'reset_dashboard_intent') {
+      violations.add(
+        FieldViolation(
+          path: '/kind',
+          expected: 'reset_dashboard_intent',
+          actual: _boundaryDescribe(tag),
+        ),
       );
     }
     if (mode == ZorphyWireMode.strict) {
@@ -1101,6 +2093,59 @@ class ResetDashboardIntent implements ZorphyIntentBase {
 
   String intentDigest() =>
       ZorphyIntentDigest.compute(intentName, {'dashboardId': this.dashboardId});
+
+  ResetDashboardIntentCopyWith get copyWith =>
+      _ResetDashboardIntentCopyWith(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (_zorphyIntentIdentical(this, other)) return true;
+    return other is ResetDashboardIntent &&
+        this.dashboardId == other.dashboardId;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([dashboardId]);
+
+  /// Resolves a JSON Pointer into a [ZorphyLens] over [ResetDashboardIntent].
+  ///
+  /// One switch step per segment, so a pointer costs O(depth)
+  /// — no regex, no mirrors, no reflective lookup.
+  ///
+  /// A pointer this node does not carry answers `null`.
+  static ZorphyLens<ResetDashboardIntent, Object?>? resolvePath(
+    String pointer,
+  ) {
+    return switch (pointer) {
+      dashboardIdPointer => ZorphyLens<ResetDashboardIntent, Object?>(
+        path: dashboardIdPointer,
+        get: (root) => root.dashboardId,
+        set: (root, value) => root.copyWith(dashboardId: value as String),
+      ),
+      _ => null,
+    };
+  }
+}
+
+abstract interface class ResetDashboardIntentCopyWith {
+  ResetDashboardIntent call({String? dashboardId});
+}
+
+final class _ResetDashboardIntentCopyWith
+    implements ResetDashboardIntentCopyWith {
+  const _ResetDashboardIntentCopyWith(this._value);
+
+  final ResetDashboardIntent _value;
+
+  @override
+  ResetDashboardIntent call({Object? dashboardId}) {
+    _value;
+    return ResetDashboardIntent(
+      dashboardId: dashboardId == null
+          ? _value.dashboardId
+          : dashboardId as String,
+    );
+  }
 }
 
 class _CreateDashboardIntentDescriptor
@@ -1305,6 +2350,10 @@ class _ResetDashboardIntentDescriptor
   ) {
     return ResetDashboardIntent.fromWire(raw);
   }
+}
+
+bool _zorphyIntentIdentical(Object? a, Object? b) {
+  return identical(a, b);
 }
 
 class CreateDashboardIntentMockData {

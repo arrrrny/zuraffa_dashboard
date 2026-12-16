@@ -1,4 +1,4 @@
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard/zuraffa_dashboard.dart';
 
@@ -465,7 +465,7 @@ void main() {
                   id: 'tile.default',
                   type: 'chart.revenue',
                   title: 'Revenue',
-                  placement: TilePlacement.fromTrusted(
+                  placement: const TilePlacement.fromTrusted(
                     row: 0,
                     column: 0,
                     rowSpan: 1,

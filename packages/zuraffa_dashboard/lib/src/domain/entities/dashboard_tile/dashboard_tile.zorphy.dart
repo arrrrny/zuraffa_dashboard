@@ -1,9 +1,9 @@
 // dart format width=80
 part of 'dashboard_tile.dart';
 
-// ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class DashboardTile implements ZorphyValueBase {
+final class DashboardTile
+    implements ZorphyValueBase, ZorphyBoundedWireEncodable {
   DashboardTile.fromTrusted({
     required this.id,
     required this.type,
@@ -11,7 +11,7 @@ final class DashboardTile implements ZorphyValueBase {
     required this.placement,
     required this.enabled,
     required Map<String, Object?> config,
-  }) : config = Map<String, Object?>.of(config);
+  }) : config = Map<String, Object?>.unmodifiable(config);
 
   final String id;
 
@@ -260,8 +260,7 @@ final class DashboardTile implements ZorphyValueBase {
         return ZorphyLens<DashboardTile, TilePlacement>(
           path: placementPointer,
           get: (root) => root.placement,
-          set: (root, value) =>
-              root.copyWith(placement: value as TilePlacement),
+          set: (root, value) => root.copyWith(placement: value),
         ).then(nested);
       }
     }
@@ -345,8 +344,18 @@ class DashboardTileMockData {
   DashboardTileMockData._();
 
   static DashboardTile single({int seed = 0, int depth = 0}) {
-    throw UnsupportedError(
-      'DashboardTileMockData has no seedable value: placement is TilePlacement, which this emitter cannot seed',
+    if (depth > 8) {
+      throw UnsupportedError(
+        'DashboardTileMockData cannot seed a cyclic contract graph: the nested chain is deeper than 8 levels',
+      );
+    }
+    return DashboardTile.fromTrusted(
+      id: 'id-${seed}',
+      type: 'type-${seed}',
+      title: 'title-${seed}',
+      placement: TilePlacementMockData.single(seed: seed, depth: depth + 1),
+      enabled: (seed + 465) % 2 == 0,
+      config: {},
     );
   }
 
@@ -364,7 +373,9 @@ class DashboardTileMockData {
 }
 
 String _boundaryDescribe(Object? value) {
-  if (value == null) return 'null';
+  if (value == null) {
+    return 'null';
+  }
   final text = value.toString();
   final clipped = text.length > 60 ? '${text.substring(0, 60)}…' : text;
   return '${value.runtimeType} ("$clipped")';
@@ -387,7 +398,9 @@ List<FieldViolation> _boundaryPrefix(
 }
 
 T? _boundaryAs<T>(Object? value, String path, List<FieldViolation> violations) {
-  if (value is T) return value;
+  if (value is T) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,
@@ -403,7 +416,9 @@ Map<String, Object?>? _boundaryObject(
   String path,
   List<FieldViolation> violations,
 ) {
-  if (value is Map<String, Object?>) return value;
+  if (value is Map<String, Object?>) {
+    return value;
+  }
   violations.add(
     FieldViolation(
       path: path,

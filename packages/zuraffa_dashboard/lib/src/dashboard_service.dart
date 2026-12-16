@@ -11,8 +11,8 @@ import 'domain/usecases/dashboard/get_dashboard_usecase.dart';
 import 'domain/usecases/dashboard/list_dashboards_usecase.dart';
 import 'domain/usecases/dashboard/move_tile_usecase.dart';
 import 'domain/usecases/dashboard/remove_tile_usecase.dart';
-import 'domain/usecases/dashboard/resize_tile_usecase.dart';
 import 'domain/usecases/dashboard/reset_dashboard_usecase.dart';
+import 'domain/usecases/dashboard/resize_tile_usecase.dart';
 import 'domain/usecases/dashboard/save_dashboard_usecase.dart';
 
 /// The dashboard facade (FR-004): every common journey one call away,

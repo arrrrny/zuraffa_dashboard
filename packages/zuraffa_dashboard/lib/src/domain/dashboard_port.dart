@@ -11,8 +11,10 @@ import 'entities/dashboard_tile/dashboard_tile.dart';
 ///
 /// Every method takes the caller's [ZfaContext] last and answers a
 /// [Result]: a platform or transport error is a typed [AppFailure], never a
-/// raw exception.
-abstract interface class DashboardPort {
+/// raw exception. It is a [ZfaPlatformPort] with a lifecycle, so the
+/// module's default can live in a resettable [ZfaPlatformPortRegistry]
+/// (zuraffa_core#362) instead of a global mutable factory.
+abstract interface class DashboardPort implements ZfaPlatformPort {
   /// Loads every persisted layout keyed by dashboard id. Absent ids are
   /// simply missing from the map; an empty map means nothing persisted.
   Future<Result<Map<String, List<DashboardTile>>, AppFailure>> loadLayouts(

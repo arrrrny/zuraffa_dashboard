@@ -3,12 +3,11 @@
 ///
 /// Exposes [ZuraffaDashboardPlatform], the contract platform packages
 /// (android/ios/macos) implement over the `zuraffa_dashboard`
-/// MethodChannel, plus [DefaultZuraffaDashboardPlatform], the safe
-/// fallback used before any platform package registers, and
-/// [MethodChannelDashboardAdapter], which bridges the native stack onto
-/// the core package's pure-Dart `DashboardPort`.
+/// MethodChannel, [DefaultZuraffaDashboardPlatform], the safe fallback used
+/// before any platform package registers, and [zuraffaDashboardPlatforms],
+/// the resettable registry (zuraffa_core#362) that owns the current
+/// implementation.
 library;
 
 export 'src/dashboard_platform_interface.dart';
 export 'src/method_channel_zuraffa_dashboard.dart';
-export 'src/method_channel_dashboard_adapter.dart';
