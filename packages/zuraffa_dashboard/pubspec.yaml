@@ -12,7 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   zorphy_annotation: ^3.9.5
-  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_core: ^8.0.0-dev.45
   zuraffa_dashboard_android: ^8.0.0-dev.45
   zuraffa_dashboard_ios: ^8.0.0-dev.45
   zuraffa_dashboard_macos: ^8.0.0-dev.45
