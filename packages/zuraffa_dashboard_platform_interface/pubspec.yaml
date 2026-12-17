@@ -3,7 +3,7 @@ description: >-
   The platform interface contract for zuraffa_dashboard: the
   MethodChannel protocol and the DashboardPort bridge platform
   implementations conform to.
-version: 8.0.0-dev.41
+version: 8.0.0-dev.45
 homepage: https://zuraffa.com
 resolution: workspace
 
