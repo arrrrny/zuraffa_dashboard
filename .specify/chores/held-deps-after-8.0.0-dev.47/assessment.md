@@ -73,11 +73,15 @@ instead of editing a constraint that cannot resolve:
 | `test_core` | 0.6.22 | needs `test_api 0.7.16`, pinned by `flutter_test` | SDK hold |
 | `test` | 1.34.0 | `test 1.34.0` needs `test_api 0.7.16`, pinned by `flutter_test` | SDK hold |
 | `xml` | 7.2.0 | fleet `dependency_overrides: xml: 7.1.0` | policy, not drift |
+| `zuraffa_mutation_gate` | 0.12.0 | root `zuraffa_mutation_gate: ^0.11.1` | constraint hold |
 
 The same `flutter pub upgrade` also refreshed stale lock entries that were not
 in the survey (all within existing constraints): `zorphy 3.9.5 → 3.9.6`,
-`zorphy_annotation 3.9.5 → 3.9.6`, `zuraffa_ci 1.0.0 → 1.1.0`,
-`zuraffa_core 8.0.0-dev.41 → 8.0.0-dev.47`.
+`zorphy_annotation 3.9.5 → 3.9.6`,
+`zuraffa_core 8.0.0-dev.41 → 8.0.0-dev.47`. `zuraffa_ci` stays pinned at
+1.0.0: 1.1.0's `manifest-check` rejects this repo's intentional
+`dependency_overrides` (the fleet `xml` policy and the example's path
+overrides), and `.github/workflows/ci.yml` runs that check.
 
 **Paths likely to change**:
 - `pubspec.lock`
