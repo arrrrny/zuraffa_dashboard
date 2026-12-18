@@ -315,35 +315,35 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "8.0.0-dev.47"
+    version: "8.0.0-dev.49"
   zuraffa_dashboard_android:
     dependency: "direct main"
     description:
       path: "../../zuraffa_dashboard_android"
       relative: true
     source: path
-    version: "8.0.0-dev.47"
+    version: "8.0.0-dev.49"
   zuraffa_dashboard_ios:
     dependency: "direct main"
     description:
       path: "../../zuraffa_dashboard_ios"
       relative: true
     source: path
-    version: "8.0.0-dev.47"
+    version: "8.0.0-dev.49"
   zuraffa_dashboard_macos:
     dependency: "direct main"
     description:
       path: "../../zuraffa_dashboard_macos"
       relative: true
     source: path
-    version: "8.0.0-dev.47"
+    version: "8.0.0-dev.49"
   zuraffa_dashboard_platform_interface:
     dependency: "direct main"
     description:
       path: "../../zuraffa_dashboard_platform_interface"
       relative: true
     source: path
-    version: "8.0.0-dev.47"
+    version: "8.0.0-dev.49"
 sdks:
   dart: ">=3.14.0 <4.0.0"
   flutter: ">=3.47.0"
