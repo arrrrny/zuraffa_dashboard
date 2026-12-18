@@ -1,6 +1,6 @@
 name: zuraffa_dashboard
 description: Typed, persistence-backed dashboard layouts for the Zuraffa ecosystem.
-version: 8.0.0-dev.49
+version: 8.0.0-dev.51
 homepage: https://zuraffa.com
 resolution: workspace
 
