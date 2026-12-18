@@ -14,12 +14,12 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   material_ui: ^1.14.0
-  zuraffa_core: ^8.0.0-dev.41
-  zuraffa_dashboard: ^8.0.0-dev.47
-  zuraffa_dashboard_platform_interface: ^8.0.0-dev.47
-  zuraffa_dashboard_android: ^8.0.0-dev.47
-  zuraffa_dashboard_ios: ^8.0.0-dev.47
-  zuraffa_dashboard_macos: ^8.0.0-dev.47
+  zuraffa_core: ^8.0.0-dev.51
+  zuraffa_dashboard: ^8.0.0-dev.51
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.51
+  zuraffa_dashboard_android: ^8.0.0-dev.51
+  zuraffa_dashboard_ios: ^8.0.0-dev.51
+  zuraffa_dashboard_macos: ^8.0.0-dev.51
 
 dev_dependencies:
   flutter_test:
