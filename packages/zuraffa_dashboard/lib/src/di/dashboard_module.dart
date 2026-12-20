@@ -6,7 +6,6 @@ import '../data/dashboard/in_memory_dashboard_adapter.dart';
 import '../data/dashboard/method_channel_dashboard_adapter.dart';
 import '../data/datasources/dashboard/dashboard_datasource.dart';
 import '../data/datasources/dashboard_store/in_memory_dashboard_store.dart';
-import '../data/repositories/data_dashboard_repository.dart';
 import '../domain/dashboard_port.dart';
 import '../domain/entities/dashboard/dashboard.dart';
 import '../domain/repositories/dashboard_repository.dart';
@@ -60,7 +59,7 @@ final class DashboardModule extends ZfaModule {
        _ownsPort = port == null,
        _dataSource =
            dataSource ?? InMemoryDashboardDataSource(InMemoryDashboardStore()) {
-    _repository = repository ?? DataDashboardRepository(_dataSource);
+    _repository = repository ?? _dataSource;
     _service = DashboardService(port: _port, repository: _repository);
   }
 
@@ -119,13 +118,16 @@ final class DashboardModule extends ZfaModule {
       }, context: context);
 
   /// Reverse-order, idempotent shutdown. When the module created its port,
-  /// the registry releases it (disposes it and forgets it) so a later module
-  /// starts from a fresh one; an injected port is left to the caller that
-  /// owns it. Never throws.
+  /// the platform contract is disposed and the registry forgets it, so a
+  /// later module starts from a fresh one; an injected port is left to the
+  /// caller that owns it. Never throws.
   @override
   Future<void> stop() async {
     if (!_started) return;
     _started = false;
-    if (_ownsPort) await dashboardPorts.resetForTesting();
+    if (_ownsPort) {
+      await _port.dispose();
+      await dashboardPorts.resetForTesting();
+    }
   }
 }

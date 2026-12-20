@@ -1,16 +1,14 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
-import '../../entities/tile_placement/tile_placement.dart';
 import '../../errors/dashboard_errors.dart';
 import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
 import '../../result_x.dart';
 
 /// Tile management (FR-003): moves the tile to the guarded placement
-/// (row/column via [createTilePlacement], spans unchanged); an unknown
-/// tile raises the typed `tile_not_found` failure. Persists through the
-/// repository.
+/// (row/column validated, spans unchanged); an unknown tile raises the
+/// typed `tile_not_found` failure. Persists through the repository.
 final class MoveTileUseCase extends ZfaUseCase<MoveTileIntent, Dashboard> {
   MoveTileUseCase(this._repository);
 
@@ -24,11 +22,15 @@ final class MoveTileUseCase extends ZfaUseCase<MoveTileIntent, Dashboard> {
     if (target.isEmpty) {
       throw DashboardFailures.tileNotFound(intent.dashboardId, intent.tileId);
     }
-    final placement = createTilePlacement(
+    if (intent.row < 0) {
+      throw ArgumentError.value(intent.row, 'row', 'must be >= 0');
+    }
+    if (intent.column < 0) {
+      throw ArgumentError.value(intent.column, 'column', 'must be >= 0');
+    }
+    final placement = target.first.placement.copyWith(
       row: intent.row,
       column: intent.column,
-      rowSpan: target.first.placement.rowSpan,
-      colSpan: target.first.placement.colSpan,
     );
     final updated = dashboard.copyWith(
       tiles: [

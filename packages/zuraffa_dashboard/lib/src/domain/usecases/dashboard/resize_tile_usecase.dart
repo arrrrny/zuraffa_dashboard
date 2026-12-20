@@ -1,16 +1,14 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../entities/dashboard/dashboard.dart';
-import '../../entities/tile_placement/tile_placement.dart';
 import '../../errors/dashboard_errors.dart';
 import '../../intents/dashboard_intents.dart';
 import '../../repositories/dashboard_repository.dart';
 import '../../result_x.dart';
 
-/// Tile management (FR-003): resizes the tile through the guarded
-/// [createTilePlacement] (spans >= 1, position unchanged); an unknown tile
-/// raises the typed `tile_not_found` failure. Persists through the
-/// repository.
+/// Tile management (FR-003): resizes the tile through guarded spans
+/// (>= 1, position unchanged); an unknown tile raises the typed
+/// `tile_not_found` failure. Persists through the repository.
 final class ResizeTileUseCase extends ZfaUseCase<ResizeTileIntent, Dashboard> {
   ResizeTileUseCase(this._repository);
 
@@ -24,9 +22,13 @@ final class ResizeTileUseCase extends ZfaUseCase<ResizeTileIntent, Dashboard> {
     if (target.isEmpty) {
       throw DashboardFailures.tileNotFound(intent.dashboardId, intent.tileId);
     }
-    final placement = createTilePlacement(
-      row: target.first.placement.row,
-      column: target.first.placement.column,
+    if (intent.rowSpan < 1) {
+      throw ArgumentError.value(intent.rowSpan, 'rowSpan', 'must be >= 1');
+    }
+    if (intent.colSpan < 1) {
+      throw ArgumentError.value(intent.colSpan, 'colSpan', 'must be >= 1');
+    }
+    final placement = target.first.placement.copyWith(
       rowSpan: intent.rowSpan,
       colSpan: intent.colSpan,
     );

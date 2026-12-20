@@ -31,11 +31,11 @@ void main() {
   group('method channel adapter (FR-006)', () {
     test('bridges wire layouts to typed tiles and back; unknown wire tiles degrade', () async {
       // An unknown-shape wire tile rides next to a well-formed one.
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-            call,
-          ) async {
-            if (call.method == 'loadLayouts') {
+      var savedArgs = <Object?>[];
+      final adapter = MethodChannelDashboardAdapter(
+        platform: MethodChannelZuraffaDashboard(
+          invoke: (method, [arguments]) async {
+            if (method == 'loadLayouts') {
               return {
                 kMain: [
                   wireTile(),
@@ -43,18 +43,12 @@ void main() {
                 ],
               };
             }
+            if (method == 'saveLayout') {
+              savedArgs = arguments! as List<Object?>;
+            }
             return null;
-          });
-      addTearDown(() {
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(
-              MethodChannelZuraffaDashboard.channel,
-              null,
-            );
-      });
-
-      final adapter = MethodChannelDashboardAdapter(
-        platform: MethodChannelZuraffaDashboard(),
+          },
+        ),
       );
       final c = ctx();
 
@@ -80,16 +74,6 @@ void main() {
       }
 
       // typed -> wire
-      var savedArgs = <Object?>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-            call,
-          ) async {
-            if (call.method == 'saveLayout') {
-              savedArgs = call.arguments as List<Object?>;
-            }
-            return null;
-          });
       if (tiles.isEmpty) return;
       expect((await adapter.saveLayout(kMain, tiles, c)).isOk, isTrue);
       expect(savedArgs.first, kMain, reason: 'the id leads the save');

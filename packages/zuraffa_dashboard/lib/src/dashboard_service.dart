@@ -69,7 +69,7 @@ final class DashboardService {
   Future<Result<void, AppFailure>> save(
     Dashboard dashboard,
     ZfaContext context,
-  ) => _save.call(SaveDashboardIntent(dashboard: dashboard.toJson()), context);
+  ) => _save.call(SaveDashboardIntent(dashboard: dashboard.toWire()), context);
 
   /// Appends [tile] to the board [dashboardId].
   Future<Result<Dashboard, AppFailure>> addTile(
@@ -77,7 +77,7 @@ final class DashboardService {
     DashboardTile tile,
     ZfaContext context,
   ) => _addTile.call(
-    AddTileIntent(dashboardId: dashboardId, tile: tile.toJson()),
+    AddTileIntent(dashboardId: dashboardId, tile: tile.toWire()),
     context,
   );
 

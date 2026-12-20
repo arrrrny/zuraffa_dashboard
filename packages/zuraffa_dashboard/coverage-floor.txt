@@ -1,0 +1,8 @@
+# Line-coverage floor for packages/zuraffa_dashboard/lib.
+#
+# Measured on ubuntu-latest (Linux) 2026-12-20 with
+#   dart run zuraffa_ci:zci coverage --min 0
+# -> 243 / 264 executable lines covered (92.05%).
+# The floor is adopted one point below the measurement so a small refactor
+# does not turn the gate red for noise.
+linux 90

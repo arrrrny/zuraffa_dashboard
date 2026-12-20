@@ -1,6 +1,8 @@
+import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 
 import '../../../domain/entities/dashboard/dashboard.dart';
+import '../../../domain/entities/dashboard_tile/dashboard_tile.dart';
 import '../../../domain/errors/dashboard_errors.dart';
 import '../dashboard/dashboard_datasource.dart';
 
@@ -33,6 +35,52 @@ class InMemoryDashboardDataSource implements DashboardDataSource {
 
   /// The shared backing state.
   final InMemoryDashboardStore store;
+
+  @override
+  Future<Result<Dashboard, AppFailure>> newDashboard({
+    required String id,
+    required String title,
+    required String owner,
+    required ZfaContext context,
+  }) => const ZfaPlatformCallGuard().run(
+    () async => Dashboard.fromTrusted(
+      id: id,
+      title: title,
+      owner: owner,
+      tiles: const [],
+      isDefault: false,
+    ),
+    context: context,
+  );
+
+  @override
+  Future<Result<DashboardTile, AppFailure>> decodeTile(
+    Map<String, Object?> wire,
+    ZfaContext context,
+  ) => const ZfaPlatformCallGuard().run(
+    () async => _decodeWire(DashboardTile.fromWire(wire)),
+    context: context,
+  );
+
+  @override
+  Future<Result<Dashboard, AppFailure>> decodeDashboard(
+    Map<String, Object?> wire,
+    ZfaContext context,
+  ) => const ZfaPlatformCallGuard().run(
+    () async => _decodeWire(Dashboard.fromWire(wire)),
+    context: context,
+  );
+
+  /// A boundary violation becomes the kernel's typed failure, never a raw
+  /// [StateError] escaping the data layer.
+  static T _decodeWire<T>(ZorphyBoundaryResult<T> decoded) => decoded.fold(
+    (value) => value,
+    (error) => throw AppFailure.boundaryViolation(
+      message: 'Malformed ${error.targetType} wire payload',
+      violations: error.violations,
+      code: 'wire.invalid',
+    ),
+  );
 
   @override
   Future<Result<Dashboard, AppFailure>> get(String id, ZfaContext context) =>

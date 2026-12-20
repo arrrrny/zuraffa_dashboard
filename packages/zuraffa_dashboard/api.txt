@@ -3,7 +3,6 @@ src/dashboard_service.dart
 src/data/dashboard/in_memory_dashboard_adapter.dart
 src/data/dashboard/method_channel_dashboard_adapter.dart
 src/data/datasources/dashboard_store/in_memory_dashboard_store.dart
-src/data/repositories/data_dashboard_repository.dart
 src/di/dashboard_module.dart
 src/domain/dashboard_port.dart
 src/domain/entities/dashboard/dashboard.dart

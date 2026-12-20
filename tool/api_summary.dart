@@ -9,7 +9,10 @@
 import 'dart:io';
 
 /// Packages whose barrel is pinned by an `api.txt` golden.
-const List<String> _goldenPackages = ['packages/zuraffa_dashboard'];
+const List<String> _goldenPackages = [
+  'packages/zuraffa_dashboard',
+  'packages/zuraffa_dashboard_platform_interface',
+];
 
 /// Matches a local `export 'src/…';` directive and captures the path.
 final RegExp _exportPattern = RegExp(r"^export '(src/[^']+)';");

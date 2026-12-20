@@ -19,9 +19,8 @@ AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
 };
 
 /// Shared repository wired over a fresh in-memory store per call.
-DashboardRepository repositoryForTest() => DataDashboardRepository(
-  InMemoryDashboardDataSource(InMemoryDashboardStore()),
-);
+DashboardRepository repositoryForTest() =>
+    InMemoryDashboardDataSource(InMemoryDashboardStore());
 
 DashboardTile sampleTile({int row = 0, int column = 0}) =>
     DashboardTile.fromTrusted(
@@ -188,7 +187,7 @@ void main() {
 
         final board = valueOf(
           await useCase.call(
-            AddTileIntent(dashboardId: kMain, tile: tile.toJson()),
+            AddTileIntent(dashboardId: kMain, tile: tile.toWire()),
             c,
           ),
         );
@@ -199,7 +198,7 @@ void main() {
 
         final duplicate = failureOf(
           await useCase.call(
-            AddTileIntent(dashboardId: kMain, tile: tile.toJson()),
+            AddTileIntent(dashboardId: kMain, tile: tile.toWire()),
             c,
           ),
         );
@@ -211,7 +210,7 @@ void main() {
 
         final missingBoard = failureOf(
           await useCase.call(
-            AddTileIntent(dashboardId: 'missing', tile: tile.toJson()),
+            AddTileIntent(dashboardId: 'missing', tile: tile.toWire()),
             c,
           ),
         );
@@ -236,7 +235,7 @@ void main() {
         );
         final tile = sampleTile();
         await AddTileUseCase(repository)
-            .call(AddTileIntent(dashboardId: kMain, tile: tile.toJson()), c);
+            .call(AddTileIntent(dashboardId: kMain, tile: tile.toWire()), c);
         final useCase = RemoveTileUseCase(repository);
 
         final board = valueOf(
@@ -273,7 +272,7 @@ void main() {
           c,
         );
         await AddTileUseCase(repository).call(
-          AddTileIntent(dashboardId: kMain, tile: sampleTile().toJson()),
+          AddTileIntent(dashboardId: kMain, tile: sampleTile().toWire()),
           c,
         );
         final useCase = MoveTileUseCase(repository);
@@ -330,7 +329,7 @@ void main() {
         await AddTileUseCase(repository).call(
           AddTileIntent(
             dashboardId: kMain,
-            tile: sampleTile(row: 1, column: 1).toJson(),
+            tile: sampleTile(row: 1, column: 1).toWire(),
           ),
           c,
         );
@@ -403,12 +402,12 @@ void main() {
       ).call(CreateDashboardIntent(id: kMain, title: 'Main', owner: kOwner), c);
       await AddTileUseCase(
         repository,
-      ).call(AddTileIntent(dashboardId: kMain, tile: sampleTile().toJson()), c);
+      ).call(AddTileIntent(dashboardId: kMain, tile: sampleTile().toWire()), c);
       final useCase = SaveDashboardUseCase(repository, port);
       final board = valueOf(await repository.get(kMain, c));
 
       valueOf(
-        await useCase.call(SaveDashboardIntent(dashboard: board.toJson()), c),
+        await useCase.call(SaveDashboardIntent(dashboard: board.toWire()), c),
       );
 
       final stored = valueOf(await repository.get(kMain, c));
@@ -433,7 +432,7 @@ void main() {
         await SaveDashboardUseCase(
           repository,
           port,
-        ).call(SaveDashboardIntent(dashboard: edited.toJson()), c),
+        ).call(SaveDashboardIntent(dashboard: edited.toWire()), c),
       );
 
       final stored = valueOf(await repository.get(kMain, c));
@@ -488,7 +487,7 @@ void main() {
         await AddTileUseCase(repository).call(
           AddTileIntent(
             dashboardId: kMain,
-            tile: sampleTile(row: 3, column: 3).toJson(),
+            tile: sampleTile(row: 3, column: 3).toWire(),
           ),
           c,
         );

@@ -31,7 +31,7 @@ abstract class $GetDashboardIntent {
 ///
 /// The board travels as its wire map, like [AddTileIntent]'s tile: a zorphy
 /// DTO of another library is not a canonical intent payload (zorphy#600);
-/// the use case decodes it through `Dashboard.fromJson`.
+/// the use case decodes it through `Dashboard.fromWire`.
 @ZorphyIntent(replaySafe: true)
 abstract class $SaveDashboardIntent {
   Map<String, Object?> get dashboard;
@@ -41,7 +41,7 @@ abstract class $SaveDashboardIntent {
 ///
 /// The tile travels as its wire map (a `@ZorphyValue` DTO of another library
 /// is not a canonical intent payload, zorphy#600); the use case decodes it
-/// through `DashboardTile.fromJson`.
+/// through `DashboardTile.fromWire`.
 @ZorphyIntent(replaySafe: false)
 abstract class $AddTileIntent {
   String get dashboardId;

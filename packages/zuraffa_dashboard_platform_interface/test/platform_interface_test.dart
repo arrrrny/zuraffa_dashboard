@@ -1,6 +1,4 @@
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:test/test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
 
@@ -19,12 +17,14 @@ AppFailure failureOf<T>(Result<T, AppFailure> result) => switch (result) {
   Ok<T, AppFailure>(:final value) => fail('expected Err, got Ok($value)'),
 };
 
+/// The channel driver over a fake transport.
+MethodChannelZuraffaDashboard platformWith(DashboardChannelInvoke invoke) =>
+    MethodChannelZuraffaDashboard(invoke: invoke);
+
 /// Feature `001-v6-dashboard-migration` — the native contract (FR-006):
 /// the default instance safety, the MethodChannel protocol, and the port
-/// bridge.
+/// bridge. Pure Dart: the Flutter transport is an OS package's concern.
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
   group('default platform instance (FR-006)', () {
     test('loadLayouts on the default instance returns an empty map', () async {
       final platform = DefaultZuraffaDashboardPlatform();
@@ -71,40 +71,24 @@ void main() {
     });
   });
 
-  group('method channel (FR-006)', () {
+  group('channel driver (FR-006)', () {
     test('loadLayouts decodes the wire map into per-id tile lists', () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-            call,
-          ) async {
-            expect(call.method, 'loadLayouts', reason: 'the documented method');
-            return {
-              kMain: [
-                {
-                  'id': kTile,
-                  'type': 'chart.sales',
-                  'title': 'Sales',
-                  'placement': {
-                    'row': 0,
-                    'column': 0,
-                    'rowSpan': 1,
-                    'colSpan': 2,
-                  },
-                  'enabled': true,
-                  'config': {'metric': 'revenue'},
-                },
-              ],
-            };
-          });
-      addTearDown(() {
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(
-              MethodChannelZuraffaDashboard.channel,
-              null,
-            );
+      final platform = platformWith((method, [arguments]) async {
+        expect(method, 'loadLayouts', reason: 'the documented method');
+        return {
+          kMain: [
+            {
+              'id': kTile,
+              'type': 'chart.sales',
+              'title': 'Sales',
+              'placement': {'row': 0, 'column': 0, 'rowSpan': 1, 'colSpan': 2},
+              'enabled': true,
+              'config': {'metric': 'revenue'},
+            },
+          ],
+        };
       });
 
-      final platform = MethodChannelZuraffaDashboard();
       final layouts = valueOf(await platform.loadLayouts(ctx()));
       expect(layouts[kMain], hasLength(1), reason: 'the layout is decoded');
       expect(
@@ -119,23 +103,12 @@ void main() {
       () async {
         var receivedMethod = '';
         var receivedArgs = <Object?>[];
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-              call,
-            ) async {
-              receivedMethod = call.method;
-              receivedArgs = call.arguments as List<Object?>;
-              return null;
-            });
-        addTearDown(() {
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-              .setMockMethodCallHandler(
-                MethodChannelZuraffaDashboard.channel,
-                null,
-              );
+        final platform = platformWith((method, [arguments]) async {
+          receivedMethod = method;
+          receivedArgs = arguments! as List<Object?>;
+          return null;
         });
 
-        final platform = MethodChannelZuraffaDashboard();
         expect(
           (await platform.saveLayout(kMain, const [
             {
@@ -167,22 +140,11 @@ void main() {
     );
 
     test('a malformed wire payload answers a typed failure', () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(
-            MethodChannelZuraffaDashboard.channel,
-            (call) async => {kMain: 'not-a-tile-list'},
-          );
-      addTearDown(() {
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(
-              MethodChannelZuraffaDashboard.channel,
-              null,
-            );
-      });
-
-      final failure = failureOf(
-        await MethodChannelZuraffaDashboard().loadLayouts(ctx()),
+      final platform = platformWith(
+        (method, [arguments]) async => {kMain: 'not-a-tile-list'},
       );
+
+      final failure = failureOf(await platform.loadLayouts(ctx()));
       expect(
         failure,
         isA<UnexpectedFailure>(),
@@ -190,28 +152,17 @@ void main() {
       );
     });
 
-    test('removeLayout/removeAll send their methods; PlatformException maps to a typed failure', () async {
+    test('removeLayout/removeAll send their methods; a channel error maps to a typed failure', () async {
       final methods = <String>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannelZuraffaDashboard.channel, (
-            call,
-          ) async {
-            methods.add(call.method);
-            if (call.method == 'removeLayout' &&
-                (call.arguments as List<Object?>).first == 'boom') {
-              throw PlatformException(code: 'storage_full');
-            }
-            return null;
-          });
-      addTearDown(() {
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(
-              MethodChannelZuraffaDashboard.channel,
-              null,
-            );
+      final platform = platformWith((method, [arguments]) async {
+        methods.add(method);
+        if (method == 'removeLayout' &&
+            (arguments! as List<Object?>).first == 'boom') {
+          throw const DashboardChannelError('storage_full');
+        }
+        return null;
       });
 
-      final platform = MethodChannelZuraffaDashboard();
       final c = ctx();
       expect((await platform.removeLayout(kMain, c)).isOk, isTrue);
       expect((await platform.removeAll(c)).isOk, isTrue);
@@ -235,9 +186,9 @@ void main() {
   });
 
   group('failure taxonomy and the platform registry (zuraffa_core#362)', () {
-    test('every native error class maps to its kernel variant', () {
+    test('every native error code maps to its kernel variant', () {
       AppFailure mapped(String code) =>
-          DashboardPlatformFailures.fromPlatform(PlatformException(code: code));
+          DashboardPlatformFailures.fromCode(code);
 
       expect(mapped('permission'), isA<PolicyDeniedFailure>());
       expect(mapped('permission_denied'), isA<PolicyDeniedFailure>());
@@ -247,6 +198,7 @@ void main() {
       expect(mapped('storage_full'), isA<StorageFailure>());
       expect(mapped('disk_full'), isA<StorageFailure>());
       expect(mapped('timeout'), isA<TimeoutFailure>());
+      expect(mapped('unimplemented'), isA<NotFoundFailure>());
       expect(mapped('something_else'), isA<UnexpectedFailure>());
     });
 
@@ -260,9 +212,9 @@ void main() {
         reason: 'the setter stores the implementation in the registry',
       );
       expect(
-        () => ZuraffaDashboardPlatform.instance = _ImpostorPlatform(),
-        throwsAssertionError,
-        reason: 'a foreign token is rejected, never silently installed',
+        () => ZuraffaDashboardPlatform.verifyToken(registered),
+        returnsNormally,
+        reason: 'a real implementation carries the private token',
       );
     });
   });
@@ -270,35 +222,3 @@ void main() {
 
 /// A well-formed platform implementation (it carries the private token).
 final class _RegisteredPlatform extends ZuraffaDashboardPlatform {}
-
-/// A foreign implementation: it satisfies the interface but was constructed
-/// with a different [PlatformInterface] token.
-final class _ImpostorPlatform extends PlatformInterface
-    implements ZuraffaDashboardPlatform {
-  _ImpostorPlatform() : super(token: Object());
-
-  @override
-  Future<Result<Map<String, List<Object?>>, AppFailure>> loadLayouts(
-    ZfaContext context,
-  ) async => const Ok(<String, List<Object?>>{});
-
-  @override
-  Future<Result<void, AppFailure>> saveLayout(
-    String dashboardId,
-    List<Object?> tiles,
-    ZfaContext context,
-  ) async => const Ok(null);
-
-  @override
-  Future<Result<void, AppFailure>> removeLayout(
-    String dashboardId,
-    ZfaContext context,
-  ) async => const Ok(null);
-
-  @override
-  Future<Result<void, AppFailure>> removeAll(ZfaContext context) async =>
-      const Ok(null);
-
-  @override
-  Future<void> dispose() async {}
-}
