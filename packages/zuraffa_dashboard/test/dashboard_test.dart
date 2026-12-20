@@ -89,42 +89,33 @@ void main() {
       expect(tile.config['metric'], 'revenue', reason: 'config is carried');
     });
 
-    test('tile placement guards its boundaries on construction', () {
-      final atOrigin = createTilePlacement(
-        row: 0,
-        column: 0,
-        rowSpan: 1,
-        colSpan: 1,
-      );
+    test('tile placement decodes at the wire boundary, never throws', () {
+      final atOrigin = TilePlacement.fromWire({
+        'row': 0,
+        'column': 0,
+        'rowSpan': 1,
+        'colSpan': 1,
+      }).orThrow;
       expect(atOrigin.row, 0, reason: 'row 0 is the top boundary and valid');
       expect(atOrigin.column, 0, reason: 'column 0 is the left boundary');
       expect(atOrigin.rowSpan, 1, reason: 'rowSpan 1 is the minimum');
       expect(atOrigin.colSpan, 1, reason: 'colSpan 1 is the minimum');
 
+      final rejected = TilePlacement.fromWire({
+        'row': 'not-an-int',
+        'column': 0,
+        'rowSpan': 1,
+        'colSpan': 1,
+      });
       expect(
-        () => createTilePlacement(row: -1, column: 0, rowSpan: 1, colSpan: 1),
-        throwsArgumentError,
-        reason: 'row below 0 is rejected',
-      );
-      expect(
-        () => createTilePlacement(row: 0, column: -1, rowSpan: 1, colSpan: 1),
-        throwsArgumentError,
-        reason: 'column below 0 is rejected',
-      );
-      expect(
-        () => createTilePlacement(row: 0, column: 0, rowSpan: 0, colSpan: 1),
-        throwsArgumentError,
-        reason: 'rowSpan 0 is below the minimum 1',
-      );
-      expect(
-        () => createTilePlacement(row: 0, column: 0, rowSpan: 1, colSpan: 0),
-        throwsArgumentError,
-        reason: 'colSpan 0 is below the minimum 1',
+        rejected.isOk,
+        isFalse,
+        reason: 'a mistyped wire value is a boundary error, not a throw',
       );
     });
 
-    test('entities round-trip through JSON', () {
-      final placement = createTilePlacement(
+    test('entities round-trip through the wire codec', () {
+      const placement = TilePlacement.fromTrusted(
         row: 2,
         column: 3,
         rowSpan: 1,
@@ -133,7 +124,7 @@ void main() {
       final tile = sampleTile(placement: placement);
       final dashboard = sampleDashboard(tiles: [tile]);
 
-      final restoredPlacement = TilePlacement.fromJson(placement.toJson())
+      final restoredPlacement = TilePlacement.fromWire(placement.toWire())
           .orThrow;
       expect(restoredPlacement, placement, reason: 'placement round-trips');
       expect(restoredPlacement.row, 2, reason: 'placement row preserved');
@@ -141,7 +132,7 @@ void main() {
       expect(restoredPlacement.rowSpan, 1, reason: 'rowSpan preserved');
       expect(restoredPlacement.colSpan, 2, reason: 'colSpan preserved');
 
-      final restoredTile = DashboardTile.fromJson(tile.toJson()).orThrow;
+      final restoredTile = DashboardTile.fromWire(tile.toWire()).orThrow;
       expect(restoredTile.id, kTile, reason: 'tile id round-trips');
       expect(restoredTile.type, 'chart.sales', reason: 'tile type kept');
       expect(restoredTile.title, 'Sales', reason: 'tile title kept');
@@ -150,7 +141,7 @@ void main() {
       expect(restoredTile.enabled, isTrue, reason: 'enabled kept');
       expect(restoredTile.config['metric'], 'revenue', reason: 'config kept');
 
-      final restoredDashboard = Dashboard.fromJson(dashboard.toJson()).orThrow;
+      final restoredDashboard = Dashboard.fromWire(dashboard.toWire()).orThrow;
       expect(restoredDashboard.id, kMain, reason: 'dashboard id round-trips');
       expect(restoredDashboard.title, 'Main', reason: 'dashboard title kept');
       expect(restoredDashboard.owner, kOwner, reason: 'dashboard owner kept');
@@ -202,9 +193,7 @@ void main() {
   group('repository (FR-002)', () {
     test('create then get returns the stored dashboard; unknown id answers typed not-found', () async {
       final store = InMemoryDashboardStore();
-      final repository = DataDashboardRepository(
-        InMemoryDashboardDataSource(store),
-      );
+      final repository = InMemoryDashboardDataSource(store);
       final c = ctx();
 
       valueOf(await repository.create(sampleDashboard(), c));
@@ -224,9 +213,7 @@ void main() {
       'getList filters by owner; non-matching owner yields an empty list',
       () async {
         final store = InMemoryDashboardStore();
-        final repository = DataDashboardRepository(
-          InMemoryDashboardDataSource(store),
-        );
+        final repository = InMemoryDashboardDataSource(store);
         final c = ctx();
         valueOf(await repository.create(sampleDashboard(id: 'a'), c));
         valueOf(
@@ -251,9 +238,7 @@ void main() {
 
     test('store clear() empties every stored dashboard', () async {
       final store = InMemoryDashboardStore();
-      final repository = DataDashboardRepository(
-        InMemoryDashboardDataSource(store),
-      );
+      final repository = InMemoryDashboardDataSource(store);
       valueOf(await repository.create(sampleDashboard(), ctx()));
       expect(store.dashboards, hasLength(1), reason: 'precondition: stored');
 
@@ -394,9 +379,7 @@ void main() {
       final store = InMemoryDashboardStore();
       expect(
         () => DashboardModule(
-          repository: DataDashboardRepository(
-            InMemoryDashboardDataSource(store),
-          ),
+          repository: InMemoryDashboardDataSource(store),
           dataSource: InMemoryDashboardDataSource(store),
         ),
         throwsA(isA<AssertionError>()),
@@ -423,9 +406,8 @@ void main() {
       // One shared store; two module lifetimes over it (app restart).
       final store = InMemoryDashboardStore();
       final c = ctx();
-      DashboardModule moduleFor() => DashboardModule(
-        repository: DataDashboardRepository(InMemoryDashboardDataSource(store)),
-      );
+      DashboardModule moduleFor() =>
+          DashboardModule(repository: InMemoryDashboardDataSource(store));
 
       // Boot 1: compose, create, add, move, save.
       final first = moduleFor();

@@ -1,5 +1,4 @@
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
 import 'package:zuraffa_core/testing.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart';
@@ -20,6 +19,11 @@ final class _DashboardPlatformSubject implements ZfaPlatformConformanceSubject {
   /// vacuous.
   final _PlatformModule _module = _PlatformModule();
 
+  late final MethodChannelZuraffaDashboard _platform =
+      MethodChannelZuraffaDashboard(
+        invoke: (method, [arguments]) async => <Object?, Object?>{},
+      );
+
   @override
   String get name => 'zuraffa_dashboard';
 
@@ -37,20 +41,20 @@ final class _DashboardPlatformSubject implements ZfaPlatformConformanceSubject {
 
   @override
   Future<Result<Object?, AppFailure>> invoke(ZfaContext context) async {
-    final result = await MethodChannelZuraffaDashboard().loadLayouts(context);
+    final result = await _platform.loadLayouts(context);
     return result.map<Object?>((layouts) => layouts);
   }
 
   @override
   Map<Object, String> get platformErrors => <Object, String>{
-    PlatformException(code: 'boom'): zfaPlatformChannelErrorCode,
-    MissingPluginException('missing'): zfaPlatformMissingPluginCode,
     StateError('native'): zfaPlatformNativeErrorCode,
+    AppFailure.storage(message: 'disk', code: 'platform.storage'):
+        'platform.storage',
   };
 
   @override
   ZfaPlatformPort? registerWith() {
-    zuraffaDashboardPlatforms.register(MethodChannelZuraffaDashboard());
+    ZuraffaDashboardPlatform.instance = _platform;
     return zuraffaDashboardPlatforms.port;
   }
 

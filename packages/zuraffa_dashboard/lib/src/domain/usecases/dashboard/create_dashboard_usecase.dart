@@ -41,15 +41,12 @@ final class CreateDashboardUseCase
           throw failure;
         }
     }
-    return (await _repository.create(
-      Dashboard.fromTrusted(
-        id: intent.id,
-        title: intent.title,
-        owner: intent.owner,
-        tiles: const [],
-        isDefault: false,
-      ),
-      ctx,
+    final board = (await _repository.newDashboard(
+      id: intent.id,
+      title: intent.title,
+      owner: intent.owner,
+      context: ctx,
     )).orThrow;
+    return (await _repository.create(board, ctx)).orThrow;
   }
 }

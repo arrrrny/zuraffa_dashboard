@@ -4,10 +4,13 @@ description: >-
   Example host app exercising the zuraffa_dashboard federated plugin:
   registers the stack, builds a dashboard, and proves the save/reload
   journey in tests.
-version: 8.0.0-dev.47
+version: 8.0.0-dev.51
+
+resolution: workspace
 
 environment:
   sdk: ^3.13.0
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
@@ -26,20 +29,5 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
-# The example is never published: it resolves the workspace siblings locally
-# so it always exercises this checkout.
-dependency_overrides:
-  zuraffa_dashboard:
-    path: ../
-  zuraffa_dashboard_platform_interface:
-    path: ../../zuraffa_dashboard_platform_interface
-  zuraffa_dashboard_android:
-    path: ../../zuraffa_dashboard_android
-  zuraffa_dashboard_ios:
-    path: ../../zuraffa_dashboard_ios
-  zuraffa_dashboard_macos:
-    path: ../../zuraffa_dashboard_macos
-
-  xml: 7.1.0
 flutter:
   uses-material-design: true

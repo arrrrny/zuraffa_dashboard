@@ -42,7 +42,7 @@ class MethodChannelDashboardAdapter implements DashboardPort {
     ZfaContext context,
   ) => platform.saveLayout(
     dashboardId,
-    tiles.map((tile) => tile.toJson()).toList(),
+    tiles.map((tile) => tile.toWire()).toList(),
     context,
   );
 
@@ -66,7 +66,7 @@ class MethodChannelDashboardAdapter implements DashboardPort {
     for (final tile in tiles) {
       if (tile is! Map) continue;
       try {
-        decoded.add(DashboardTile.fromJson(_deepStringKeys(tile)).orThrow);
+        decoded.add(DashboardTile.fromWire(_deepStringKeys(tile)).orThrow);
       } on Object {
         // Unknown shape from a newer native SDK — degrade, never crash.
       }
@@ -75,7 +75,7 @@ class MethodChannelDashboardAdapter implements DashboardPort {
   }
 
   /// The platform codec decodes maps with `Object?` keys while the
-  /// generated `fromJson` casts to `Map<String, dynamic>` — convert
+  /// generated `fromWire` reads `Map<String, Object?>` — convert
   /// recursively before decoding.
   static Map<String, Object?> _deepStringKeys(Map<Object?, Object?> map) => {
     for (final entry in map.entries)
