@@ -30,7 +30,10 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: stable
-      - run: dart pub get
+      - uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba # v2.9.1
+        with:
+          channel: stable
+      - run: flutter pub get
       - run: dart pub global activate zuraffa_codegen 8.0.0-dev.51
       - run: echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
       - name: Proof check (workspace root and every member)
