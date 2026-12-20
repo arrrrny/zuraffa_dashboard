@@ -27,6 +27,9 @@ final class DashboardTile
 
   static const DashboardTileLenses lenses = DashboardTileLenses();
 
+  static const ZorphyValueDescriptor<DashboardTile> descriptor =
+      _DashboardTileDescriptor._();
+
   static const String idPointer = '/id';
 
   static const String typePointer = '/type';
@@ -614,4 +617,71 @@ abstract final class DashboardTileFields {
     DashboardTile root,
     Map<String, Object?> value,
   ) => root.copyWith(config: value);
+}
+
+/// The reflection-free value descriptor for [DashboardTile] (arrrrny/zorphy#1167).
+final class _DashboardTileDescriptor
+    implements ZorphyValueDescriptor<DashboardTile> {
+  const _DashboardTileDescriptor._();
+
+  String get typeName {
+    return 'DashboardTile';
+  }
+
+  List<Field<DashboardTile, Object?>> get fields {
+    return [
+      Field<DashboardTile, Object?>(
+        'id',
+        (entity) => entity.id,
+        (entity, value) => entity.copyWith(id: value as String),
+      ),
+      Field<DashboardTile, Object?>(
+        'type',
+        (entity) => entity.type,
+        (entity, value) => entity.copyWith(type: value as String),
+      ),
+      Field<DashboardTile, Object?>(
+        'title',
+        (entity) => entity.title,
+        (entity, value) => entity.copyWith(title: value as String),
+      ),
+      Field<DashboardTile, Object?>(
+        'placement',
+        (entity) => entity.placement,
+        (entity, value) => entity.copyWith(placement: value as TilePlacement),
+      ),
+      Field<DashboardTile, Object?>(
+        'enabled',
+        (entity) => entity.enabled,
+        (entity, value) => entity.copyWith(enabled: value as bool),
+      ),
+      Field<DashboardTile, Object?>(
+        'config',
+        (entity) => entity.config,
+        (entity, value) =>
+            entity.copyWith(config: value as Map<String, Object?>),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(DashboardTile entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<DashboardTile> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return DashboardTile.fromWire(raw, mode: mode);
+  }
+
+  Field<DashboardTile, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }

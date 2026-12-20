@@ -21,6 +21,9 @@ final class TilePlacement
 
   static const TilePlacementLenses lenses = TilePlacementLenses();
 
+  static const ZorphyValueDescriptor<TilePlacement> descriptor =
+      _TilePlacementDescriptor._();
+
   static const String rowPointer = '/row';
 
   static const String columnPointer = '/column';
@@ -400,4 +403,60 @@ abstract final class TilePlacementFields {
 
   static TilePlacement _setColSpan(TilePlacement root, int value) =>
       root.copyWith(colSpan: value);
+}
+
+/// The reflection-free value descriptor for [TilePlacement] (arrrrny/zorphy#1167).
+final class _TilePlacementDescriptor
+    implements ZorphyValueDescriptor<TilePlacement> {
+  const _TilePlacementDescriptor._();
+
+  String get typeName {
+    return 'TilePlacement';
+  }
+
+  List<Field<TilePlacement, Object?>> get fields {
+    return [
+      Field<TilePlacement, Object?>(
+        'row',
+        (entity) => entity.row,
+        (entity, value) => entity.copyWith(row: value as int),
+      ),
+      Field<TilePlacement, Object?>(
+        'column',
+        (entity) => entity.column,
+        (entity, value) => entity.copyWith(column: value as int),
+      ),
+      Field<TilePlacement, Object?>(
+        'rowSpan',
+        (entity) => entity.rowSpan,
+        (entity, value) => entity.copyWith(rowSpan: value as int),
+      ),
+      Field<TilePlacement, Object?>(
+        'colSpan',
+        (entity) => entity.colSpan,
+        (entity, value) => entity.copyWith(colSpan: value as int),
+      ),
+    ];
+  }
+
+  Map<String, Object?> toWire(TilePlacement entity) {
+    return entity.toWire();
+  }
+
+  ZorphyBoundaryResult<TilePlacement> fromWire(
+    Map<String, Object?> raw, {
+    ZorphyWireMode mode = ZorphyWireMode.tolerant,
+  }) {
+    return TilePlacement.fromWire(raw, mode: mode);
+  }
+
+  Field<TilePlacement, Object?>? fieldByPath(String jsonPointer) {
+    final name = jsonPointer.startsWith('/')
+        ? jsonPointer.substring(1)
+        : jsonPointer;
+    for (final field in fields) {
+      if (field.name == name) return field;
+    }
+    return null;
+  }
 }
