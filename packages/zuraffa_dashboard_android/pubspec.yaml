@@ -2,7 +2,7 @@ name: zuraffa_dashboard_android
 description: >-
   The Android implementation of zuraffa_dashboard
   (SharedPreferences-backed) persisting dashboard layouts on device.
-version: 8.0.0-dev.51
+version: 8.0.0-dev.58
 homepage: https://zuraffa.com
 resolution: workspace
 
