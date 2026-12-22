@@ -2,7 +2,7 @@ name: zuraffa_dashboard_ios
 description: >-
   The iOS implementation of zuraffa_dashboard
   (NSUserDefaults-backed) persisting dashboard layouts on device.
-version: 8.0.0-dev.58
+version: 8.0.0-dev.60
 homepage: https://zuraffa.com
 resolution: workspace
 
@@ -21,7 +21,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_dashboard_platform_interface: ^8.0.0-dev.51
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.60
 
 dev_dependencies:
   flutter_test:

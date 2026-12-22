@@ -4,7 +4,7 @@ description: >-
   Example host app exercising the zuraffa_dashboard federated plugin:
   registers the stack, builds a dashboard, and proves the save/reload
   journey in tests.
-version: 8.0.0-dev.51
+version: 8.0.0-dev.60
 
 resolution: workspace
 
@@ -18,11 +18,11 @@ dependencies:
   cupertino_icons: ^1.0.8
   material_ui: ^1.14.0
   zuraffa_core: ^8.0.0-dev.51
-  zuraffa_dashboard: ^8.0.0-dev.51
-  zuraffa_dashboard_platform_interface: ^8.0.0-dev.51
-  zuraffa_dashboard_android: ^8.0.0-dev.51
-  zuraffa_dashboard_ios: ^8.0.0-dev.51
-  zuraffa_dashboard_macos: ^8.0.0-dev.51
+  zuraffa_dashboard: ^8.0.0-dev.60
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.60
+  zuraffa_dashboard_android: ^8.0.0-dev.60
+  zuraffa_dashboard_ios: ^8.0.0-dev.60
+  zuraffa_dashboard_macos: ^8.0.0-dev.60
 
 dev_dependencies:
   flutter_test:
@@ -31,3 +31,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+# Fleet dev policy: xml pinned to the latest release; sibling fleet
+# checkouts resolve not-yet-published constraints locally.
+# dependency_overrides are stripped on publish.
+dependency_overrides:
