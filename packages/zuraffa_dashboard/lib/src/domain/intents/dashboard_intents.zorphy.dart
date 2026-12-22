@@ -2737,3 +2737,154 @@ class ResetDashboardIntentWireFixtures {
     return maps;
   }
 }
+
+final class CreateDashboardIntentWireCodecs {
+  CreateDashboardIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<CreateDashboardIntent> table =
+      ZorphyWireCodecTable<CreateDashboardIntent>(
+        <ZorphyWireCodecEntry<CreateDashboardIntent>>[
+          ZorphyWireCodecEntry<CreateDashboardIntent>(
+            typeName: 'create_dashboard_intent',
+            matches: (Object? value) => value is CreateDashboardIntent,
+            encode: (CreateDashboardIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                CreateDashboardIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class ListDashboardsIntentWireCodecs {
+  ListDashboardsIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<ListDashboardsIntent> table =
+      ZorphyWireCodecTable<ListDashboardsIntent>(
+        <ZorphyWireCodecEntry<ListDashboardsIntent>>[
+          ZorphyWireCodecEntry<ListDashboardsIntent>(
+            typeName: 'list_dashboards_intent',
+            matches: (Object? value) => value is ListDashboardsIntent,
+            encode: (ListDashboardsIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ListDashboardsIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class GetDashboardIntentWireCodecs {
+  GetDashboardIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<GetDashboardIntent> table =
+      ZorphyWireCodecTable<GetDashboardIntent>(
+        <ZorphyWireCodecEntry<GetDashboardIntent>>[
+          ZorphyWireCodecEntry<GetDashboardIntent>(
+            typeName: 'get_dashboard_intent',
+            matches: (Object? value) => value is GetDashboardIntent,
+            encode: (GetDashboardIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                GetDashboardIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class SaveDashboardIntentWireCodecs {
+  SaveDashboardIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<SaveDashboardIntent> table =
+      ZorphyWireCodecTable<SaveDashboardIntent>(
+        <ZorphyWireCodecEntry<SaveDashboardIntent>>[
+          ZorphyWireCodecEntry<SaveDashboardIntent>(
+            typeName: 'save_dashboard_intent',
+            matches: (Object? value) => value is SaveDashboardIntent,
+            encode: (SaveDashboardIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                SaveDashboardIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class AddTileIntentWireCodecs {
+  AddTileIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<AddTileIntent> table =
+      ZorphyWireCodecTable<AddTileIntent>(<ZorphyWireCodecEntry<AddTileIntent>>[
+        ZorphyWireCodecEntry<AddTileIntent>(
+          typeName: 'add_tile_intent',
+          matches: (Object? value) => value is AddTileIntent,
+          encode: (AddTileIntent value) => value.toWire(),
+          decode: (Map<String, Object?> wire) =>
+              AddTileIntent.fromWire(wire).valueOrNull,
+        ),
+      ]);
+}
+
+final class RemoveTileIntentWireCodecs {
+  RemoveTileIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<RemoveTileIntent> table =
+      ZorphyWireCodecTable<RemoveTileIntent>(
+        <ZorphyWireCodecEntry<RemoveTileIntent>>[
+          ZorphyWireCodecEntry<RemoveTileIntent>(
+            typeName: 'remove_tile_intent',
+            matches: (Object? value) => value is RemoveTileIntent,
+            encode: (RemoveTileIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                RemoveTileIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class MoveTileIntentWireCodecs {
+  MoveTileIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<MoveTileIntent> table =
+      ZorphyWireCodecTable<MoveTileIntent>(
+        <ZorphyWireCodecEntry<MoveTileIntent>>[
+          ZorphyWireCodecEntry<MoveTileIntent>(
+            typeName: 'move_tile_intent',
+            matches: (Object? value) => value is MoveTileIntent,
+            encode: (MoveTileIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                MoveTileIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class ResizeTileIntentWireCodecs {
+  ResizeTileIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<ResizeTileIntent> table =
+      ZorphyWireCodecTable<ResizeTileIntent>(
+        <ZorphyWireCodecEntry<ResizeTileIntent>>[
+          ZorphyWireCodecEntry<ResizeTileIntent>(
+            typeName: 'resize_tile_intent',
+            matches: (Object? value) => value is ResizeTileIntent,
+            encode: (ResizeTileIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ResizeTileIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
+
+final class ResetDashboardIntentWireCodecs {
+  ResetDashboardIntentWireCodecs._();
+
+  static final ZorphyWireCodecTable<ResetDashboardIntent> table =
+      ZorphyWireCodecTable<ResetDashboardIntent>(
+        <ZorphyWireCodecEntry<ResetDashboardIntent>>[
+          ZorphyWireCodecEntry<ResetDashboardIntent>(
+            typeName: 'reset_dashboard_intent',
+            matches: (Object? value) => value is ResetDashboardIntent,
+            encode: (ResetDashboardIntent value) => value.toWire(),
+            decode: (Map<String, Object?> wire) =>
+                ResetDashboardIntent.fromWire(wire).valueOrNull,
+          ),
+        ],
+      );
+}
