@@ -1,23 +1,672 @@
-# Public API surface of package:zuraffa_dashboard. One export per line.
-src/dashboard_service.dart
-src/data/dashboard/in_memory_dashboard_adapter.dart
-src/data/dashboard/method_channel_dashboard_adapter.dart
-src/data/datasources/dashboard_store/in_memory_dashboard_store.dart
-src/di/dashboard_module.dart
-src/domain/dashboard_port.dart
-src/domain/entities/dashboard/dashboard.dart
-src/domain/entities/dashboard_tile/dashboard_tile.dart
-src/domain/entities/tile_placement/tile_placement.dart
-src/domain/errors/dashboard_errors.dart
-src/domain/intents/dashboard_intents.dart
-src/domain/repositories/dashboard_repository.dart
-src/domain/result_x.dart
-src/domain/usecases/dashboard/add_tile_usecase.dart
-src/domain/usecases/dashboard/create_dashboard_usecase.dart
-src/domain/usecases/dashboard/get_dashboard_usecase.dart
-src/domain/usecases/dashboard/list_dashboards_usecase.dart
-src/domain/usecases/dashboard/move_tile_usecase.dart
-src/domain/usecases/dashboard/remove_tile_usecase.dart
-src/domain/usecases/dashboard/reset_dashboard_usecase.dart
-src/domain/usecases/dashboard/resize_tile_usecase.dart
-src/domain/usecases/dashboard/save_dashboard_usecase.dart
+environment:
+  flutter: >=3.41.0
+  sdk: ^3.13.0
+package:zuraffa_dashboard/zuraffa_dashboard.dart:
+  dashboardPorts (static getter: ZfaPlatformPortRegistry<DashboardPort>)
+  $AddTileIntent (class extends Object, abstract):
+    new (constructor: $AddTileIntent Function())
+    dashboardId (getter: String)
+    tile (getter: Map<String, Object?>)
+  $CreateDashboardIntent (class extends Object, abstract):
+    new (constructor: $CreateDashboardIntent Function())
+    id (getter: String)
+    owner (getter: String)
+    title (getter: String)
+  $Dashboard (class extends Object, abstract):
+    new (constructor: $Dashboard Function())
+    id (getter: String)
+    isDefault (getter: bool)
+    owner (getter: String)
+    tiles (getter: List<DashboardTile>)
+    title (getter: String)
+  $DashboardTile (class extends Object, abstract):
+    new (constructor: $DashboardTile Function())
+    config (getter: Map<String, Object?>)
+    enabled (getter: bool)
+    id (getter: String)
+    placement (getter: TilePlacement)
+    title (getter: String)
+    type (getter: String)
+  $GetDashboardIntent (class extends Object, abstract):
+    new (constructor: $GetDashboardIntent Function())
+    id (getter: String)
+  $ListDashboardsIntent (class extends Object, abstract):
+    new (constructor: $ListDashboardsIntent Function())
+    owner (getter: String)
+  $MoveTileIntent (class extends Object, abstract):
+    new (constructor: $MoveTileIntent Function())
+    column (getter: int)
+    dashboardId (getter: String)
+    row (getter: int)
+    tileId (getter: String)
+  $RemoveTileIntent (class extends Object, abstract):
+    new (constructor: $RemoveTileIntent Function())
+    dashboardId (getter: String)
+    tileId (getter: String)
+  $ResetDashboardIntent (class extends Object, abstract):
+    new (constructor: $ResetDashboardIntent Function())
+    dashboardId (getter: String)
+  $ResizeTileIntent (class extends Object, abstract):
+    new (constructor: $ResizeTileIntent Function())
+    colSpan (getter: int)
+    dashboardId (getter: String)
+    rowSpan (getter: int)
+    tileId (getter: String)
+  $SaveDashboardIntent (class extends Object, abstract):
+    new (constructor: $SaveDashboardIntent Function())
+    dashboard (getter: Map<String, Object?>)
+  $TilePlacement (class extends Object, abstract):
+    new (constructor: $TilePlacement Function())
+    colSpan (getter: int)
+    column (getter: int)
+    row (getter: int)
+    rowSpan (getter: int)
+  AddTileIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    dashboardIdPointer (static const getter: String = '/dashboardId')
+    descriptor (static const getter: ZorphyIntentDescriptor<AddTileIntent>)
+    lenses (static const getter: AddTileIntentLenses = AddTileIntentLenses())
+    tilePointer (static const getter: String = '/tile')
+    fromWire (static method: ZorphyBoundaryResult<AddTileIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<AddTileIntent, Object?>? Function(String))
+    new (constructor: AddTileIntent Function({required String dashboardId, required Map<String, Object?> tile}))
+    copyWith (getter: AddTileIntentCopyWith)
+    dashboardId (getter: String)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    tile (getter: Map<String, Object?>)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  AddTileIntentCopyWith (class extends Object, abstract, interface):
+    call (method: AddTileIntent Function({String? dashboardId, Map<String, Object?>? tile}))
+  AddTileIntentLenses (class extends Object, final):
+    new (const constructor: AddTileIntentLenses Function())
+    dashboardId (getter: ZorphyLens<AddTileIntent, String>)
+    tile (getter: ZorphyLens<AddTileIntent, Map<String, Object?>>)
+  AddTileIntentMockData (class extends Object):
+    list (static method: List<AddTileIntent> Function({int count = 10}))
+    maybeSingle (static method: AddTileIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: AddTileIntent Function({int depth = 0, int seed = 0}))
+  AddTileIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<AddTileIntent>)
+  AddTileIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  AddTileUseCase (class extends ZfaUseCase<AddTileIntent, Dashboard>, final):
+    new (constructor: AddTileUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(AddTileIntent, ZfaContext))
+  CreateDashboardIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    descriptor (static const getter: ZorphyIntentDescriptor<CreateDashboardIntent>)
+    idPointer (static const getter: String = '/id')
+    lenses (static const getter: CreateDashboardIntentLenses = CreateDashboardIntentLenses())
+    ownerPointer (static const getter: String = '/owner')
+    titlePointer (static const getter: String = '/title')
+    fromWire (static method: ZorphyBoundaryResult<CreateDashboardIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<CreateDashboardIntent, Object?>? Function(String))
+    new (constructor: CreateDashboardIntent Function({required String id, required String owner, required String title}))
+    copyWith (getter: CreateDashboardIntentCopyWith)
+    hashCode (getter: int)
+    id (getter: String)
+    intentName (getter: String)
+    owner (getter: String)
+    replaySafe (getter: bool)
+    title (getter: String)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  CreateDashboardIntentCopyWith (class extends Object, abstract, interface):
+    call (method: CreateDashboardIntent Function({String? id, String? owner, String? title}))
+  CreateDashboardIntentLenses (class extends Object, final):
+    new (const constructor: CreateDashboardIntentLenses Function())
+    id (getter: ZorphyLens<CreateDashboardIntent, String>)
+    owner (getter: ZorphyLens<CreateDashboardIntent, String>)
+    title (getter: ZorphyLens<CreateDashboardIntent, String>)
+  CreateDashboardIntentMockData (class extends Object):
+    list (static method: List<CreateDashboardIntent> Function({int count = 10}))
+    maybeSingle (static method: CreateDashboardIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: CreateDashboardIntent Function({int depth = 0, int seed = 0}))
+  CreateDashboardIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<CreateDashboardIntent>)
+  CreateDashboardIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  CreateDashboardUseCase (class extends ZfaUseCase<CreateDashboardIntent, Dashboard>, final):
+    new (constructor: CreateDashboardUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(CreateDashboardIntent, ZfaContext))
+  Dashboard (class extends Object implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable, final):
+    descriptor (static const getter: ZorphySingleKeyDescriptor<Dashboard>)
+    idPointer (static const getter: String = '/id')
+    isDefaultPointer (static const getter: String = '/isDefault')
+    lenses (static const getter: DashboardLenses = DashboardLenses())
+    ownerPointer (static const getter: String = '/owner')
+    tilesPointer (static const getter: String = '/tiles')
+    titlePointer (static const getter: String = '/title')
+    fromJson (static method: ZorphyBoundaryResult<Dashboard> Function(Map<String, dynamic>))
+    fromWire (static method: ZorphyBoundaryResult<Dashboard> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<Dashboard, Object?>? Function(String))
+    fromTrusted (constructor: Dashboard Function({required String id, required bool isDefault, required String owner, required List<DashboardTile> tiles, required String title}))
+    copyWith (getter: DashboardCopyWith)
+    hashCode (getter: int)
+    id (getter: String)
+    isDefault (getter: bool)
+    owner (getter: String)
+    principalKey (getter: String)
+    tiles (getter: List<DashboardTile>)
+    title (getter: String)
+    == (method: bool Function(Object))
+    toJson (method: Map<String, dynamic> Function())
+    toString (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  DashboardCopyWith (class extends Object, abstract, interface):
+    call (method: Dashboard Function({String? id, bool? isDefault, String? owner, List<DashboardTile>? tiles, String? title}))
+  DashboardFailureCodes (class extends Object, abstract, final):
+    dashboardNotFound (static const getter: String = 'dashboard_not_found')
+    duplicateDashboard (static const getter: String = 'duplicate_dashboard')
+    duplicateTile (static const getter: String = 'duplicate_tile')
+    tileNotFound (static const getter: String = 'tile_not_found')
+  DashboardFailures (class extends Object, abstract, final):
+    dashboardNotFound (static method: AppFailure Function(String))
+    duplicateDashboard (static method: AppFailure Function(String))
+    duplicateTile (static method: AppFailure Function(String, String))
+    tileNotFound (static method: AppFailure Function(String, String))
+  DashboardFields (class extends Object, abstract, final):
+    all (static getter: List<ZorphyField<Dashboard, Object?>>)
+    id (static const getter: ZorphyField<Dashboard, String>)
+    isDefault (static const getter: ZorphyField<Dashboard, bool>)
+    owner (static const getter: ZorphyField<Dashboard, String>)
+    tiles (static const getter: ZorphyField<Dashboard, List<DashboardTile>>)
+    title (static const getter: ZorphyField<Dashboard, String>)
+  DashboardLenses (class extends Object, final):
+    new (const constructor: DashboardLenses Function())
+    id (getter: ZorphyLens<Dashboard, String>)
+    isDefault (getter: ZorphyLens<Dashboard, bool>)
+    owner (getter: ZorphyLens<Dashboard, String>)
+    tiles (getter: ZorphyLens<Dashboard, List<DashboardTile>>)
+    title (getter: ZorphyLens<Dashboard, String>)
+  DashboardMockData (class extends Object):
+    list (static method: List<Dashboard> Function({int count = 10}))
+    maybeSingle (static method: Dashboard? Function({int depth = 0, int seed = 0}))
+    samplePatch (static method: DashboardPatch Function())
+    single (static method: Dashboard Function({int depth = 0, int seed = 0}))
+  DashboardModule (class extends ZfaModule, final):
+    moduleId (static const getter: String = 'zuraffa_dashboard')
+    new (constructor: DashboardModule Function({DashboardDataSource? dataSource, DashboardPort? port, DashboardRepository? repository}))
+    dependsOn (getter: Set<String>)
+    id (getter: String)
+    isStarted (getter: bool)
+    port (getter: DashboardPort)
+    repository (getter: DashboardRepository)
+    service (getter: DashboardService)
+    configure (method: void Function(ZfaBootstrapBuilder))
+    registerDescriptors (method: void Function(ZfaTypeRegistry))
+    start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    stop (method: Future<void> Function())
+  DashboardPatch (class extends Object implements ZorphyPatch<Dashboard>, final):
+    diff (static method: DashboardPatch Function(Dashboard, Dashboard))
+    fromWire (static method: ZorphyBoundaryResult<DashboardPatch> Function(Map<String, Object?>))
+    new (constructor: DashboardPatch Function({PatchValue<String> id = PatchValue.unchanged(), PatchValue<bool> isDefault = PatchValue.unchanged(), PatchValue<String> owner = PatchValue.unchanged(), PatchValue<List<DashboardTile>> tiles = PatchValue.unchanged(), PatchValue<String> title = PatchValue.unchanged()}))
+    changedPaths (getter: Set<String>)
+    id (getter: PatchValue<String>)
+    isDefault (getter: PatchValue<bool>)
+    isEmpty (getter: bool)
+    isNotEmpty (getter: bool)
+    owner (getter: PatchValue<String>)
+    tiles (getter: PatchValue<List<DashboardTile>>)
+    title (getter: PatchValue<String>)
+    apply (method: Dashboard Function(Dashboard))
+    compose (method: DashboardPatch Function(ZorphyPatch<Dashboard>))
+    invert (method: DashboardPatch Function(Dashboard))
+    toEnvelope (method: Map<String, Object?> Function({Object? principalKey}))
+    toWire (method: Map<String, Object?> Function())
+    withId (method: DashboardPatch Function(String))
+    withIsDefault (method: DashboardPatch Function(bool))
+    withOwner (method: DashboardPatch Function(String))
+    withTiles (method: DashboardPatch Function(List<DashboardTile>))
+    withTitle (method: DashboardPatch Function(String))
+  DashboardPort (class extends Object implements ZfaPlatformPort, abstract, interface):
+    loadLayouts (method: Future<Result<Map<String, List<DashboardTile>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<DashboardTile>, ZfaContext))
+  DashboardRepository (class extends Object, abstract, interface):
+    create (method: Future<Result<Dashboard, AppFailure>> Function(Dashboard, ZfaContext))
+    decodeDashboard (method: Future<Result<Dashboard, AppFailure>> Function(Map<String, Object?>, ZfaContext))
+    decodeTile (method: Future<Result<DashboardTile, AppFailure>> Function(Map<String, Object?>, ZfaContext))
+    get (method: Future<Result<Dashboard, AppFailure>> Function(String, ZfaContext))
+    getList (method: Future<Result<List<Dashboard>, AppFailure>> Function(String?, ZfaContext))
+    newDashboard (method: Future<Result<Dashboard, AppFailure>> Function({required ZfaContext context, required String id, required String owner, required String title}))
+    update (method: Future<Result<Dashboard, AppFailure>> Function(Dashboard, ZfaContext))
+  DashboardService (class extends Object, final):
+    new (constructor: DashboardService Function({required DashboardPort port, required DashboardRepository repository}))
+    addTile (method: Future<Result<Dashboard, AppFailure>> Function(String, DashboardTile, ZfaContext))
+    create (method: Future<Result<Dashboard, AppFailure>> Function({required ZfaContext context, required String id, required String owner, required String title}))
+    get (method: Future<Result<Dashboard, AppFailure>> Function(String, ZfaContext))
+    layouts (method: Future<Result<Map<String, List<DashboardTile>>, AppFailure>> Function(ZfaContext))
+    list (method: Future<Result<List<Dashboard>, AppFailure>> Function(String, ZfaContext))
+    moveTile (method: Future<Result<Dashboard, AppFailure>> Function(String, String, {required int column, required ZfaContext context, required int row}))
+    removeTile (method: Future<Result<Dashboard, AppFailure>> Function(String, String, ZfaContext))
+    reset (method: Future<Result<Dashboard, AppFailure>> Function(String, ZfaContext))
+    resizeTile (method: Future<Result<Dashboard, AppFailure>> Function(String, String, {required int colSpan, required ZfaContext context, required int rowSpan}))
+    save (method: Future<Result<void, AppFailure>> Function(Dashboard, ZfaContext))
+  DashboardTile (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
+    configPointer (static const getter: String = '/config')
+    descriptor (static const getter: ZorphyValueDescriptor<DashboardTile>)
+    enabledPointer (static const getter: String = '/enabled')
+    idPointer (static const getter: String = '/id')
+    lenses (static const getter: DashboardTileLenses = DashboardTileLenses())
+    placementPointer (static const getter: String = '/placement')
+    titlePointer (static const getter: String = '/title')
+    typePointer (static const getter: String = '/type')
+    fromJson (static method: ZorphyBoundaryResult<DashboardTile> Function(Map<String, dynamic>))
+    fromWire (static method: ZorphyBoundaryResult<DashboardTile> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<DashboardTile, Object?>? Function(String))
+    fromTrusted (constructor: DashboardTile Function({required Map<String, Object?> config, required bool enabled, required String id, required TilePlacement placement, required String title, required String type}))
+    config (getter: Map<String, Object?>)
+    copyWith (getter: DashboardTileCopyWith)
+    enabled (getter: bool)
+    hashCode (getter: int)
+    id (getter: String)
+    placement (getter: TilePlacement)
+    title (getter: String)
+    type (getter: String)
+    == (method: bool Function(Object))
+    toJson (method: Map<String, dynamic> Function())
+    toString (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  DashboardTileCopyWith (class extends Object, abstract, interface):
+    call (method: DashboardTile Function({Map<String, Object?>? config, bool? enabled, String? id, TilePlacement? placement, String? title, String? type}))
+  DashboardTileFields (class extends Object, abstract, final):
+    all (static getter: List<ZorphyField<DashboardTile, Object?>>)
+    config (static const getter: ZorphyField<DashboardTile, Map<String, Object?>>)
+    enabled (static const getter: ZorphyField<DashboardTile, bool>)
+    id (static const getter: ZorphyField<DashboardTile, String>)
+    placement (static const getter: ZorphyField<DashboardTile, TilePlacement>)
+    title (static const getter: ZorphyField<DashboardTile, String>)
+    type (static const getter: ZorphyField<DashboardTile, String>)
+  DashboardTileLenses (class extends Object, final):
+    new (const constructor: DashboardTileLenses Function())
+    config (getter: ZorphyLens<DashboardTile, Map<String, Object?>>)
+    enabled (getter: ZorphyLens<DashboardTile, bool>)
+    id (getter: ZorphyLens<DashboardTile, String>)
+    placement (getter: ZorphyLens<DashboardTile, TilePlacement>)
+    title (getter: ZorphyLens<DashboardTile, String>)
+    type (getter: ZorphyLens<DashboardTile, String>)
+  DashboardTileMockData (class extends Object):
+    list (static method: List<DashboardTile> Function({int count = 10}))
+    maybeSingle (static method: DashboardTile? Function({int depth = 0, int seed = 0}))
+    single (static method: DashboardTile Function({int depth = 0, int seed = 0}))
+  DashboardWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  GetDashboardIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    descriptor (static const getter: ZorphyIntentDescriptor<GetDashboardIntent>)
+    idPointer (static const getter: String = '/id')
+    lenses (static const getter: GetDashboardIntentLenses = GetDashboardIntentLenses())
+    fromWire (static method: ZorphyBoundaryResult<GetDashboardIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<GetDashboardIntent, Object?>? Function(String))
+    new (constructor: GetDashboardIntent Function({required String id}))
+    copyWith (getter: GetDashboardIntentCopyWith)
+    hashCode (getter: int)
+    id (getter: String)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  GetDashboardIntentCopyWith (class extends Object, abstract, interface):
+    call (method: GetDashboardIntent Function({String? id}))
+  GetDashboardIntentLenses (class extends Object, final):
+    new (const constructor: GetDashboardIntentLenses Function())
+    id (getter: ZorphyLens<GetDashboardIntent, String>)
+  GetDashboardIntentMockData (class extends Object):
+    list (static method: List<GetDashboardIntent> Function({int count = 10}))
+    maybeSingle (static method: GetDashboardIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: GetDashboardIntent Function({int depth = 0, int seed = 0}))
+  GetDashboardIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<GetDashboardIntent>)
+  GetDashboardIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  GetDashboardUseCase (class extends ZfaUseCase<GetDashboardIntent, Dashboard>, final):
+    new (constructor: GetDashboardUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(GetDashboardIntent, ZfaContext))
+  InMemoryDashboardAdapter (class extends Object implements DashboardPort):
+    new (constructor: InMemoryDashboardAdapter Function())
+    dispose (method: Future<void> Function())
+    loadLayouts (method: Future<Result<Map<String, List<DashboardTile>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<DashboardTile>, ZfaContext))
+  InMemoryDashboardDataSource (class extends Object implements DashboardDataSource):
+    new (constructor: InMemoryDashboardDataSource Function(InMemoryDashboardStore))
+    store (getter: InMemoryDashboardStore)
+    create (method: Future<Result<Dashboard, AppFailure>> Function(Dashboard, ZfaContext))
+    decodeDashboard (method: Future<Result<Dashboard, AppFailure>> Function(Map<String, Object?>, ZfaContext))
+    decodeTile (method: Future<Result<DashboardTile, AppFailure>> Function(Map<String, Object?>, ZfaContext))
+    get (method: Future<Result<Dashboard, AppFailure>> Function(String, ZfaContext))
+    getList (method: Future<Result<List<Dashboard>, AppFailure>> Function(String?, ZfaContext))
+    newDashboard (method: Future<Result<Dashboard, AppFailure>> Function({required ZfaContext context, required String id, required String owner, required String title}))
+    update (method: Future<Result<Dashboard, AppFailure>> Function(Dashboard, ZfaContext))
+  InMemoryDashboardStore (class extends Object):
+    new (constructor: InMemoryDashboardStore Function())
+    dashboards (getter: Map<String, Dashboard>)
+    clear (method: void Function())
+  ListDashboardsIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    descriptor (static const getter: ZorphyIntentDescriptor<ListDashboardsIntent>)
+    lenses (static const getter: ListDashboardsIntentLenses = ListDashboardsIntentLenses())
+    ownerPointer (static const getter: String = '/owner')
+    fromWire (static method: ZorphyBoundaryResult<ListDashboardsIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<ListDashboardsIntent, Object?>? Function(String))
+    new (constructor: ListDashboardsIntent Function({required String owner}))
+    copyWith (getter: ListDashboardsIntentCopyWith)
+    hashCode (getter: int)
+    intentName (getter: String)
+    owner (getter: String)
+    replaySafe (getter: bool)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  ListDashboardsIntentCopyWith (class extends Object, abstract, interface):
+    call (method: ListDashboardsIntent Function({String? owner}))
+  ListDashboardsIntentLenses (class extends Object, final):
+    new (const constructor: ListDashboardsIntentLenses Function())
+    owner (getter: ZorphyLens<ListDashboardsIntent, String>)
+  ListDashboardsIntentMockData (class extends Object):
+    list (static method: List<ListDashboardsIntent> Function({int count = 10}))
+    maybeSingle (static method: ListDashboardsIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: ListDashboardsIntent Function({int depth = 0, int seed = 0}))
+  ListDashboardsIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<ListDashboardsIntent>)
+  ListDashboardsIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  ListDashboardsUseCase (class extends ZfaUseCase<ListDashboardsIntent, List<Dashboard>>, final):
+    new (constructor: ListDashboardsUseCase Function(DashboardRepository))
+    execute (method: Future<List<Dashboard>> Function(ListDashboardsIntent, ZfaContext))
+  MethodChannelDashboardAdapter (class extends Object implements DashboardPort):
+    new (constructor: MethodChannelDashboardAdapter Function({ZuraffaDashboardPlatform? platform}))
+    platform (getter: ZuraffaDashboardPlatform)
+    dispose (method: Future<void> Function())
+    loadLayouts (method: Future<Result<Map<String, List<DashboardTile>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<DashboardTile>, ZfaContext))
+  MoveTileIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    columnPointer (static const getter: String = '/column')
+    dashboardIdPointer (static const getter: String = '/dashboardId')
+    descriptor (static const getter: ZorphyIntentDescriptor<MoveTileIntent>)
+    lenses (static const getter: MoveTileIntentLenses = MoveTileIntentLenses())
+    rowPointer (static const getter: String = '/row')
+    tileIdPointer (static const getter: String = '/tileId')
+    fromWire (static method: ZorphyBoundaryResult<MoveTileIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<MoveTileIntent, Object?>? Function(String))
+    new (constructor: MoveTileIntent Function({required int column, required String dashboardId, required int row, required String tileId}))
+    column (getter: int)
+    copyWith (getter: MoveTileIntentCopyWith)
+    dashboardId (getter: String)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    row (getter: int)
+    tileId (getter: String)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  MoveTileIntentCopyWith (class extends Object, abstract, interface):
+    call (method: MoveTileIntent Function({int? column, String? dashboardId, int? row, String? tileId}))
+  MoveTileIntentLenses (class extends Object, final):
+    new (const constructor: MoveTileIntentLenses Function())
+    column (getter: ZorphyLens<MoveTileIntent, int>)
+    dashboardId (getter: ZorphyLens<MoveTileIntent, String>)
+    row (getter: ZorphyLens<MoveTileIntent, int>)
+    tileId (getter: ZorphyLens<MoveTileIntent, String>)
+  MoveTileIntentMockData (class extends Object):
+    list (static method: List<MoveTileIntent> Function({int count = 10}))
+    maybeSingle (static method: MoveTileIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: MoveTileIntent Function({int depth = 0, int seed = 0}))
+  MoveTileIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<MoveTileIntent>)
+  MoveTileIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  MoveTileUseCase (class extends ZfaUseCase<MoveTileIntent, Dashboard>, final):
+    new (constructor: MoveTileUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(MoveTileIntent, ZfaContext))
+  RemoveTileIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    dashboardIdPointer (static const getter: String = '/dashboardId')
+    descriptor (static const getter: ZorphyIntentDescriptor<RemoveTileIntent>)
+    lenses (static const getter: RemoveTileIntentLenses = RemoveTileIntentLenses())
+    tileIdPointer (static const getter: String = '/tileId')
+    fromWire (static method: ZorphyBoundaryResult<RemoveTileIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<RemoveTileIntent, Object?>? Function(String))
+    new (constructor: RemoveTileIntent Function({required String dashboardId, required String tileId}))
+    copyWith (getter: RemoveTileIntentCopyWith)
+    dashboardId (getter: String)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    tileId (getter: String)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  RemoveTileIntentCopyWith (class extends Object, abstract, interface):
+    call (method: RemoveTileIntent Function({String? dashboardId, String? tileId}))
+  RemoveTileIntentLenses (class extends Object, final):
+    new (const constructor: RemoveTileIntentLenses Function())
+    dashboardId (getter: ZorphyLens<RemoveTileIntent, String>)
+    tileId (getter: ZorphyLens<RemoveTileIntent, String>)
+  RemoveTileIntentMockData (class extends Object):
+    list (static method: List<RemoveTileIntent> Function({int count = 10}))
+    maybeSingle (static method: RemoveTileIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: RemoveTileIntent Function({int depth = 0, int seed = 0}))
+  RemoveTileIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<RemoveTileIntent>)
+  RemoveTileIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  RemoveTileUseCase (class extends ZfaUseCase<RemoveTileIntent, Dashboard>, final):
+    new (constructor: RemoveTileUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(RemoveTileIntent, ZfaContext))
+  ResetDashboardIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    dashboardIdPointer (static const getter: String = '/dashboardId')
+    descriptor (static const getter: ZorphyIntentDescriptor<ResetDashboardIntent>)
+    lenses (static const getter: ResetDashboardIntentLenses = ResetDashboardIntentLenses())
+    fromWire (static method: ZorphyBoundaryResult<ResetDashboardIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<ResetDashboardIntent, Object?>? Function(String))
+    new (constructor: ResetDashboardIntent Function({required String dashboardId}))
+    copyWith (getter: ResetDashboardIntentCopyWith)
+    dashboardId (getter: String)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  ResetDashboardIntentCopyWith (class extends Object, abstract, interface):
+    call (method: ResetDashboardIntent Function({String? dashboardId}))
+  ResetDashboardIntentLenses (class extends Object, final):
+    new (const constructor: ResetDashboardIntentLenses Function())
+    dashboardId (getter: ZorphyLens<ResetDashboardIntent, String>)
+  ResetDashboardIntentMockData (class extends Object):
+    list (static method: List<ResetDashboardIntent> Function({int count = 10}))
+    maybeSingle (static method: ResetDashboardIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: ResetDashboardIntent Function({int depth = 0, int seed = 0}))
+  ResetDashboardIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<ResetDashboardIntent>)
+  ResetDashboardIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  ResetDashboardUseCase (class extends ZfaUseCase<ResetDashboardIntent, Dashboard>, final):
+    new (constructor: ResetDashboardUseCase Function(DashboardRepository, DashboardPort))
+    execute (method: Future<Dashboard> Function(ResetDashboardIntent, ZfaContext))
+  ResizeTileIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    colSpanPointer (static const getter: String = '/colSpan')
+    dashboardIdPointer (static const getter: String = '/dashboardId')
+    descriptor (static const getter: ZorphyIntentDescriptor<ResizeTileIntent>)
+    lenses (static const getter: ResizeTileIntentLenses = ResizeTileIntentLenses())
+    rowSpanPointer (static const getter: String = '/rowSpan')
+    tileIdPointer (static const getter: String = '/tileId')
+    fromWire (static method: ZorphyBoundaryResult<ResizeTileIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<ResizeTileIntent, Object?>? Function(String))
+    new (constructor: ResizeTileIntent Function({required int colSpan, required String dashboardId, required int rowSpan, required String tileId}))
+    colSpan (getter: int)
+    copyWith (getter: ResizeTileIntentCopyWith)
+    dashboardId (getter: String)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    rowSpan (getter: int)
+    tileId (getter: String)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  ResizeTileIntentCopyWith (class extends Object, abstract, interface):
+    call (method: ResizeTileIntent Function({int? colSpan, String? dashboardId, int? rowSpan, String? tileId}))
+  ResizeTileIntentLenses (class extends Object, final):
+    new (const constructor: ResizeTileIntentLenses Function())
+    colSpan (getter: ZorphyLens<ResizeTileIntent, int>)
+    dashboardId (getter: ZorphyLens<ResizeTileIntent, String>)
+    rowSpan (getter: ZorphyLens<ResizeTileIntent, int>)
+    tileId (getter: ZorphyLens<ResizeTileIntent, String>)
+  ResizeTileIntentMockData (class extends Object):
+    list (static method: List<ResizeTileIntent> Function({int count = 10}))
+    maybeSingle (static method: ResizeTileIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: ResizeTileIntent Function({int depth = 0, int seed = 0}))
+  ResizeTileIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<ResizeTileIntent>)
+  ResizeTileIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  ResizeTileUseCase (class extends ZfaUseCase<ResizeTileIntent, Dashboard>, final):
+    new (constructor: ResizeTileUseCase Function(DashboardRepository))
+    execute (method: Future<Dashboard> Function(ResizeTileIntent, ZfaContext))
+  SaveDashboardIntent (class extends Object implements ZorphyIntentBase, ZorphyBoundedWireEncodable, ZorphyIntentDigestible, final):
+    dashboardPointer (static const getter: String = '/dashboard')
+    descriptor (static const getter: ZorphyIntentDescriptor<SaveDashboardIntent>)
+    lenses (static const getter: SaveDashboardIntentLenses = SaveDashboardIntentLenses())
+    fromWire (static method: ZorphyBoundaryResult<SaveDashboardIntent> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<SaveDashboardIntent, Object?>? Function(String))
+    new (constructor: SaveDashboardIntent Function({required Map<String, Object?> dashboard}))
+    copyWith (getter: SaveDashboardIntentCopyWith)
+    dashboard (getter: Map<String, Object?>)
+    hashCode (getter: int)
+    intentName (getter: String)
+    replaySafe (getter: bool)
+    == (method: bool Function(Object))
+    intentDigest (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  SaveDashboardIntentCopyWith (class extends Object, abstract, interface):
+    call (method: SaveDashboardIntent Function({Map<String, Object?>? dashboard}))
+  SaveDashboardIntentLenses (class extends Object, final):
+    new (const constructor: SaveDashboardIntentLenses Function())
+    dashboard (getter: ZorphyLens<SaveDashboardIntent, Map<String, Object?>>)
+  SaveDashboardIntentMockData (class extends Object):
+    list (static method: List<SaveDashboardIntent> Function({int count = 10}))
+    maybeSingle (static method: SaveDashboardIntent? Function({int depth = 0, int seed = 0}))
+    single (static method: SaveDashboardIntent Function({int depth = 0, int seed = 0}))
+  SaveDashboardIntentWireCodecs (class extends Object, final):
+    table (static getter: ZorphyWireCodecTable<SaveDashboardIntent>)
+  SaveDashboardIntentWireFixtures (class extends Object):
+    corruptMaps (static method: List<Map<String, Object?>> Function())
+    validMap (static method: Map<String, Object?> Function({int seed = 0}))
+  SaveDashboardUseCase (class extends ZfaUseCase<SaveDashboardIntent, void>, final):
+    new (constructor: SaveDashboardUseCase Function(DashboardRepository, DashboardPort))
+    execute (method: Future<void> Function(SaveDashboardIntent, ZfaContext))
+  TilePlacement (class extends Object implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
+    colSpanPointer (static const getter: String = '/colSpan')
+    columnPointer (static const getter: String = '/column')
+    descriptor (static const getter: ZorphyValueDescriptor<TilePlacement>)
+    lenses (static const getter: TilePlacementLenses = TilePlacementLenses())
+    rowPointer (static const getter: String = '/row')
+    rowSpanPointer (static const getter: String = '/rowSpan')
+    fromJson (static method: ZorphyBoundaryResult<TilePlacement> Function(Map<String, dynamic>))
+    fromWire (static method: ZorphyBoundaryResult<TilePlacement> Function(Map<String, Object?>, {int depth = 0, int maxDepth = 64, ZorphyWireMode mode = ZorphyWireMode.tolerant}))
+    resolvePath (static method: ZorphyLens<TilePlacement, Object?>? Function(String))
+    fromTrusted (const constructor: TilePlacement Function({required int colSpan, required int column, required int row, required int rowSpan}))
+    colSpan (getter: int)
+    column (getter: int)
+    copyWith (getter: TilePlacementCopyWith)
+    hashCode (getter: int)
+    row (getter: int)
+    rowSpan (getter: int)
+    == (method: bool Function(Object))
+    toJson (method: Map<String, dynamic> Function())
+    toString (method: String Function())
+    toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
+  TilePlacementCopyWith (class extends Object, abstract, interface):
+    call (method: TilePlacement Function({int? colSpan, int? column, int? row, int? rowSpan}))
+  TilePlacementFields (class extends Object, abstract, final):
+    all (static getter: List<ZorphyField<TilePlacement, Object?>>)
+    colSpan (static const getter: ZorphyField<TilePlacement, int>)
+    column (static const getter: ZorphyField<TilePlacement, int>)
+    row (static const getter: ZorphyField<TilePlacement, int>)
+    rowSpan (static const getter: ZorphyField<TilePlacement, int>)
+  TilePlacementLenses (class extends Object, final):
+    new (const constructor: TilePlacementLenses Function())
+    colSpan (getter: ZorphyLens<TilePlacement, int>)
+    column (getter: ZorphyLens<TilePlacement, int>)
+    row (getter: ZorphyLens<TilePlacement, int>)
+    rowSpan (getter: ZorphyLens<TilePlacement, int>)
+  TilePlacementMockData (class extends Object):
+    list (static method: List<TilePlacement> Function({int count = 10}))
+    maybeSingle (static method: TilePlacement? Function({int depth = 0, int seed = 0}))
+    single (static method: TilePlacement Function({int depth = 0, int seed = 0}))
+  DashboardResultUnwrap (extension on Result<T, AppFailure>):
+    orThrow (getter: T)
+  ZorphyBoundaryUnwrap (extension on ZorphyBoundaryResult<T>):
+    orThrow (getter: T)
+package:zuraffa_dashboard/src/data/datasources/dashboard/dashboard_datasource.dart:
+  DashboardDataSource (non-public)
+dart:async:
+  Future (referenced)
+dart:core:
+  List (referenced)
+  Map (referenced)
+  Object (referenced)
+  Set (referenced)
+  String (referenced)
+  bool (referenced)
+  int (referenced)
+package:zorphy_annotation/src/archetype_bases.dart (^3.11.0):
+  ZorphyBoundedWireEncodable (referenced)
+  ZorphyEntityBase (referenced)
+  ZorphyIntentBase (referenced)
+  ZorphyIntentDigestible (referenced)
+  ZorphyValueBase (referenced)
+package:zorphy_annotation/src/boundary.dart (^3.11.0):
+  ZorphyBoundaryResult (referenced)
+package:zorphy_annotation/src/lens.dart (^3.11.0):
+  ZorphyLens (referenced)
+package:zorphy_annotation/src/patch.dart (^3.11.0):
+  PatchValue (referenced)
+  ZorphyPatch (referenced)
+package:zorphy_annotation/src/wire_codec_table.dart (^3.11.0):
+  ZorphyWireCodecTable (referenced)
+package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.11.0):
+  ZorphySingleKeyDescriptor (referenced)
+  ZorphyValueDescriptor (referenced)
+package:zorphy_annotation/src/zorphy_field.dart (^3.11.0):
+  ZorphyField (referenced)
+package:zorphy_annotation/src/zorphy_intent_descriptor.dart (^3.11.0):
+  ZorphyIntentDescriptor (referenced)
+package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.11.0):
+  ZorphyWireMode (referenced)
+package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.58):
+  ZfaBootstrapBuilder (referenced)
+  ZfaModule (referenced)
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.58):
+  ZfaTypeRegistry (referenced)
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.58):
+  ZfaContext (referenced)
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.58):
+  AppFailure (referenced)
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.58):
+  Result (referenced)
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.58):
+  ZfaPlatformPort (referenced)
+  ZfaPlatformPortRegistry (referenced)
+package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.58):
+  ZfaUseCase (referenced)
+package:zuraffa_dashboard_platform_interface/src/dashboard_platform_interface.dart (^8.0.0-dev.60):
+  ZuraffaDashboardPlatform (referenced)

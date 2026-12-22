@@ -1,2 +1,56 @@
-# Public API surface of package:zuraffa_dashboard_platform_interface. One export per line.
-src/dashboard_platform_interface.dart
+environment:
+  sdk: ^3.13.0
+package:zuraffa_dashboard_platform_interface/zuraffa_dashboard_platform_interface.dart:
+  zuraffaDashboardPlatforms (static getter: ZfaPlatformPortRegistry<ZuraffaDashboardPlatform>)
+  DashboardChannelError (class extends Object implements Exception, final):
+    new (const constructor: DashboardChannelError Function(String, [String?]))
+    code (getter: String)
+    message (getter: String?)
+    toString (method: String Function())
+  DashboardPlatformFailures (class extends Object, abstract, final):
+    fromCode (static method: AppFailure Function(String, {String? message}))
+  DashboardWire (class extends Object, abstract, final):
+    channelName (static const getter: String = 'zuraffa_dashboard')
+    decodeLayouts (static method: Map<String, List<Object?>> Function(Object?))
+    encodeTiles (static method: List<Object?> Function(List<Object?>))
+  DefaultZuraffaDashboardPlatform (class extends ZuraffaDashboardPlatform):
+    new (constructor: DefaultZuraffaDashboardPlatform Function())
+    loadLayouts (method: Future<Result<Map<String, List<Object?>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<Object?>, ZfaContext))
+  MethodChannelZuraffaDashboard (class extends ZuraffaDashboardPlatform):
+    new (constructor: MethodChannelZuraffaDashboard Function({required Future<Object?> Function(String, [Object?]) invoke}))
+    invoke (getter: Future<Object?> Function(String, [Object?]))
+    loadLayouts (method: Future<Result<Map<String, List<Object?>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<Object?>, ZfaContext))
+  ZuraffaDashboardPlatform (class extends Object implements ZfaPlatformPort, abstract):
+    instance (static getter: ZuraffaDashboardPlatform)
+    instance= (static setter: ZuraffaDashboardPlatform)
+    verifyToken (static method: void Function(ZuraffaDashboardPlatform))
+    new (constructor: ZuraffaDashboardPlatform Function())
+    dispose (method: Future<void> Function())
+    loadLayouts (method: Future<Result<Map<String, List<Object?>>, AppFailure>> Function(ZfaContext))
+    removeAll (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    removeLayout (method: Future<Result<void, AppFailure>> Function(String, ZfaContext))
+    saveLayout (method: Future<Result<void, AppFailure>> Function(String, List<Object?>, ZfaContext))
+  DashboardChannelInvoke (type alias for Future<Object?> Function(String, [Object?]))
+dart:async:
+  Future (referenced)
+dart:core:
+  Exception (referenced)
+  List (referenced)
+  Map (referenced)
+  Object (referenced)
+  String (referenced)
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.58):
+  ZfaContext (referenced)
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.58):
+  AppFailure (referenced)
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.58):
+  Result (referenced)
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.58):
+  ZfaPlatformPort (referenced)
+  ZfaPlatformPortRegistry (referenced)
