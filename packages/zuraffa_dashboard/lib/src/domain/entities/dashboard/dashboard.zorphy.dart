@@ -953,7 +953,11 @@ abstract final class DashboardFields {
 
 /// The reflection-free descriptor for [Dashboard] (issue #251).
 final class _DashboardDescriptor
-    implements ZorphySingleKeyDescriptor<Dashboard> {
+    implements
+        ZorphySingleKeyDescriptor<Dashboard>,
+        ZorphyPatchWireDecodable<Dashboard>,
+        ZorphyKeyMapDigestible<Dashboard>,
+        ZorphySingleKeyDigestible<Dashboard> {
   const _DashboardDescriptor._();
 
   String get typeName {
@@ -1004,6 +1008,13 @@ final class _DashboardDescriptor
     final text = value == null ? '' : value.toString();
     final tag = value == null ? '~' : '=';
     return '${field.length}:$field^@$tag${text.length}:$text|';
+  }
+
+  String keyDigestOf(Object key) {
+    if (key is! String) {
+      throw ArgumentError.value(key, 'id', 'expected String');
+    }
+    return _keySegment('id', key);
   }
 
   Object? keyComponent(Dashboard entity, String field) {
@@ -1087,6 +1098,30 @@ final class _DashboardDescriptor
     ZorphyWireMode mode = ZorphyWireMode.tolerant,
   }) {
     return Dashboard.fromWire(raw, mode: mode);
+  }
+
+  ZorphyBoundaryResult<ZorphyPatch<Dashboard>> patchFromWire(
+    Map<String, Object?> raw,
+  ) {
+    return DashboardPatch.fromWire(raw)
+        .fold<ZorphyBoundaryResult<ZorphyPatch<Dashboard>>>(
+          (value) => BoundaryOk<ZorphyPatch<Dashboard>>(value),
+          (error) => BoundaryErr<ZorphyPatch<Dashboard>>(
+            targetType: error.targetType,
+            violations: error.violations,
+          ),
+        );
+  }
+
+  ZorphyBoundaryResult<String> keyDigestFromMap(Map<String, Object?> key) {
+    final decoded = decodeKey(key);
+    return decoded.fold<ZorphyBoundaryResult<String>>(
+      (value) => BoundaryOk<String>(_keySegment('id', value)),
+      (error) => BoundaryErr<String>(
+        targetType: error.targetType,
+        violations: error.violations,
+      ),
+    );
   }
 
   Object principalKeyOf(Dashboard entity) {
