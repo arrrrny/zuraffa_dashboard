@@ -894,7 +894,8 @@ final class SaveDashboardIntent
         ZorphyIntentBase,
         ZorphyBoundedWireEncodable,
         ZorphyIntentDigestible {
-  SaveDashboardIntent({required this.dashboard});
+  SaveDashboardIntent({required Map<String, Object?> dashboard})
+    : dashboard = Map<String, Object?>.unmodifiable(dashboard);
 
   final Map<String, Object?> dashboard;
 
@@ -1088,7 +1089,8 @@ final class AddTileIntent
         ZorphyIntentBase,
         ZorphyBoundedWireEncodable,
         ZorphyIntentDigestible {
-  AddTileIntent({required this.dashboardId, required this.tile});
+  AddTileIntent({required this.dashboardId, required Map<String, Object?> tile})
+    : tile = Map<String, Object?>.unmodifiable(tile);
 
   final String dashboardId;
 
