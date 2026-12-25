@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  zorphy_annotation: ^3.11.3
+  zorphy_annotation: ^3.11.4
   zuraffa_core: ^8.0.0-dev.58
   zuraffa_dashboard_android: ^8.0.0-dev.66
   zuraffa_dashboard_ios: ^8.0.0-dev.66
@@ -23,9 +23,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   lints: ^6.1.0
-  zuraffa_mutation_test: ^2.0.6
+  zuraffa_mutation_test: ^2.0.7
   test: ^1.32.0
-  zorphy: ^3.11.3
+  zorphy: ^3.11.4
 
 flutter:
   plugin:
