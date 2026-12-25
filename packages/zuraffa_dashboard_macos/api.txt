@@ -1,0 +1,9 @@
+environment:
+  flutter: >=3.41.0
+  sdk: ^3.13.0
+package:zuraffa_dashboard_macos/zuraffa_dashboard_macos.dart:
+  ZuraffaDashboardMacos (class extends Object):
+    registerWith (static method: void Function())
+    new (constructor: ZuraffaDashboardMacos Function())
+dart:core:
+  Object (referenced)
