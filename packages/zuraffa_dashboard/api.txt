@@ -668,5 +668,5 @@ package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.58)
   ZfaPlatformPortRegistry (referenced)
 package:zuraffa_core/src/runtime/usecase/zfa_usecase.dart (^8.0.0-dev.58):
   ZfaUseCase (referenced)
-package:zuraffa_dashboard_platform_interface/src/dashboard_platform_interface.dart (^8.0.0-dev.63):
+package:zuraffa_dashboard_platform_interface/src/dashboard_platform_interface.dart (^8.0.0-dev.66):
   ZuraffaDashboardPlatform (referenced)
