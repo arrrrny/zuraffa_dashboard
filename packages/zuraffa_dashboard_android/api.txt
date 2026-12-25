@@ -1,0 +1,9 @@
+environment:
+  flutter: >=3.41.0
+  sdk: ^3.13.0
+package:zuraffa_dashboard_android/zuraffa_dashboard_android.dart:
+  ZuraffaDashboardAndroid (class extends Object):
+    registerWith (static method: void Function())
+    new (constructor: ZuraffaDashboardAndroid Function())
+dart:core:
+  Object (referenced)

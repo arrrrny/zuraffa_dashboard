@@ -63,3 +63,22 @@ jobs:
       - run: flutter pub get
       - run: dart run zuraffa_ci:zci coverage --floor-file coverage-floor.txt
         working-directory: packages/zuraffa_dashboard
+  api-golden:
+    name: API goldens (platform packages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+        with:
+          sdk: stable
+      - uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba # v2.9.1
+        with:
+          channel: stable
+      - run: flutter pub get
+      - name: API golden (android platform)
+        run: cd packages/zuraffa_dashboard_android && dart run api_summary:api_summary --check
+      - name: API golden (ios platform)
+        run: cd packages/zuraffa_dashboard_ios && dart run api_summary:api_summary --check
+      - name: API golden (macos platform)
+        run: cd packages/zuraffa_dashboard_macos && dart run api_summary:api_summary --check
