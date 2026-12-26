@@ -32,7 +32,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-# Fleet dev policy: xml pinned to the latest release; sibling fleet
-# checkouts resolve not-yet-published constraints locally.
-# dependency_overrides are stripped on publish.
-dependency_overrides:
+# No dependency_overrides: committed overrides are forbidden fleet-wide
+# (retired in arrrrny/zuraffa#2593; re-added by mono-version commit 934afe6 —
+# regression tracked in arrrrny/zuraffa#2604).
