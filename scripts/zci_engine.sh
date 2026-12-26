@@ -38,7 +38,7 @@ zci_engine_activated() {
 zci_engine_floor() {
   _zci_floor="$(printf '%s' "$1" |
     sed -e 's/^[[:space:]]*//' -e 's/^[~^]//' -e 's/^>=//' -e 's/^>//' \
-      -e 's/^=[[:space:]]*//' -e 's/[[:space:]].*$//')"
+      -e 's/^=[[:space:]]*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]].*$//')"
   case "$_zci_floor" in
     [0-9]*) printf '%s' "$_zci_floor" ;;
     *) return 1 ;;
