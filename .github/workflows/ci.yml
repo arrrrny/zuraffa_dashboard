@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   ci:
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@5f934294b1b84426e102887a5ddad921f7cb7c99
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@38a59cf360fe0707c11de4d428e3c3a7c0cc2168
     with:
       test-concurrency: 2
   flutter:

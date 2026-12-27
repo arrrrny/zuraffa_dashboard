@@ -4,8 +4,9 @@ permissions:
   contents: read
 jobs:
   mutation:
-    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@7ee8a21633d8bd3e3d60712544f66ba1a48d5f5c
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@83d6b0982245f0cd99cb035d8f2e451b6fdd3498
     with:
       mode: diff
       auto-scope: true
       auto-workspace: true
+      flutter: "true"
