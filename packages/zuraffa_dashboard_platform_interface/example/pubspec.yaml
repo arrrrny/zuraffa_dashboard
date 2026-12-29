@@ -2,6 +2,8 @@ name: zuraffa_dashboard_platform_interface_example
 description: Pure-Dart offline example exercising zuraffa_dashboard_platform_interface.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: ^3.13.0
 

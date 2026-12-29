@@ -13,6 +13,14 @@ workspace:
   - packages/zuraffa_dashboard_ios
   - packages/zuraffa_dashboard_macos
   - packages/zuraffa_dashboard/example
+  # The four platform examples are workspace members so their direct path
+  # dependencies resolve as workspace members (single source) instead of
+  # splitting into path-direct + hosted-transitive (pub version-solving
+  # failure, arrrrny/zuraffa_dashboard#19).
+  - packages/zuraffa_dashboard_platform_interface/example
+  - packages/zuraffa_dashboard_android/example
+  - packages/zuraffa_dashboard_ios/example
+  - packages/zuraffa_dashboard_macos/example
 
 dev_dependencies:
   api_summary: ^1.3.1

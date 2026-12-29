@@ -2,6 +2,8 @@ name: zuraffa_dashboard_macos_example
 description: Offline Flutter example verifying zuraffa_dashboard_macos registration and channel handling.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: ^3.13.0
   flutter: ">=3.41.0"
