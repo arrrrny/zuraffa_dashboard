@@ -1,4 +1,3 @@
-import 'package:zorphy_annotation/zorphy_annotation.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 
 /// Unwraps a [Result], rethrowing its typed failure.
