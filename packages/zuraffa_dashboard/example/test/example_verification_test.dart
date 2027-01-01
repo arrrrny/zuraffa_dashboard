@@ -854,7 +854,7 @@ void main() {
 
     final pubspec = File('pubspec.yaml').readAsStringSync();
     expect(pubspec, contains("publish_to: 'none'"));
-    expect(pubspec, contains('zuraffa_core: ^8.0.0-dev.58'));
+    expect(pubspec, contains('zuraffa_core: ^8.0.0-dev.72'));
 
     final siblingExamples = [
       '../../zuraffa_dashboard_platform_interface/example/pubspec.yaml',
