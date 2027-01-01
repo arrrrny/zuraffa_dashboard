@@ -1,0 +1,27 @@
+name: zuraffa_dashboard_android_example
+description: Offline Flutter example verifying zuraffa_dashboard_android registration and channel handling.
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  zuraffa_core: ^8.0.0-dev.58
+  zuraffa_dashboard_android:
+    path: ../
+  zuraffa_dashboard_platform_interface:
+    path: ../../zuraffa_dashboard_platform_interface
+
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

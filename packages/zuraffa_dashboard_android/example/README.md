@@ -1,13 +1,23 @@
-# zuraffa_dashboard_android
+# zuraffa_dashboard_android Example
 
-The Android implementation of zuraffa_dashboard (SharedPreferences-backed) persisting dashboard layouts on device.
+Offline Flutter example verifying `ZuraffaDashboardAndroid.registerWith()` and `MethodChannel` round-trips via `TestDefaultBinaryMessengerBinding`.
 
-## Usage
+## Setup & Run
 
-```dart
-import 'package:zuraffa_dashboard_android/zuraffa_dashboard_android.dart';
-
-void main() {
-  // zuraffa_dashboard_android entrypoint
-}
+```bash
+cd packages/zuraffa_dashboard_android/example
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test --concurrency=2 test/example_verification_test.dart
 ```
+
+## Coverage
+
+| Req ID | Public Surface | Assertions |
+| ------ | -------------- | ---------- |
+| REQ-11 | `ZuraffaDashboardAndroid` | `registerWith()`, save/load/remove/removeAll over fake `BinaryMessenger`, `PlatformException` & `MissingPluginException` mapping |
+
+## Known Gaps & Workarounds
+
+None.

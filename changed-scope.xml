@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-written sources only: generated files and export-only
+     barrels are excluded by discovery. -->
+<mutations version="1.2">
+  <files>
+    <file>packages/zuraffa_dashboard/example/lib/dashboard_grid.dart</file>
+    <file>packages/zuraffa_dashboard/example/lib/main.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/dashboard_service.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/data/dashboard/in_memory_dashboard_adapter.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/data/dashboard/method_channel_dashboard_adapter.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/data/datasources/dashboard/dashboard_datasource.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/data/datasources/dashboard_store/in_memory_dashboard_store.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/di/dashboard_module.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/dashboard_port.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/entities/dashboard/dashboard.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/entities/dashboard_tile/dashboard_tile.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/entities/tile_placement/tile_placement.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/errors/dashboard_errors.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/intents/dashboard_intents.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/repositories/dashboard_repository.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/result_x.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/add_tile_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/create_dashboard_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/get_dashboard_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/list_dashboards_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/move_tile_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/remove_tile_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/reset_dashboard_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/resize_tile_usecase.dart</file>
+    <file>packages/zuraffa_dashboard/lib/src/domain/usecases/dashboard/save_dashboard_usecase.dart</file>
+    <file>packages/zuraffa_dashboard_android/lib/zuraffa_dashboard_android.dart</file>
+    <file>packages/zuraffa_dashboard_ios/lib/zuraffa_dashboard_ios.dart</file>
+    <file>packages/zuraffa_dashboard_macos/lib/zuraffa_dashboard_macos.dart</file>
+  </files>
+  <commands>
+    <command group="test" expected-return="0" working-directory="." timeout="900">dart test -j 2</command>
+    <command group="test" expected-return="0" timeout="900" working-directory="packages/zuraffa_dashboard">flutter test --concurrency=2</command>
+    <command group="test" expected-return="0" timeout="900" working-directory="packages/zuraffa_dashboard/example">flutter test --concurrency=2</command>
+    <command group="test" expected-return="0" timeout="900" working-directory="packages/zuraffa_dashboard_android">flutter test --concurrency=2</command>
+    <command group="test" expected-return="0" timeout="900" working-directory="packages/zuraffa_dashboard_ios">flutter test --concurrency=2</command>
+    <command group="test" expected-return="0" timeout="900" working-directory="packages/zuraffa_dashboard_macos">flutter test --concurrency=2</command>
+  </commands>
+  <package root="packages/zuraffa_dashboard" test-command="flutter test --concurrency=2"/>
+  <package root="packages/zuraffa_dashboard/example" test-command="flutter test --concurrency=2"/>
+  <package root="packages/zuraffa_dashboard_android" test-command="flutter test --concurrency=2"/>
+  <package root="packages/zuraffa_dashboard_ios" test-command="flutter test --concurrency=2"/>
+  <package root="packages/zuraffa_dashboard_macos" test-command="flutter test --concurrency=2"/>
+</mutations>
