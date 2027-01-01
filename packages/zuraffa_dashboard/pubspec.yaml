@@ -1,6 +1,6 @@
 name: zuraffa_dashboard
 description: Typed, persistence-backed dashboard layouts for the Zuraffa ecosystem.
-version: 8.0.0-dev.66
+version: 8.0.0-dev.72
 homepage: https://zuraffa.com
 resolution: workspace
 
@@ -11,21 +11,21 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  zorphy_annotation: ^3.11.4
-  zuraffa_core: ^8.0.0-dev.58
-  zuraffa_dashboard_android: ^8.0.0-dev.66
-  zuraffa_dashboard_ios: ^8.0.0-dev.66
-  zuraffa_dashboard_macos: ^8.0.0-dev.66
-  zuraffa_dashboard_platform_interface: ^8.0.0-dev.66
+  zorphy_annotation: ^3.11.8
+  zuraffa_core: ^8.0.0-dev.72
+  zuraffa_dashboard_android: ^8.0.0-dev.72
+  zuraffa_dashboard_ios: ^8.0.0-dev.72
+  zuraffa_dashboard_macos: ^8.0.0-dev.72
+  zuraffa_dashboard_platform_interface: ^8.0.0-dev.72
 
 dev_dependencies:
   build_runner: ^2.17.1
   flutter_test:
     sdk: flutter
   lints: ^6.1.0
-  zuraffa_mutation_test: ^2.0.7
+  zuraffa_mutation_test: ^2.0.11
   test: ^1.32.0
-  zorphy: ^3.11.4
+  zorphy: ^3.11.8
 
 flutter:
   plugin:
